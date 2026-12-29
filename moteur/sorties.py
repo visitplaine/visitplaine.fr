@@ -16,7 +16,7 @@ EV=[
 AUD=[
 ('perouges','Pérouges','porte',('Dans la ronde des rues.','Round the lanes.','环绕小巷。'),'visite-audio-guidee-perouges-entrez-dans-la-ronde/'),
 ('gourdans','Saint-Maurice-de-Gourdans','fresque',('L’église peinte, ouverte de 7 h à 19 h.','The painted church, open 7 am to 7 pm.','壁画教堂，7:00 至 19:00 开放。'),'visite-audio-flash-saint-maurice-lhistoire-dune-eglise-merveilleuse/'),
-('allymes','Les Allymes','tour',('Le château. L’entrée se paie sur place, 5 €.','The castle. Entry is paid on site, €5.','城堡，现场购票 5 欧元。'),'visite-audio-guidee-le-chateau-des-allymes/'),
+('allymes','Les Allymes','tour',('Le château. L’entrée se paie sur place, 7 €.','The castle. Entry is paid on site, €7.','城堡，现场购票 7 欧元。'),'visite-audio-guidee-le-chateau-des-allymes/'),
 ('sorlin','Saint-Sorlin-en-Bugey','ciel-sorlin',('Le bourg vigneron.','The winegrowers’ village.','葡萄酒小镇。'),'visite-audio-guidee-sorlin-en-bugey-le-joli-bourg-vigneron/'),
 ('briord','Briord','ciel-briord',('L’aqueduc romain. Prenez une lampe et des bottes.','The Roman aqueduct. Bring a torch and boots.','罗马水渠，请带手电和雨靴。'),'visite-audio-guidee-les-dessous-de-briord-voyage-a-lepoque-gallo-romaine/'),
 ('lhuis','Lhuis','ciel-lhuis',('Une histoire à écouter en marchant.','A story to listen to as you walk.','边走边听的故事。'),'visite-contee-sonore-de-lhuis/'),
