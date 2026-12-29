@@ -53,20 +53,31 @@ FS=(('Ambérieu-en-Bugey','5 rue Berthelot','09 70 21 19 25',('Lundi, mercredi, 
 ('Sault-Brénaz','En mairie, Grande rue','09 70 21 19 25',('Lundi : 13 h 30 à 16 h 30','Jeudi : 9 h à 12 h')))
 FST=(('Vos papiers, avec quelqu’un.','Impôts, CAF, retraite, France Travail, carte grise : un conseiller vous aide, gratuitement.','Horaires : communauté de communes, relevé du 29 décembre 2026.'),('Paperwork, with someone beside you.','Tax, benefits, pensions, job centre, vehicle papers: an adviser helps you, free of charge.','Hours: Communauté de communes, checked on 29 December 2026.'),('有人陪您办手续。','税务、补助、养老金、就业、车辆证件：顾问免费协助。','时间来源：市镇联合体，核对于 2026 年 12 月 29 日。'))
 SOI=('Se soigner','Health','就医')
-def sommaire(i):
-  return [('jour',V['auj'][i]),('mairie',V['mai'][i]),('soin',SOI[i]),('papiers',('Démarches','Paperwork','手续')[i]),('marches',V['mar'][i])]
-def soin(i):
-  t=lambda n:n.replace(' ','')
-  a=f'<section class="sec deux haute" id="soin"><div><h2>{SOI[i]}</h2></div><div class="liste tel">'+''.join(f'<a href="tel:{t(n)}"><h3>{x}</h3><span class="num">{n}</span><small{" lang=fr" if i and "priv" in y else ""}>{y}</small></a>' for x,y,n in SOIN[i])+f'<p class="src" style="margin-top:18px"><a href="https://www.sante.fr/node/1264585">Santé.fr</a>, <a href="https://www.3237.fr/">3237.fr</a></p></div></section>'
-  b=f'<section class="sec pale deux notes" id="papiers"><div><h2>{FST[i][0]}</h2><p>{FST[i][1]}</p></div><div class="liste regles" lang="fr">'+''.join(f'<div><h3>{c}</h3><p>{r}<br><a href="tel:{t(n)}">{n}</a><br>{"<br>".join(h)}</p></div>' for c,r,n,h in FS)+f'<p class="src" style="margin-top:18px"><a href="https://cc-plainedelain.fr/les-services/solidarite-et-proximite/les-maisons-france-services/">{FST[i][2]}</a></p></div></section>'
-  return a+b
-def vivre(i,haut,lien):
-  v=lambda k:V[k][i];Mr=mairies()
-  sem=''.join(f'<div data-j="{d}"><h3>{(V["JS"][i][d-1]).capitalize()}</h3><ul>'+''.join(f'<li><b lang="fr">{c}</b> <span>{plage(i,a,b)}{", " if l and i<2 else "，" if l else ""}<span lang="fr">{l}</span></span></li>' for q,c,l,a,b in MAR if q==d)+'</ul></div>' for d in(1,2,3,5,6,7))
-  inf='' if i else f'<section class="sec deux notes"><div><h2>{v("info")}</h2></div><div class="liste regles">'+''.join(f'<div data-fin="{f}"><h3>{t}</h3><p>{d} <a class="src" href="{u}">{s}</a></p></div>' for t,d,f,s,u in INFOS)+'</div></section>'
-  D=dict(i=i,mar=[[d,c,l,plage(i,a,b)] for d,c,l,a,b in MAR],sans=SANS,dec=DEC,fer=FERIES,t=V['js'][i],mai=Mr)
-  return haut(i,'ain',v('h'),v('p'))+f'<section class="sec jour" id="aujourdhui"><h2 id="jour">{v("auj")}</h2><div class="cote"><div><h3>{v("mar")}</h3><div id="mj"></div></div><div><h3>{v("dec")}</h3><div id="dj"></div></div></div></section>'+inf\
-  +f'<section class="sec pale deux" id="mairie"><div><h2>{v("mai")}</h2></div><div><label for="com">{v("ch")}</label><select id="com" lang="fr"><option value="">...</option>'+''.join(f'<option>{m[0]}</option>' for m in Mr)+f'</select><div id="ma" role="status"></div><p class="src">{v("s3")}</p></div></section>'+soin(i)\
-  +f'<section class="sec haute" id="marches"><h2>{v("sem")}</h2><div class="sem">{sem}</div><p class="src" style="margin-top:26px">{v("s1")} {v("s2")}</p></section>'\
-  +f'<section class="sec deux"><div><h2>{v("aide")}</h2></div><div class="liste"><a href="{lien(i,"venir")}"><h3>{v("tr")}</h3><span>Visit Plaine</span></a>'+''.join(f'<a href="{u}" rel="noopener"><h3>{a[i]}</h3><span lang="fr">{b}</span></a>' for a,b,u in V['A'])+f'</div></section><section class="sec bleu"><h2 style="max-width:18em">{v("v")}</h2><a class="bt" href="mailto:contact@visitplaine.fr?subject=Vivre%20ici">{v("vb")}</a></section>'\
-  +'<script>{const D='+json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';'+open(ICI+'/vivre.js').read()+'}</script>'
+from blocs import img,haut,t,mos
+from sorties import tuiles as sorties
+from photos import leg
+from zones_vue import CENTRE
+CR='class="src" style="padding:0 var(--m) 40px"'
+def donnees():return dict(i=0,mar=[[d,c,l,plage(0,a,b)] for d,c,l,a,b in MAR],sans=SANS,dec=DEC,fer=FERIES,t=V['js'][0],mai=[m+CENTRE.get(m[0],[None,None]) for m in mairies()])
+def js():return '<script>{const D='+json.dumps(donnees(),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';'+open(ICI+'/vivre.js').read()+'}</script>'
+def commune(h='h2'):
+  return f'<section class="com" id="mairie"><div class="vue"><img id="vue" src="/medias/ciel-lagnieu-1280.webp" alt="Votre commune, vue du ciel"></div><div class="d"><{h}>Votre commune</{h}><label for="com" class="src" style="position:absolute;clip-path:inset(50%)">Choisissez votre commune</label><select id="com">'+''.join(f'<option{" selected" if m[0]=="Lagnieu" else ""}>{m[0]}</option>' for m in mairies())+'</select><div id="ma" role="status"></div></div></section>'
+def ouvert():return '<section class="jour" id="aujourdhui"><h2>Ouvert aujourd’hui</h2><div><ul id="mj"></ul><ul id="dj"></ul></div></section>'
+NUM='<section class="num"><div><b><a href="tel:15">15</a></b><span>Le SAMU</span></div><div><b><a href="tel:17">17</a></b><span>La police, la gendarmerie</span></div><div><b><a href="tel:112">112</a></b><span>Partout en Europe</span></div><div><b><a href="tel:3237">3237</a></b><span>La pharmacie de garde</span></div></section>'
+def notes():return '<section class="sec deux notes"><div><h2>À noter</h2></div><div class="liste regles">'+''.join(f'<div data-fin="{f}"><h3>{a}</h3><p>{d} <a class="src" style="text-decoration:underline" href="{u}" rel="noopener">{s}</a></p></div>' for a,d,f,s,u in INFOS)+'</div></section>'
+def accueil(lien,date):
+  return f'<section class="film court">{img("pont","max(100vw,120vh)",True,leg("pont",0))}<div><h1 id="jour">Vivre ici.</h1><p>L’Albarine, à Saint-Rambert-en-Bugey.</p></div></section>'+ouvert()\
+  +f'<h2 class="tit">On sort ?</h2>'+sorties(0,date,4)+f'<p style="padding:22px var(--m) 60px"><a class="plus" href="{lien(0,"agenda")}">Toutes les sorties</a></p>'+commune()+notes()\
+  +mos(t(0,'rambert','Les marchés','Du lundi au dimanche.',lien(0,'marches'),'',(4,1))+t(0,'passerelle','Se soigner','Urgences, garde, médecins.',lien(0,'sante'),'',(4,1))+t(0,'mairie','Vos démarches','Quelqu’un vous aide, gratuitement.',lien(0,'demarches'),'P',(4,1)))+NUM\
+  +f'<section class="fin"><h2>Il se passe quelque chose chez vous ?</h2><a class="bt" href="mailto:contact@visitplaine.fr?subject=Vivre%20ici">Nous l’écrire</a></section>'+js()
+def communes(lien):return commune('h1')+f'<p class="src" style="padding:18px var(--m)">{V["s3"][0]} Vue du ciel : IGN.</p>'+js()
+def marches(lien):
+  sem=''.join(f'<div data-j="{d}"><h3>{V["JS"][0][d-1].capitalize()}</h3><ul>'+''.join(f'<li><b>{c}</b><span>{plage(0,a,b)}{", " if l else ""}{l}</span></li>' for q,c,l,a,b in MAR if q==d)+'</ul></div>' for d in(1,2,3,5,6,7))
+  return haut(0,'rambert','Les marchés.','Il y en a un presque tous les jours. Pas le jeudi.')+f'<section class="sec"><div class="sem">{sem}</div><p class="src" style="margin-top:30px">{V["s1"][0]}</p></section>'+ouvert()+mos(t(0,'fromagerie','Le soir, à Saint-Rambert','Le vendredi, de 15 h 30 à 18 h 30, place des Écoles.',lien(0,'commune'),'P',(6,1))+t(0,'hotel','Le dimanche, à Loyettes','De 8 h à 13 h, place des Mariniers.',lien(0,'commune'),'P',(6,1)))+js()
+def sante(lien):
+  n_=lambda n:n.replace(' ','')
+  return haut(0,'passerelle','Se soigner.','Les numéros à garder dans son téléphone.')+NUM+'<section class="sec pale deux"><div><h2>Urgences d’Ambérieu</h2><p>Hôpital privé d’Ambérieu, jour et nuit.</p></div><div><a class="gros" style="font-size:clamp(40px,6vw,92px)" href="tel:0474389595">04 74 38 95 95</a><p class="src" style="margin-top:22px"><a href="https://www.sante.fr/node/1264585">Santé.fr</a>, <a href="https://www.3237.fr/">3237.fr</a></p></div></section>'
+def demarches(lien):
+  n_=lambda n:n.replace(' ','')
+  return haut(0,'mairie','Vos papiers, avec quelqu’un.','Impôts, CAF, retraite, France Travail, carte grise : un conseiller vous aide, gratuitement.')+'<section class="sec deux"><div><h2>France Services, près de chez vous</h2></div><div class="liste">'+''.join(f'<div><h3>{c}</h3><a class="num1" href="tel:{n_(n)}">{n}</a><small>{r}<br>{"<br>".join(h)}</small></div>' for c,r,n,h in FS)+f'<p class="src" style="margin-top:18px"><a href="https://cc-plainedelain.fr/les-services/solidarite-et-proximite/les-maisons-france-services/">{FST[0][2]}</a></p></div></section>'\
+  +'<section class="sec bleu deux"><div><h2>Et aussi</h2></div><div class="liste">'+''.join(f'<a href="{u}" rel="noopener"><h3>{a[0]}</h3><span style="color:#d3e3f1">{b}</span></a>' for a,b,u in V['A'])+'</div></section>'+commune()+js()

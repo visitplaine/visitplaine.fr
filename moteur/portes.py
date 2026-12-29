@@ -61,7 +61,7 @@ E_=dict(
 titre=('Entreprises de la Plaine de l’Ain','Business in the Plaine de l’Ain','法国安省平原企业'),
 h=('Fabriqué ici.','Made here.','本地制造。'),
 p=('Des canapés, des pots en verre, des fenêtres, des vaccins. Et bientôt des freins d’avion.','Sofas, glass jars, windows, vaccines. And soon, aircraft brakes.','沙发、玻璃罐、门窗、疫苗，不久还有飞机刹车。'),
-c=(('5 800','établissements dans la Plaine de l’Ain','businesses in the Plaine de l’Ain','家机构落户安省平原'),('190','entreprises au Parc industriel, le plus grand de la région','companies in the industrial park, the largest in the region','家企业入驻大区最大工业园'),('8 000','emplois dans ce parc','jobs in the park','个园区就业岗位')),
+c=(('5 800','établissements dans la Plaine de l’Ain','businesses in the Plaine de l’Ain','家机构落户安省平原'),('188','entreprises au Parc industriel, le plus grand de la région','companies in the industrial park, the largest in the region','家企业入驻大区最大工业园'),('8 001','salariés dans ce parc','jobs in the park','个园区就业岗位')),
 qui=('Qui fait quoi ?','Who makes what?','谁在制造什么？'),
 tous=('Toutes les entreprises','All companies','所有企业'),
 agir=('Par où commencer ?','Where to start','从哪里开始？'),
@@ -76,15 +76,19 @@ aussi=('À découvrir aussi','More companies','更多企业'),source=('Sources :
 def sources(i,S):return f'<p class="src">{E_["source"][i]} '+', '.join(f'<a href="{u}" lang="fr">{n}</a>' for n,u in S)+'</p>'
 def mail(o,c=''):return f'mailto:{W}?subject={quote(o)}'+(f'&amp;body={quote(c)}' if c else '')
 def rangs(i,lien,K):return '<div class="liste fab">'+''.join(f'<a href="{lien(i,"e:"+k)}"><h3 lang="fr">{F[k]["nom"]}</h3><span>{F[k]["metier"][i]}</span><span lang="fr">{F[k]["ville"]}</span></a>' for k in K)+'</div>'
-CORPS=('Bonjour,\n\nNom de l’entreprise :\nCommune :\nCe que nous faisons :\nCe dont nous sommes fiers :\nSite internet :\nLa personne à contacter :\n','Hello,\n\nCompany name:\nTown:\nWhat we do:\nWhat we are proud of:\nWebsite:\nContact person:\n','您好，\n\n企业名称：\n所在市镇：\n我们的业务：\n我们引以为豪的：\n网站：\n联系人：\n')
-def entreprises(i,haut,lien):
+CORPS=('Bonjour,\n\nEntreprise et commune :\nCe que nous faisons, en une phrase :\nSite internet :\n\nJe joins 3 photos. J’ai le droit de les utiliser et j’autorise Visit Plaine à les publier avec ces informations.\nOui / Non :\n\nPersonne à contacter (ne sera pas publiée) :\n','Hello,\n\nCompany and town:\nWhat we do, in one sentence:\nWebsite:\n\nI attach 3 photos. I have the right to use them and I allow Visit Plaine to publish them with this information.\nYes / No:\n\nContact person (will not be published):\n','您好，\n\n企业名称与市镇：\n一句话介绍业务：\n网站：\n\n附上 3 张照片。我有权使用这些照片，并授权 Visit Plaine 将其与上述信息一同发布。\n是 / 否：\n\n联系人（不会公开）：\n')
+from blocs import img,haut,t,mos,film,duo
+VUE={'Briord':'ciel-briord','Lagnieu':'ciel-lagnieu','Saint-Maurice-de-Rémens':'ciel-remens','Ambérieu-en-Bugey':'ciel-amberieu'}
+vue=lambda k:'ciel-vulbas' if k=='edf-bugey' else VUE.get(F[k]['ville'],'ciel-parc')
+def noms(i,lien,K,h='',cl=''):return f'<section class="noms {cl}">'+(f'<h2>{h}</h2>' if h else '')+''.join(f'<a href="{lien(i,"e:"+k)}"><b lang="fr">{F[k]["nom"]}</b><span>{F[k]["metier"][i]}<br><span lang="fr">{F[k]["ville"]}</span></span></a>' for k in K)+'</section>'
+def ajouter(i):
+  T=(('Votre entreprise n’y est pas ?','Une phrase, trois photos, votre accord. On écrit la fiche, vous la relisez, on la met en ligne.','Envoyer mes trois photos'),('Is your company missing?','One sentence, three photos, your consent. We write the page, you read it, we put it online.','Send my three photos'),('您的企业不在其中？','一句话、三张照片和您的授权。我们撰写，您审阅，然后发布。','发送三张照片'))[i]
+  return f'<section class="fin"><h2>{T[0]}</h2><p>{T[1]}</p><a class="bt" href="{mail("Visit Plaine, "+E_["vb"][i],CORPS[i])}">{T[2]}</a></section>'
+def entreprises(i,lien):
   e=lambda k:E_[k][i]
-  return haut(i,'',e('h'),e('p'))+'<section class="sec chiffres">'+''.join(f'<div><div class="gros">{c[0] if i!=1 else c[0].replace(" ",",")}</div><p>{c[i+1]}</p></div>' for c in E_['c'])+'</section>'\
-  +f'<section class="sec"><h2 style="margin-bottom:26px">{e("qui")}</h2>{rangs(i,lien,F)}'+sources(i,((CCPA,'https://cc-plainedelain.fr/entreprendre/le-territoire/lenvironnement-economique/'),('Parc industriel de la Plaine de l’Ain','https://www.plainedelain.fr/decouvrir/'))).replace('class="src"','class="src" style="margin-top:22px"')+'</section>'\
-  +f'<section class="sec bleu deux"><div><h2>{e("v")}</h2></div><div><p style="margin-top:0">{e("vp")}</p><a class="bt" href="{mail("Visit Plaine, "+e("vb"),CORPS[i])}">{e("vb")}</a></div></section>'\
-  +f'<section class="sec haute deux"><div><h2>{e("agir")}</h2></div><div class="liste">'+''.join(f'<a href="{u}" rel="noopener"><h3>{a[i]}</h3><span lang="fr">{b}</span></a>' for a,b,u in E_['A'])+'</div></section>'
-def fiche(i,k,haut,lien):
+  C='<section class="num tr">'+''.join(f'<div><b>{c[0] if i!=1 else c[0].replace(" ",",")}</b><span>{c[i+1]}</span></div>' for c in E_['c'])+'</section>'
+  return haut(i,'ciel-parc',e('h'),e('p'))+noms(i,lien,F)+C+sources(i,((CCPA,'https://cc-plainedelain.fr/entreprendre/le-territoire/lenvironnement-economique/'),('Le Journal des Entreprises, au 31 décembre 2025','https://www.lejournaldesentreprises.com/breve/le-pipa-repasse-le-cap-des-8-000-emplois-2142510'))).replace('class="src"','class="src" style="padding:0 var(--m) 48px"')+ajouter(i)
+def fiche(i,k,lien):
   f=F[k];e=lambda q:E_[q][i];K=list(F);j=K.index(k);S=(K[j+1:]+K[:j])[:4]
-  return haut(i,'',f['nom'],f['phrase'][i],' lang="fr"')+f'<section class="sec deux"><div><div class="gros">{f["n"]}</div><p>{f["leg"][i]}</p></div><div class="faits">'+''.join(f'<h2>{x[0][i]}</h2><p>{x[1][i]}</p>' for x in(f['t'],f['u']) if x)+'</div></section>'\
-  +f'<section class="sec pale deux"><div><h2 lang="fr">{f["ville"]}</h2><p><a class="plus" href="https://www.google.com/maps/search/?api=1&amp;query={quote(f["nom"]+" "+f["ville"])}" target="_blank" rel="noopener">{e("ca")}</a></p></div><div><dl class="liste"><div><dt>{e("me")}</dt><dd>{f["metier"][i]}</dd></div><div><dt>{e("si")}</dt><dd><a class="plus" href="{f["site"]}" lang="fr" rel="noopener">{f["site"].split("/")[2].replace("www.","")}</a></dd></div></dl><p class="src">{e("note")}</p>{sources(i,f["src"])}<p><a class="plus nl" href="{mail("Visit Plaine, "+f["nom"])}">{e("co")}</a></p></div></section>'\
-  +f'<section class="sec haute"><div class="tete"><h2>{e("aussi")}</h2><a class="plus" href="{lien(i,"entreprises")}">{e("tous")}</a></div>{rangs(i,lien,S)}</section>'
+  return haut(i,vue(k),f['nom'],f['phrase'][i],' lang="fr"')+f'<section class="sec deux"><div><div class="gros">{f["n"]}</div><p>{f["leg"][i]}</p></div><div>'+''.join(f'<h2{" style=margin-top:44px" if n else ""}>{x[0][i]}</h2><p>{x[1][i]}</p>' for n,x in enumerate(x for x in(f['t'],f['u']) if x))+'</div></section>'\
+  +f'<section class="sec pale deux"><div><h2 lang="fr">{f["ville"]}</h2><p><a class="plus" href="https://www.google.com/maps/search/?api=1&amp;query={quote(f["nom"]+" "+f["ville"])}" target="_blank" rel="noopener">{e("ca")}</a></p></div><div><dl class="liste"><div><dt>{e("me")}</dt><dd>{f["metier"][i]}</dd></div><div><dt>{e("si")}</dt><dd><a class="plus" href="{f["site"]}" lang="fr" rel="noopener">{f["site"].split("/")[2].replace("www.","")}</a></dd></div></dl><p class="src">{e("note")}</p>{sources(i,f["src"])}<p><a class="plus nl" href="{mail("Visit Plaine, "+f["nom"])}">{e("co")}</a></p></div></section>'+noms(i,lien,S,e('aussi'),'s')

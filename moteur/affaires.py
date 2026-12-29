@@ -1,0 +1,30 @@
+# Business : accueil, actualités, s'installer, se rencontrer. En français. Chaque fait renvoie à sa source.
+from blocs import img,haut,t,mos,film
+import portes as P
+W='contact@visitplaine.fr'
+# date affichée, titre, une phrase, photo, source, adresse
+ACT=[
+('Projet, 2030','Safran veut fabriquer ses freins d’avion ici','450 millions d’euros et 250 emplois annoncés d’ici 2036, à Saint-Vulbas. L’usine n’est pas encore construite.','ciel-vulbas','Le Journal des Entreprises','https://www.lejournaldesentreprises.com/article/safran-fait-atterrir-sa-nouvelle-usine-de-freins-carbone-dans-la-plaine-de-lain-2124734'),
+('Mai 2026','Le parc repasse les 8 000 emplois','176 postes de plus en un an. L’industrie en a créé 149.','ciel-parc','Le Journal des Entreprises','https://www.lejournaldesentreprises.com/breve/le-pipa-repasse-le-cap-des-8-000-emplois-2142510'),
+('Août 2026','Près de 1 100 élèves ingénieurs en piste à Transpolis','56 équipes, et des voitures construites de leurs mains.','ciel-remens','Formula Student, communauté de communes','https://cc-plainedelain.fr/economie/formula-student/'),
+('En attente','EDF veut deux nouveaux réacteurs au Bugey','Le débat public s’est tenu du 28 janvier au 15 mai 2025. Il manque les autorisations.','ciel-vulbas','Communauté de communes','https://cc-plainedelain.fr/entreprendre/les-grands-projets/epr-2/'),
+('En projet','Un campus de l’aéronautique sur la base d’Ambérieu','La Région y prépare des formations aux métiers de l’avion et de l’espace.','ciel-amberieu','Communauté de communes','https://cc-plainedelain.fr/entreprendre/les-grands-projets/le-campus-aeronautique-et-spatial/'),
+('À l’atelier','Chez Ligne Roset, un an pour apprendre le geste','À Briord, deux tapissiers forment les nouveaux, dans l’atelier où se font les canapés.','ciel-briord','Ligne Roset','https://www.ligne-roset.com/en/french-craftsmanship'),
+]
+JDE='https://www.lejournaldesentreprises.com/'
+CHIF='<section class="num tr"><div><b>8 001</b><span>salariés dans le parc industriel</span></div><div><b>188</b><span>entreprises sur ce même parc</span></div><div><b>5 800</b><span>établissements dans toute la Plaine</span></div></section><p class="src" style="padding:0 var(--m) 48px">Parc : 31 décembre 2025, <a href="https://www.lejournaldesentreprises.com/breve/le-pipa-repasse-le-cap-des-8-000-emplois-2142510" rel="noopener">Le Journal des Entreprises</a>. Plaine : communauté de communes.</p>'
+def villes(lien):return '<h2 class="tit">Vous venez travailler ici ?</h2>'+mos(t(0,'ciel-amberieu','Ambérieu-en-Bugey','La gare, l’hôpital, le marché du mercredi.',lien(0,'commune')+'?c=Ambérieu-en-Bugey','P',(6,1))+t(0,'ciel-meximieux','Meximieux','Lyon à 32 minutes en train.',lien(0,'commune')+'?c=Meximieux','P',(6,1))+t(0,'etang','Lagnieu','Le marché du lundi.',lien(0,'commune')+'?c=Lagnieu','',(6,1))+t(0,'cloitre2','Ambronay','L’abbaye au milieu du bourg.',lien(0,'commune')+'?c=Ambronay','',(6,1)),'min(38vw,480px)')
+def accueil(lien):
+  a=ACT[0]
+  return film('parc','8 001 personnes travaillent ici.','188 entreprises sur un seul parc, au bord du Rhône.',True,'parc')\
+  +f'<section class="fin"><h2>Le parc, entreprise par entreprise.</h2><p>Qui fabrique, qui expédie, et depuis quand.</p><a class="bt" href="{lien(0,"parc")}">Ouvrir la carte</a></section>'\
+  +f'<section class="une"><a class="a" href="{lien(0,"actus")}">{img(a[3],"(max-width:900px) 100vw,58vw")}<div><h2>{a[1]}</h2><p>{a[2]}</p></div></a><div class="c">'+''.join(f'<a href="{lien(0,"actus")}"><h3>{b[1]}</h3><p>{b[2]}</p></a>' for b in ACT[1:4])+'</div></section>'\
+  +P.noms(0,lien,list(P.F)[:7],'Ils sont ici, ou ils arrivent')+villes(lien)+P.ajouter(0)
+def actus(lien):
+  a=ACT[0]
+  return haut(0,a[3],a[1],a[2])+f'<p class="src" style="padding:22px var(--m) 0">Source : <a href="{a[5]}" rel="noopener">{a[4]}</a></p><section class="act">'+''.join(f'<a href="{u}" rel="noopener"><time>{d}</time><div><h2>{h}</h2><p>{p}</p><small>{s}</small></div></a>' for d,h,p,ph,s,u in ACT[1:])+f'</section><section class="fin"><h2>Vous embauchez, vous ouvrez, vous agrandissez ?</h2><a class="bt" href="mailto:{W}?subject=Actualit%C3%A9%20Business">Nous le dire</a></section>'
+def installer(lien):
+  return haut(0,'mairie','S’installer ici.','Un terrain, une équipe, une maison.')+CHIF+'<section class="sec bleu deux"><div><h2>À qui parler ?</h2></div><div class="liste">'+''.join(f'<a href="{u}" rel="noopener"><h3>{x[0]}</h3><span style="color:#d3e3f1">{b}</span></a>' for x,b,u in P.E_['A'][1:]+P.E_['A'][:1])+'</div></section>'+villes(lien)+f'<section class="dep"><h2>Vos équipes viennent d’où ?</h2><a class="l" href="{lien(0,"venir")}?de=lyon"><b>Lyon</b><i>32 min</i><span>en train</span></a><a class="l" href="{lien(0,"venir")}?de=gva"><b>Genève</b><i>1 h 51</i><span>en train</span></a></section>'
+def rencontres(lien):
+  return haut(0,'place','Se rencontrer.','8 001 personnes travaillent côte à côte. Combien se connaissent ?')+f'<section class="fin"><h2>Qui aimeriez-vous rencontrer ?</h2><p>Un voisin de zone, un fournisseur, une école, un futur collègue. Écrivez-nous, on essaie de vous présenter.</p><a class="bt" href="mailto:{W}?subject=Se%20rencontrer">Je veux en être</a></section>'\
+  +mos(t(0,'archives2','L’abbaye d’Ambronay','Un cloître, une église, des tours.',lien(0,'ambronay'),'P',(6,1))+t(0,'colline','Pérouges','À 32 minutes de Lyon en train.',lien(0,'perouges'),'P',(6,1)))

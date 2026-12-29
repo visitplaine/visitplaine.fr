@@ -63,16 +63,19 @@ l=('Une ville du Moyen Âge, une forteresse, une vallée.','A medieval town, a f
 e=('Racontez-nous la scène.','Tell us about the scene.','说说您的场景。'),ep=('Le lieu rêvé, les dates, la taille de l’équipe, un drone ou non. Même si l’idée paraît folle.','The place you have in mind, the dates, the crew size, drone or no drone. Even if it sounds crazy.','理想地点、日期、团队规模、是否使用无人机。再大胆的想法也可以。'),
 eb=('Décrire mon tournage','Describe my shoot','描述我的拍摄'),
 m=('Production et pays :\nType de projet (film, série, pub, clip, photo) :\nLa scène en quelques mots :\nLieu souhaité :\nDates :\nTaille de l’équipe et véhicules :\nDrone, nuit, rue fermée, effets :\n','Production company and country:\nProject (film, series, advert, music video, photo):\nThe scene in a few words:\nPlace you have in mind:\nDates:\nCrew size and vehicles:\nDrone, night, closed street, effects:\n','制作公司与国家：\n项目类型（电影、剧集、广告、MV、照片）：\n场景简述：\n理想地点：\n日期：\n团队人数与车辆：\n无人机、夜间、封路、特效：\n'))
-def tournages(i,haut,lien,img,tuiles,FILMS):
+from blocs import img,haut,t,mos,fig
+from photos import leg
+def tournages(i,lien,LIEUX,FILMS):
   x=lambda k:X[k][i];Z=json.load(open(ICI+'/zones.json'));M={m[0]:m for m in json.load(open(ICI+'/mairies.json'))}
-  ligne=lambda t,d,u,lab:f'<div><h3>{t}</h3><p>{d}'+(f' <a class="src" href="{u}" rel="noopener">{lab}</a>' if u else '')+'</p></div>'
-  poss=''.join(f'<section class="sec deux notes{" pale" if n==1 else " haute" if n==2 else ""}"><div>'+(f'<h2>{x("q")}</h2>' if n==0 else '')+f'<h3 class="verdict {k}">{x(k)}</h3></div><div class="liste regles">'+''.join(ligne(*a,x('src')) for a in x('o')[n])+'</div></section>' for n,k in enumerate(('oui','acc','non')))
+  ligne=lambda t_,d,u,lab:f'<div><h3>{t_}</h3><p>{d}'+(f' <a class="src" style="text-decoration:underline" href="{u}" rel="noopener">{lab}</a>' if u else '')+'</p></div>'
+  poss=''.join(f'<details class="v"{" open" if n==0 else ""}><summary>{x(k)}<span>{" / ".join(a[0] for a in x("o")[n])}</span></summary><div class="liste regles">'+''.join(ligne(*a,x('src')) for a in x('o')[n])+'</div></details>' for n,k in enumerate(('oui','acc','non')))
   D=dict(z=Z,m={k:[v[2],v[3]] for k,v in M.items()},t=x('js'),f=x('fal'))
   mail='mailto:contact@visitplaine.fr?subject='+quote(('Tournage','Film shoot','影视拍摄')[i])+'&amp;body='+quote(x('m').replace('\n','\r\n'))
-  return haut(i,'ruelle',x('h'),x('p'))+poss\
+  L=(('halle','perouges',7,'P'),('cour','allymes',5,''),('galerie','ambronay',5,''),('brume','albarine',7,'P'),('venelle','perouges',4,''),('neige','allymes',4,''),('viaduc','albarine',4,'P'))
+  return haut(i,'ruelle',x('h'),x('p'))+f'<h2 class="tit">{x("l")}</h2>'+mos(''.join(t(i,ph,LIEUX[q]['nom'],leg(ph,i),lien(i,q),c,(g,1),nom=True) for ph,q,g,c in L),'min(40vw,540px)')\
+  +f'<section class="sec"><h2 style="margin-bottom:26px">{x("q")}</h2>{poss}</section>'\
   +f'<section class="sec bleu deux lieu"><div><h2>{x("c")}</h2><p>{x("cp")}</p></div><div><label for="com">{x("ch")}</label><select id="com" lang="fr"><option value="">...</option>'+''.join(f'<option>{k}</option>' for k in M)+f'</select><dl id="ou" role="status"></dl><p class="src">{x("note")}</p></div></section>'\
-  +f'<section class="sec haute"><h2 style="max-width:16em;margin-bottom:30px">{x("l")}</h2>{tuiles(i,("perouges","allymes","albarine"),"large")}</section>'\
-  +f'<section class="sec deux notes"><div><h2>{x("a")}</h2></div><div class="liste regles">'+''.join(ligne(t,d,u or lien(i,'vivre')+'#mairie',x('off') if u else ('Les 53 mairies','All 53 town halls','53 个市政厅')[i]) for t,d,u in x('A'))+'</div></section>'\
-  +f'<section class="sec deux haute"><div><h2>{x("f")}</h2></div><div class="liste">'+''.join(f'<div><h3 lang="fr">{a}</h3><span>{b}</span></div>' for a,b in FILMS)+'</div></section>'\
-  +f'<section class="sec bleu"><h2>{x("e")}</h2><p style="max-width:34em">{x("ep")}</p><a class="bt" href="{mail}">{x("eb")}</a></section>'\
+  +f'<section class="noms s"><h2>{x("f")}</h2>'+''.join(f'<div><b lang="fr">{a}</b><span>{b}</span></div>' for a,b in FILMS)+'</section>'\
+  +f'<section class="sec haute deux"><div><h2>{x("a")}</h2></div><div class="liste regles">'+''.join(ligne(t_,d,u or (lien(0,'commune')),x('off') if u else ('Les 53 mairies','All 53 town halls','53 个市政厅')[i]) for t_,d,u in x('A'))+'</div></section>'\
+  +f'<section class="fin"><h2>{x("e")}</h2><p>{x("ep")}</p><a class="bt" href="{mail}">{x("eb")}</a></section>'\
   +'<script>{const D='+json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+''';const T=D.t,C=document.querySelector('#com'),O=document.querySelector('#ou'),e=(t,x,l)=>{const n=document.createElement(t);n.textContent=x;if(l)n.lang='fr';return n},R=(t,P)=>{const d=document.createElement('div'),b=document.createElement('dd');P.forEach(p=>b.append(p));d.append(e('dt',t),b);O.append(d)},v=()=>{O.textContent='';const z=D.z[C.value];if(!z)return;const P=[];if(z.v)P.push(e('p',T.v));z.h.forEach(([h,p])=>P.push(e('p',T.h.replace('{h}',h).replace('{p}',p))));if(z.i)P.push(e('p',T.i.replace('{p}',z.i)));R(T.dr,P);R(T.na,z.n.length?z.n.map(n=>n=='#'?e('p',D.f):e('p',n,1)):[e('p',T.r)]);const m=D.m[C.value],p=document.createElement('p');[[m[0]&&'tel:'+m[0].replace(/ /g,''),m[0]],[m[1],T.s]].forEach(([h,t])=>{if(h){const a=e('a',t);a.className='plus';a.href=h;p.append(a)}});R(T.ma,[p])};C.value='Pérouges';C.onchange=v;v()}</script>'''

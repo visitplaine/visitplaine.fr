@@ -1,6 +1,5 @@
 # L'histoire du pays, dans l'ordre. Chaque récit a été relu sur la page citée le 29/12/2026. Ordre des textes : fr, en, zh.
 # clé du lieu, photo, date affichée, titre, texte, sources (nom, adresse)
-from textes import LIBRES
 AMB=('Abbaye d’Ambronay','https://www.ambronay.org/l-abbaye/historique/historique-7746a727')
 HT=dict(nom=('Histoire','History','历史'),t=('Ce qui s’est passé ici.','What happened here.','这里发生过的事。'),
  p=('Douze siècles, de l’abbaye d’Ambronay à la bataille de Meximieux. Chaque récit renvoie à sa source.','Twelve centuries, from Ambronay abbey to the battle of Meximieux. Every story links to its source.','十二个世纪，从昂布罗奈修道院到梅克西米约之战。每个故事都附有出处。'),
@@ -31,10 +30,11 @@ HIST=[
   ('Américains et maquisards tiennent la ville, au pied de Pérouges. La 11e division blindée allemande attaque et entre jusqu’au centre. Au poste de commandement, même les secrétaires et les cuisiniers se battent. Les Allemands se retirent vers trois heures du matin. La commune compte dix morts parmi ses habitants et sept immeubles détruits. Elle a reçu la médaille de la Résistance.','American troops and French Resistance fighters held the town, at the foot of Pérouges. The German 11th Panzer Division attacked and reached the centre. At the command post even the clerks and kitchen staff fought. The Germans withdrew at about three in the morning. The town records ten residents killed and seven buildings destroyed. It was awarded the French Resistance Medal.','美军与法国抵抗战士守卫着佩鲁日山脚下的小城。德军第 11 装甲师发起进攻，一度攻入市中心。指挥所里，连文书和炊事兵也投入战斗。凌晨三点左右，德军撤退。据市政府记载，十名居民遇难，七栋建筑被毁。该市后来获颁法国抵抗奖章。'),(('Département de l’Ain','https://patrimoines.ain.fr/n/destructions-ruines-de-guerre-dans-l-ain/n:1602'),('Ville de Meximieux','https://ville-meximieux.fr/ma-ville/decouvrir-meximieux/'),('US Army, histoire officielle','https://www.ibiblio.org/hyperwar/USA/USA-E-Riviera/USA-E-Riviera-10.html'))),
 ]
 def sources(i,S):return f'<p class="src">{HT["src"][i]} '+', '.join(f'<a href="{u}" target="_blank" rel="noopener" lang="fr">{n}</a>' for n,u in S)+'</p>'
+PHH=dict(perouges=('colline','ruelle','ciel-meximieux'),allymes=('neige','ciel-amberieu'),albarine=('brume',),ambronay=('portail',),dombes=('ciel-etangs',),chazey=('ciel-chazey',),bugey=('croix',),confluence=('ciel-conf',))
 def recits(i,img,lien,LIEUX,cle=None):
-  o=''
-  for k,ph,d,t,x,S in HIST:
-    if cle and k!=cle:continue
-    im='' if cle or ph not in LIBRES else f'<a href="{lien(i,k)}" tabindex="-1" aria-hidden="true">{img(ph,"(max-width:760px) 100vw,33vw")}</a>'
-    o+=f'<article><p class="an">{d[i]}</p><div><h3>{t[i]}</h3><p>{x[i]}</p>{sources(i,S)}{"" if cle else f"""<a class="plus" href="{lien(i,k)}" lang="fr">{LIEUX[k]["nom"]}</a>"""}</div>{im}</article>'
-  return f'<div class="recits{" court" if cle else ""}">{o}</div>'
+  if cle:return '<div class="recits court1">'+''.join(f'<article><div style="padding:30px 0"><p class="an">{d[i]}</p><h3>{t[i]}</h3><p>{x[i]}</p>{sources(i,S)}</div></article>' for k,ph,d,t,x,S in HIST if k==cle)+'</div>'
+  vu={};o=''
+  for k,_,d,t,x,S in HIST:
+    n=vu.get(k,0);vu[k]=n+1
+    o+=f'<article><a href="{lien(i,k)}" tabindex="-1" aria-hidden="true">{img(PHH[k][n],"(max-width:900px) 100vw,58vw")}</a><div><p class="an">{d[i]}</p><h3>{t[i]}</h3><p>{x[i]}</p>{sources(i,S)}<a class="plus" href="{lien(i,k)}" lang="fr">{LIEUX[k]["nom"]}</a></div></article>'
+  return f'<div class="recits">{o}</div>'
