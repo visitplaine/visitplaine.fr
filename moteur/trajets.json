@@ -1,0 +1,15 @@
+{
+ "releve": "2026-12-29",
+ "prix": {
+  "rx":      {"valeur": 16.0, "ar": 28.0, "monnaie": "EUR", "quoi": "Rhônexpress, adulte, aller et aller-retour (dès le 4 janvier 2027)", "source": "https://www.rhonexpress.fr/fr_FR/tarifs"},
+  "gva":     {"valeur": 3.0, "ar": 6.0, "monnaie": "CHF", "quoi": "Aéroport de Genève - Genève Cornavin, billet unireso zone 10", "source": "https://www.gva.ch/en/passengers/access-and-transport/trains/train-access"},
+  "lyo-mex": {"valeur": 9.6, "monnaie": "EUR", "quoi": "TER Lyon Part Dieu - Meximieux - Pérouges", "source": "https://www.ter.sncf.com/auvergne-rhone-alpes/trajet-lyon-meximieux-perouges"},
+  "lyo-vil": {"valeur": 9.8, "monnaie": "EUR", "quoi": "TER Lyon Part Dieu - Villars-les-Dombes", "source": "https://www.ter.sncf.com/auvergne-rhone-alpes/trajet-lyon-villars-les-dombes"},
+  "lyo-amb": {"valeur": 12.4, "monnaie": "EUR", "quoi": "TER Lyon Part Dieu - Ambérieu-en-Bugey", "source": "https://www.ter.sncf.com/auvergne-rhone-alpes/trajet-lyon-amberieu-en-bugey"},
+  "gve-mex": {"valeur": 28.4, "monnaie": "EUR", "quoi": "TER Genève Cornavin - Meximieux - Pérouges", "source": "https://www.ter.sncf.com/auvergne-rhone-alpes"},
+  "gve-amb": {"valeur": 25.9, "monnaie": "EUR", "quoi": "TER Genève Cornavin - Ambérieu-en-Bugey", "source": "https://www.ter.sncf.com/auvergne-rhone-alpes"},
+  "gve-lyo": {"valeur": 35.1, "monnaie": "EUR", "quoi": "TER Genève Cornavin - Lyon Part Dieu", "source": "https://www.ter.sncf.com/auvergne-rhone-alpes"},
+  "touquan": {"valeur": 2.5, "monnaie": "EUR", "quoi": "Touquan, un trajet", "source": "https://cc-plainedelain.fr/les-services/se-deplacer/touquan-transport-a-la-demande/"}
+ },
+ "minutes": {"rx": 29, "gva": 7, "lyo-mex": 32, "lyo-vil": 35, "lyo-amb": 25, "gve-mex": 111, "gve-amb": 92, "gve-lyo": 118}
+}
