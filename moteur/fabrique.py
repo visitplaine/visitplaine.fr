@@ -9,6 +9,7 @@ import lieux as VIEUX,trajet as TRAJ
 from histoire import HT,HIST,recits
 import portes as PORTES,vivre as VIVRE,tournages as TOURN,depuis as DEP,affaires as AFF,sorties as SORT,parc as PARC
 from blocs import *
+sys.path.insert(0,ICI+'/neuf');import fab as NEUF,fab2 as NEUF2
 import blocs,photos as PHOTOS
 # pages en français seulement : clé, adresse, nom
 FR=dict(vivre=('vivre-ici','Vivre ici'),marches=('vivre-ici/marches','Les marchés'),commune=('vivre-ici/ma-commune','Ma commune'),sante=('vivre-ici/sante','Santé'),demarches=('vivre-ici/demarches','Démarches'),business=('business','Business'),parc=('business/parc-industriel','Le parc'),actus=('business/actualites','Actualités'),installer=('business/s-installer','S’installer'),rencontres=('business/rencontres','Rencontres'))
@@ -25,8 +26,54 @@ ADR=[a for a in ADR if a['statut']=='retenu' or not PUBLIC]
 CACHE|={k for k,t_ in(('manger','table'),('dormir','nuit')) if not any(a['type']==t_ for a in ADR)}
 police=lambda f,n,w,u:f"@font-face{{font-family:'{f}';font-weight:{w};font-display:swap;src:url(/fonts/{n}.woff2) format('woff2');unicode-range:{u}}}"
 LAT='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';EXT='U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'
-CSS=''.join(police(*a) for a in(('Commissioner','commissioner-latin-1',400,LAT),('Commissioner','commissioner-latin-ext-0',400,EXT),('Commissioner','commissioner-latin-3',500,LAT),('Commissioner','commissioner-latin-ext-2',500,EXT),('Philosopher','philosopher-latin-400',400,LAT),('Philosopher','philosopher-latin-ext-400',400,EXT)))+open(ICI+'/style.css').read()
-open(R+'/style.css','w').write(CSS);VER=hashlib.md5(CSS.encode()).hexdigest()[:8]
+POL=''.join(police(*a) for a in(('Commissioner','commissioner-latin-1',400,LAT),('Commissioner','commissioner-latin-ext-0',400,EXT),('Commissioner','commissioner-latin-3','500 700',LAT),('Commissioner','commissioner-latin-ext-2','500 700',EXT),('Philosopher','philosopher-latin-400',400,LAT),('Philosopher','philosopher-latin-ext-400',400,EXT)))
+def regles(x):
+  # découpe une feuille en (sélecteur, contenu)
+  x=re.sub(r'/\*.*?\*/','',x,flags=re.S);o=[];k=0
+  while True:
+    a=x.find('{',k)
+    if a<0:return o
+    n=1;b=a+1
+    while n:n+={'{':1,'}':-1}.get(x[b],0);b+=1
+    o.append((x[k:a].strip(),x[a+1:b-1]));k=b
+CADRE=re.compile(r'(\.tete|\.fine|\.mondes|\.lang|\.barre|\.blanc|\.ouvert|\.logo|\.ois|\.rub|\.loupe|\.burger|\.pan|\.dans|\.lg|\.mi|\.ch|#trouve|\.ti|\.pied|\.fr2|\.bas3|\.saut|#tete)(?![\w-])')
+def cadre(x):
+  # ne garde que l'en-tête et le pied, sans toucher au reste de la page
+  o=''
+  for q,c in regles(x):
+    if q[:6]=='@media':
+      y=cadre(c);o+=f'{q}{{{y}}}' if y else '';continue
+    if q=='@keyframes vient':o+=f'{q}{{{c}}}';continue
+    S_=[]
+    for z in q.split(','):
+      z=z.strip()
+      if not CADRE.match(z):continue
+      S_.append(z if re.match(r'(\.tete|\.pied|\.bas3|\.saut|#tete)',z) else '.pied '+z if z[:4]=='.fr2' else ':is(.tete,.pied) '+z if z[:4]=='.ois' else '.tete'+z if re.match(r'\.(blanc|ouvert) ',z) else '.tete '+z)
+    if S_:o+=f'{",".join(S_)}{{{c}}}'
+  return o
+NCSS=open(ICI+'/neuf/style.css').read()
+BASE_=""":root{--v:#6a1846;--v2:#4e1033;--p:#f8f1f4}.tete :is(button,input,a),.pied a,.bas3 a{font:inherit;color:inherit;background:none;text-decoration:none}.tete :is(button,input){border:0;border-radius:0;padding:0;cursor:pointer;text-align:left}.tete ul,.pied ul{list-style:none;padding:0;margin:0}.tete svg,.pied svg{display:block}.tete input{height:auto;margin:0;display:block}.tete .mondes,.tete .rub{margin:0}.tete .loupe svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}.tete .bt{display:inline-block;min-height:0;margin:0;background:var(--v);color:#fff;font-weight:600;font-size:16px;padding:13px 22px;white-space:nowrap}.tete .bt:hover{background:var(--v2)}.tete summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font:400 27px/1.2 var(--t);padding:16px 0}.tete summary::-webkit-details-marker{display:none}.tete summary:after{content:"";width:10px;height:10px;border:solid var(--v);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px}.tete [open]>summary:after{transform:rotate(225deg)}.pied h3{font:400 23px/1.1 var(--t);letter-spacing:0}.saut{position:absolute;left:-999px}"""
+# pages intérieures : l'en-tête est posé sur la photo, ou blanc quand la page commence par du texte
+DANS=""".pied .src,.pied .src p,.pied .src a{color:#fff;opacity:1}.pied .src{max-width:none;margin:0;grid-column:1/-1;font-size:14.5px;border-top:1px solid #ffffff52;padding-top:18px}.pied .src a{text-decoration:none}.pied .src a:hover{text-decoration:underline}main .noms h2 span{display:inline;font:inherit;color:inherit;margin:0}.pied .src p{margin:0;max-width:none}.pied .fr2 .v{fill:#fff}.pied .fr2 .nous{fill:#fff;stroke:var(--v);stroke-width:2.2}main:has(>:is(.bleu,.dep):last-of-type)+.pied{border-top:1px solid #ffffff52}body.in{padding-top:105px}body.sur{padding-top:0}.in:not(.sur) .tete.blanc .fine{display:flex}.sur .film,.sur .court{height:min(100svh,860px)}.sur .court{height:min(84svh,760px)}.sur .film:before{content:"";position:absolute;inset:0 0 auto;height:240px;z-index:1;background:linear-gradient(rgba(34,16,26,.62),transparent)}main .logo{font:400 30px/1 var(--t)}.poste{top:0!important;height:100svh!important}html{scroll-padding-top:120px}@media(max-width:960px){body.in{padding-top:60px}body.sur{padding-top:0}.in:not(.sur) .tete.blanc .fine{display:none}}@media print{.tete,.pied,.bas3{display:none!important}body.in{padding:0}}"""
+VIEUX_=re.compile(r'(header|nav|\.logo|\.mondes|\.men|footer|\.pied|\.bas|(\.viv|\.biz)( |$))(?![\w-])|\.viv |\.biz ')
+def ancien(x):
+  o=''
+  for q,c in regles(x):
+    if q[:6]=='@media':o+=f'{q}{{{ancien(c)}}}';continue
+    if q[0]!='@':q=','.join(z for z in q.split(',') if not VIEUX_.match(z.strip()))
+    if q:o+=f'{q}{{{c}}}'
+  return o
+OLD=ancien(open(ICI+'/style.css').read())
+for a,b in(('#0b4f8a','#6a1846'),('#0c2233','#23171e'),('#526473','#655a60'),('#d5e0e9','#e6dce1'),('#093f6f','#4e1033'),('#e4eef6','#f8f1f4'),('#cfe1f0','#f0dee7'),('#d3e3f1','#f0dee7'),('#b9c8d5','#d7c8d0'),('#8fc3ee','#e6bacf'),('#9fb4c5','#b3a3ab'),('#0a1b2b','#1c1218'),('#8ea3b5','#b3a3ab'),('rgba(6,24,40','rgba(34,16,26'),('#061828','#23171e'),('#ffb648','#ffffff')):OLD=OLD.replace(a,b)
+CSS=POL+BASE_+cadre(NCSS)+OLD+DANS
+open(R+'/style.css','w').write(CSS);os.makedirs(R+'/accueil',exist_ok=True)
+JS={x:open(f'{ICI}/neuf/{x}.js').read() for x in 'cvib'}
+open(R+'/accueil/style.css','w').write(POL+NCSS)
+for x in 'cvib':open(f'{R}/accueil/{x}.js','w').write(JS[x])
+open(R+'/accueil/cadre.js','w').write('(()=>{const D={};'+JS['c']+'})()')
+open(R+'/accueil/trains.json','w').write(open(ICI+'/neuf/trains.json').read())
+VER=hashlib.md5((CSS+NCSS+''.join(JS.values())).encode()).hexdigest()[:8]
+ACC=NEUF.tout()
 brut=lambda s:re.sub('<[^>]+>','',s)
 def date(e,i):
   a,b=(D.date.fromisoformat(x) for x in e[2:4])
@@ -49,34 +96,43 @@ def monde(i,k):
 def lien(i,k):
   if k=='accueil' or (i and k in FR):return f'/{L[i]}/'
   return f'/{L[i]}/{SLUG[k][i] if k in SLUG else k}/'
-PAGES=[]
+PAGES=[];TITRES=[]
 LG=((0,'fr','FR','Français'),(1,'en','EN','English'),(2,'zh','中文','中文'))
+def menus(i):
+  # menu des pages anglaises et chinoises : trois rubriques, des photos
+  l=lambda q:lien(i,q);n=lambda q:NOM[q][i];q3=lambda *a:a[i]
+  return ((q3('','Where to go','景点'),'ou',[(LIEUX[q]['nom'],l(q)) for q in LIEUX],(('ruelle',q3('','Rue du Prince, Pérouges','佩鲁日 Rue du Prince'),l('perouges')),('galerie',q3('','The upper cloister, Ambronay','昂布罗奈修道院回廊'),l('ambronay')))),
+  (q3('','Plan your trip','行程规划'),'venir',[(n(q),l(q)) for q in('venir','lyon','geneve','itineraires','agenda','histoire','voir')],(('colline',q3('','Pérouges from the fields','从田野看佩鲁日'),l('venir')),('tarte',q3('','The Pérouges galette','佩鲁日糖饼'),l('perouges')))),
+  (q3('','Work with us','合作'),'pro',[(n(q),l(q)) for q in('agences','tournages','entreprises')],(('ciel-parc',q3('','The industrial park from the air','俯瞰工业园'),l('entreprises')),('place',q3('','The lime tree square, Pérouges','佩鲁日椴树广场'),l('tournages')))))
+def habille(i,k,mo,interieur):
+  alt=[lien(j,'entreprises' if j and mo=='b' and k in FR else k) for j in range(3)]
+  if i==0:
+    m=dict(v=0,i=1,b=2)[mo];a=ACC[m];T_=NEUF.tete(0,m,a['menu'],a['bt'],a['ex'],alt,NEUF.MON[m][1] if interieur else '');P_=NEUF.pied(0,m,NEUF.COLFR,NEUF.BASFR,interieur)
+    if interieur:T_=T_.replace(f'class="bt" href="#',f'class="bt" href="{NEUF.MON[m][1]}#')
+    return NEUF.net(T_),NEUF.net(P_)
+  n=lambda q:LIEUX[q]['nom'] if q in LIEUX else NOM[q][i];Q=lambda *K_:[(n(q),lien(i,q)) for q in K_]
+  M_=menus(i);ex=('','castle, train, Pérouges','火车，佩鲁日')[i]
+  COL=((M_[0][0],Q('perouges','ambronay','allymes','albarine','confluence','chazey')),(M_[1][0],Q('venir','lyon','geneve','itineraires','agenda','histoire')),(M_[2][0],Q('agences','tournages','entreprises')))
+  bas=(('','Public domain photos, aerial views by IGN. Trains: SNCF open data.','图片属公有领域；俯瞰图：IGN；火车数据：SNCF。')[i],[(('','Write to us','联系我们')[i],'mailto:'+W)]+Q('mentions','confidentialite','photos','plan'))
+  return NEUF.tete(i,0,M_,(('','Plan your visit','规划行程')[i],lien(i,'venir')),ex,alt),NEUF.pied(i,0,COL,bas)
 def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   l=L[i];n=lambda q:NOM[q][i];ch=lien(i,k);mo=monde(i,k);seul=k in FR
-  cu=lambda q:' aria-current="page"' if q==k or (q=='entreprises' and k[:2]=='e:') or (q=='voir' and k in LIEUX) or (q=='vivre' and k=='marches') else ''
-  W3=(('v','Visiter','accueil'),('i','Vivre ici','vivre'),('b','Business','business')) if i==0 else ()
-  mondes=''.join(f'<a href="{lien(0,q)}"{" aria-current=true" if z==mo else ""}>{x}</a>' for z,x,q in W3)
-  no=lambda q:COURT.get(q,n(q)) if mo=='i' else n(q)
-  langues='' if mo=='i' else ''.join(f'<a class="lg" href="{lien(j,"entreprises" if mo=="b" and seul else k)}" lang="{a}" hreflang="{a}">{b}</a>' for j,a,b,_ in LG if j!=i)
-  menu=''.join(f'<a href="{lien(i,q)}"{cu(q)}>{no(q)}</a>' for q in MENU[mo])
-  plus=dict(v=('histoire','agenda') if i else ('histoire',),i=('marches',),b=())[mo]
-  men=menu+''.join(f'<a href="{lien(i,q)}"{cu(q)}>{n(q)}</a>' for q in plus)+(f'<small>{langues}</small>' if langues else '')
-  li=lambda Q:'<ul>'+''.join(f'<li><a href="{lien(i,q)}">{LIEUX[q]["nom"] if q in LIEUX else n(q)}</a></li>' for q in Q)+'</ul>'
-  c=lambda h,Q:f'<div><h4>{h}</h4>{li(Q)}</div>'
-  man=tuple(q for q in('manger','dormir') if q not in CACHE)
-  if i==0:cols=c('Visiter',('voir','itineraires','venir')+man+('perouges','lyon','geneve','histoire','tournages','agences'))+c('Vivre ici',('vivre','agenda','marches','commune','sante','demarches'))+c('Business',('business',)+MENU['b'])
-  else:cols=c(M['c1'][i],('voir','itineraires','agenda')+man+('venir',))+c(M['c2'][i],('perouges','lyon','geneve','histoire'))+c(('','Work with us','合作')[i],('agences','tournages','entreprises'))
-  ign=' '+('Vues du ciel : IGN.','Aerial views: IGN.','俯瞰图：IGN。')[i] if '/medias/ciel-' in corps or '/medias/film-' in corps else ''
+  neuf=ACC.get({'accueil':0,'vivre':1,'business':2}.get(k,9)) if i==0 else None
+  if neuf:titre,desc,corps=neuf['t'],neuf['d'],neuf['c']
+  T_,P_=habille(i,k,mo,not neuf);TITRES.append((i,k,brut(titre).split(' | ')[0],ch,brut(desc)))
+  sur=corps.lstrip().startswith('<section class="film')
+  SC_=f'<script>const D={neuf["data"]};</script><script src="/accueil/c.js?v={VER}"></script><script src="/accueil/{neuf["js"][0]}.js?v={VER}"></script>' if neuf else f'<script src="/accueil/cadre.js?v={VER}"></script>'
   J=[{'@context':'https://schema.org','@type':'WebSite','name':'Visit Plaine','url':URL+'/','inLanguage':list(L)}]+([ld] if ld else [])
   if k!='accueil':J.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Visit Plaine','item':URL+lien(i,'accueil')},{'@type':'ListItem','position':2,'name':brut(titre).split(' | ')[0],'item':URL+ch}]})
   T=brut(titre)+('' if 'Visit Plaine' in titre else ' | Visit Plaine')
   alt='' if seul else ''.join(f'<link rel="alternate" hreflang="{"zh-Hans" if a=="zh" else a}" href="{URL}{lien(j,k)}">' for j,a in enumerate(L))+f'<link rel="alternate" hreflang="x-default" href="{URL}{lien(1,k)}">'
-  h=f"""<!doctype html><html lang="{'zh-Hans' if l=='zh' else l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{'<meta name="robots" content="max-image-preview:large">' if OUVERT and PUBLIC and k not in CACHE else '<meta name="robots" content="noindex,follow">'}<title>{T}</title><meta name="description" content="{html.escape(brut(desc))}"><link rel="canonical" href="{URL}{ch}">{alt}<meta name="theme-color" content="{dict(v='#ffffff',i='#0b4f8a',b='#0c2233')[mo]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Visit Plaine"><meta property="og:title" content="{html.escape(T)}"><meta property="og:description" content="{html.escape(brut(desc))}"><meta property="og:url" content="{URL}{ch}"><meta property="og:image" content="{URL}/medias/partage-{photo}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{('fr_FR','en_GB','zh_CN')[i]}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icone.svg"><link rel="preload" href="/fonts/philosopher-latin-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v={VER}"><script type="application/ld+json">{json.dumps(J,ensure_ascii=False)}</script></head><body class="{dict(v='',i='viv',b='biz')[mo]}">
-<header{'' if i==0 else ' class="seul"'}><a class="logo" href="/{l}/" aria-label="Visit Plaine">{OIS}<span>Visit Plaine</span></a>{f'<div class="mondes">{mondes}</div>' if mondes else ''}<nav>{menu}{langues}</nav><details class="men"><summary>{('Menu','Menu','菜单')[i]}</summary><div>{men}</div></details></header>
-<main>{corps}</main>
-<footer><div class="pied"><div><a class="logo" href="/{l}/">Visit Plaine</a><p>{M['ind'][i]}</p><p><a href="mailto:{W}">{W}</a></p></div>{cols}</div><div class="bas"><a href="{lien(i,'mentions')}">{n('mentions')}</a><a href="{lien(i,'confidentialite')}">{n('confidentialite')}</a><a href="{lien(i,'photos')}">{n('photos')}</a><a href="{lien(i,'plan')}">{n('plan')}</a><span>{ign}</span></div></footer>
-<script>document.querySelector('.men').ontoggle=e=>document.body.style.overflow=e.target.open?'hidden':''</script></body></html>"""
+  h=f"""<!doctype html><html lang="{'zh-Hans' if l=='zh' else l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{'<meta name="robots" content="max-image-preview:large">' if OUVERT and PUBLIC and k not in CACHE else '<meta name="robots" content="noindex,follow">'}<title>{T}</title><meta name="description" content="{html.escape(brut(desc))}"><link rel="canonical" href="{URL}{ch}">{alt}<meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="Visit Plaine"><meta property="og:title" content="{html.escape(T)}"><meta property="og:description" content="{html.escape(brut(desc))}"><meta property="og:url" content="{URL}{ch}"><meta property="og:image" content="{URL}/medias/partage-{photo}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{('fr_FR','en_GB','zh_CN')[i]}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icone.svg"><link rel="preload" href="/fonts/philosopher-latin-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{'/accueil' if neuf else ''}/style.css?v={VER}"><script type="application/ld+json">{json.dumps(J,ensure_ascii=False)}</script></head><body class="{f'p{dict(v=0,i=1,b=2)[mo]}' if neuf else 'in sur' if sur else 'in'}"><a class="saut" href="#contenu">{NEUF.TX[i]['s']}</a>
+{T_}
+<main id="contenu">{corps}</main>
+{P_}
+{SC_}</body></html>"""
   h=''.join(x if n%2 else re.sub(r'(?<=\d) (h|min|km|€|salariés)\b|(?<=\d) €',lambda m_:'\u00a0'+m_.group(0)[1:],re.sub(r'(?<=\d) h (?=\d\d\b)','\u00a0h\u00a0',x)) for n,x in enumerate(re.split(r'(<script.*?</script>|<style.*?</style>)',h,flags=re.S)))
+  if l=='fr':h=''.join(x if n%2 else re.sub(r'(?<=[\w»)’]) (?=[:;?!»](?:\s|$))','\u00a0',x).replace('« ','«\u00a0') for n,x in enumerate(re.split(r'(<script.*?</script>|<style.*?</style>|<[^>]+>)',h,flags=re.S)))
   d=R+ch;os.makedirs(d,exist_ok=True);open(d+'index.html','w').write(h);PAGES.append((i,k))
 K=list(LIEUX)
 duree=lambda i:(lambda x:(f'{x} 分钟' if x<60 else f'{x//60} 小时 {x%60} 分钟') if i==2 else (f'{x} min' if x<60 else f'{x//60} h {x%60:02d}'))
@@ -88,15 +144,15 @@ def adresses(i,x):
 def lieu(i,k,c,g,p='',h='',n=None):return t(i,n or ph(k),LIEUX[k]['nom'],LIEUX[k]['sous'][i],lien(i,k),c,g,p,h,nom=True)
 def parcours(i):
   o='';mi=(lambda x:f'Puis {x} min en voiture',lambda x:f'Then {x} min by car',lambda x:f'再驾车 {x} 分钟')[i]
-  PHO={'perouges':('colline','porte'),'ambronay':('cloitre',),'albarine':('viaduc',)};vu={}
+  PHO={'perouges':('colline','porte'),'ambronay':('cloitre',),'albarine':('charabotte',)};vu={}
   for x,E in ITI['j'][i]:
     G={1:((12,'P'),),2:((7,'P'),(5,'P')),3:((6,'P'),(3,'P'),(3,'P'))}[len(E)];q=''
     for (k,m,s),(g,c) in zip(E,G):
       a=PHO.get(k,(ph(k),));n=vu.get(k,0);vu[k]=n+1;q+=t(i,a[min(n,len(a)-1)],LIEUX[k]['nom'],s,lien(i,k),c,(g,1),haut=mi(m) if m else '',nom=True)
     o+=f'<h2 class="tit p">{x}</h2>'+mos(q,'min(44vw,580px)')
   return o
-SUITE=dict(perouges=('porte','venelle','place','glycine','jardin','toits'),ambronay=('abbatiale','archives','portail','escalier','archives2'),allymes=('tour','allymes','puits'),albarine=('brume','eau','pont','rambert','fromagerie','vallee','abbaye'),confluence=('fresque','fleurs','bois','choeur'),bugey=('etang','ciel-sorlin'),chazey=('ain',),dombes=())
-DUO=dict(ambronay=('galerie','nef'),chazey=(None,None),allymes=('neige','cour'),bugey=(None,None),albarine=('viaduc','passerelle'),confluence=('ain','clocher'),dombes=(None,None))
+SUITE=dict(perouges=('porte','venelle','place','glycine','jardin','toits'),ambronay=('abbatiale','archives','portail','escalier','archives2'),allymes=('tour','allymes','puits'),albarine=('brume','eau','pont','rambert','fromagerie','vallee','abbaye'),confluence=('fresque','bois','choeur'),bugey=('ciel-sorlin',),chazey=(),dombes=('etangd',))
+DUO=dict(ambronay=('galerie','nef'),chazey=(None,None),allymes=('neige','cour'),bugey=('vignes','etang'),albarine=('charabotte','passerelle'),confluence=('fleurs','clocher'),dombes=(None,None))
 VOIX={k:(ph_,s,u) for k,_,ph_,s,u in SORT.AUD}
 def fin(i,h,a):return f'<section class="fin"><h2>{h}</h2>{a}</section>'
 boite=lambda u,x:f'<a class="bt" href="{u}">{x}</a>'
@@ -177,4 +233,8 @@ os.makedirs(R+'/business',exist_ok=True);open(R+'/business/index.html','w').writ
 open(R+'/404.html','w').write(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>404 | Visit Plaine</title><link rel="icon" href="/icone.svg"><link rel="stylesheet" href="/style.css?v={VER}"></head><body><main class="sec" style="min-height:100vh;display:grid;place-content:center;gap:26px;text-align:center"><a class="logo" href="/" style="margin:auto;color:var(--b)">Visit Plaine</a>'+''.join(f'<p lang="{a}">{M["nf"][j]} <a class="plus" href="/{a}/">{NOM["accueil"][j]}</a></p>' for j,a in enumerate(L))+'</main></body></html>')
 open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(f'<url><loc>{URL}{lien(i,k)}</loc>'+''.join(f'<xhtml:link rel="alternate" hreflang="{"zh-Hans" if a=="zh" else a}" href="{URL}{lien(j,k)}"/>' for j,a in enumerate(L) if k not in FR)+'</url>' for i,k in PAGES if k not in CACHE)+'</urlset>')
 open(R+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')
+for i,l in enumerate(L):
+  X=[[NEUF.net(str(z)) for z in x] for x in NEUF.IX] if i==0 else []
+  X+=[[t_,u,d_,('Page','Page','页面')[i]] for j,k,t_,u,d_ in TITRES if j==i and k not in CACHE]
+  json.dump(X,open(f'{R}/accueil/recherche-{l}.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(PAGES),'pages','PUBLIC' if PUBLIC else 'APERÇU',len(ADR),'adresses')

@@ -1,12 +1,13 @@
 # Les morceaux de page : images, mosaïque, film, carte du ciel, blocs photo + texte.
-import math,html
+import math,html,os
 from photos import LIBRES,CIEL,leg
 OIS='<svg viewBox="4 34 214 122" fill="currentColor" aria-hidden="true"><path d="M30 38C80 36 118 58 134 93C150 82 168 80 184 84L216 91C176 92 152 104 132 124C102 153 56 161 6 147C52 147 88 134 112 111C100 79 72 53 30 38Z"/></svg>'
 VU=set()
+grand=lambda n,p:f',{p}-1920.webp 1920w' if os.path.exists(os.path.dirname(os.path.abspath(__file__))+f'/../medias/{n}-1920.webp') else ''
 def img(n,z,tot=False,alt='',pos=''):
   assert n in LIBRES,n
   VU.add(n);p='/medias/'+n;st=f' style="object-position:{pos}"' if pos else ''
-  return f'<img src="{p}-1280.webp" srcset="{p}-800.webp 800w,{p}-1280.webp 1280w,{p}-1920.webp 1920w" sizes="{z}" alt="{html.escape(alt)}"{st}'+(' fetchpriority="high">' if tot else ' loading="lazy" decoding="async">')
+  return f'<img src="{p}-1280.webp" srcset="{p}-800.webp 800w,{p}-1280.webp 1280w{grand(n,p)}" sizes="{z}" alt="{html.escape(alt)}"{st}'+(' fetchpriority="high">' if tot else ' loading="lazy" decoding="async">')
 def t(i,n,h,s,u,c='',g=(4,1),pos='',haut='',at='',nom=False):
   z=f'(max-width:900px) {"100vw" if "L" in c or "P" in c else "50vw"},{round(g[0]/12*100)}vw'
   return f'<a class="{c}" style="grid-column:span {g[0]};grid-row:span {g[1]}" href="{u}"{at}>{img(n,z,False,leg(n,i),pos)}<span>{f"<i>{haut}</i>" if haut else ""}<h2{" lang=fr" if nom and i else ""}>{h}</h2>'+(f'<small>{s}</small>' if s else '')+'</span></a>'

@@ -44,11 +44,6 @@
 "a": "Benoît Prieur",
 "l": "CC0"
 },
-"viaduc": {
-"f": "Plateau d'Hauteville - Hauteville-Lompnes - Nantuy - Pont au-dessus de l'Albarine.jpg",
-"a": "Romainbehar",
-"l": "CC0"
-},
 "brume": {
 "f": "L'Albarine au petit matin depuis la passerelle de la gare de Tenay - Hauteville (décembre 2019).jpg",
 "a": "Benoît Prieur",
@@ -269,8 +264,23 @@
 "a": "Benoît Prieur",
 "l": "CC0"
 },
-"ain": {
-"f": "L'Ain (rivière) vue du ciel en juillet 2023.JPG",
+"charabotte": {
+"f": "Plateau d'Hauteville - Hauteville-Lompnes - Nantuy - Cascade de la Charabotte - Début de la chute.jpg",
+"a": "Romainbehar",
+"l": "CC0"
+},
+"etangd": {
+"f": "Étang Beaubertas à Montluel (près Mionnay et Tramoyes).JPG",
+"a": "Benoît Prieur",
+"l": "CC0"
+},
+"vignes": {
+"f": "Des vignes à Saint-Sorlin-en-Bugey (août 2020).jpg",
+"a": "Benoît Prieur",
+"l": "CC0"
+},
+"cerdon": {
+"f": "Vignes à Cerdon.JPG",
 "a": "Benoît Prieur",
 "l": "CC0"
 }

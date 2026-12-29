@@ -71,7 +71,7 @@ def tournages(i,lien,LIEUX,FILMS):
   poss=''.join(f'<details class="v"{" open" if n==0 else ""}><summary>{x(k)}<span>{" / ".join(a[0] for a in x("o")[n])}</span></summary><div class="liste regles">'+''.join(ligne(*a,x('src')) for a in x('o')[n])+'</div></details>' for n,k in enumerate(('oui','acc','non')))
   D=dict(z=Z,m={k:[v[2],v[3]] for k,v in M.items()},t=x('js'),f=x('fal'))
   mail='mailto:contact@visitplaine.fr?subject='+quote(('Tournage','Film shoot','影视拍摄')[i])+'&amp;body='+quote(x('m').replace('\n','\r\n'))
-  L=(('halle','perouges',7,'P'),('cour','allymes',5,''),('galerie','ambronay',5,''),('brume','albarine',7,'P'),('venelle','perouges',4,''),('neige','allymes',4,''),('viaduc','albarine',4,'P'))
+  L=(('halle','perouges',7,'P'),('cour','allymes',5,''),('galerie','ambronay',5,''),('brume','albarine',7,'P'),('venelle','perouges',4,''),('neige','allymes',4,''),('charabotte','albarine',4,'P'))
   return haut(i,'ruelle',x('h'),x('p'))+f'<h2 class="tit">{x("l")}</h2>'+mos(''.join(t(i,ph,LIEUX[q]['nom'],leg(ph,i),lien(i,q),c,(g,1),nom=True) for ph,q,g,c in L),'min(40vw,540px)')\
   +f'<section class="sec"><h2 style="margin-bottom:26px">{x("q")}</h2>{poss}</section>'\
   +f'<section class="sec bleu deux lieu"><div><h2>{x("c")}</h2><p>{x("cp")}</p></div><div><label for="com">{x("ch")}</label><select id="com" lang="fr"><option value="">...</option>'+''.join(f'<option>{k}</option>' for k in M)+f'</select><dl id="ou" role="status"></dl><p class="src">{x("note")}</p></div></section>'\
