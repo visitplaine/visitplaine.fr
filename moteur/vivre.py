@@ -80,4 +80,4 @@ def sante(lien):
 def demarches(lien):
   n_=lambda n:n.replace(' ','')
   return haut(0,'mairie','Vos papiers, avec quelqu’un.','Impôts, CAF, retraite, France Travail, carte grise : un conseiller vous aide, gratuitement.')+'<section class="sec deux"><div><h2>France Services, près de chez vous</h2></div><div class="liste">'+''.join(f'<div><h3>{c}</h3><a class="num1" href="tel:{n_(n)}">{n}</a><small>{r}<br>{"<br>".join(h)}</small></div>' for c,r,n,h in FS)+f'<p class="src" style="margin-top:18px"><a href="https://cc-plainedelain.fr/les-services/solidarite-et-proximite/les-maisons-france-services/">{FST[0][2]}</a></p></div></section>'\
-  +'<section class="sec bleu deux"><div><h2>Et aussi</h2></div><div class="liste">'+''.join(f'<a href="{u}" rel="noopener"><h3>{a[0]}</h3><span style="color:#d3e3f1">{b}</span></a>' for a,b,u in V['A'])+'</div></section>'+commune()+js()
+  +'<section class="sec bleu deux"><div><h2>Et aussi</h2></div><div class="liste">'+''.join(f'<a href="{u}" rel="noopener"><h3>{a[0]}</h3><span style="color:var(--g)">{b}</span></a>' for a,b,u in V['A'])+'</div></section>'+commune()+js()
