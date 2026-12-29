@@ -19,7 +19,7 @@ agT=('Amenez-nous du monde.','Bring your guests.','欢迎带客人来。'),agP=(
 f1=('Votre agence','Your agency','旅行社名称'),f2=('Pays','Country','国家'),f3=('E-mail','Email','电子邮箱'),f4=('Nous écrire','Write to us','联系我们'),ok=('Votre mail est prêt, il reste à l’envoyer.','Your email is ready. Just press send.','邮件已准备好，请点击发送。'),ko=('Remplissez les trois lignes.','Please fill in the three lines.','请填写三行信息。'),
 aussi=('À voir aussi','See also','更多景点'),venirici=('Venir ici','Getting here','如何抵达'),
 ind=('Guide indépendant de la Plaine de l’Ain. Ce n’est pas l’office de tourisme officiel.','An independent guide to the Plaine de l’Ain. Not the official tourist office.','法国安省平原的独立指南，并非官方旅游局。'),
-c1=('Découvrir','Discover','探索'),c2=('Préparer','Plan','行前准备'),c3=('Professionnels','Trade','业界合作'),cred=('Crédits photo','Photo credits','图片版权'),
+c1=('Visiter','Visit','旅游'),c2=('Pérouges et au-delà','Pérouges and beyond','佩鲁日及周边'),c3=('Vivre et travailler','Live and work','生活与合作'),cred=('Crédits photo','Photo credits','图片版权'),
 nf=('Cette page n’existe pas.','This page does not exist.','页面不存在。'))
 # Lieux : photo, nom, sous-titre court, phrase, deux paragraphes (titre, texte), lignes pratiques, minutes en voiture (aéroport de Lyon, Genève), recherche carte
 G='Pérouges'

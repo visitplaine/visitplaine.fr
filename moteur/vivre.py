@@ -43,13 +43,30 @@ def plage(i,a,b):
   if b is None:return ('dès '+hr(0,a),'from '+hr(1,a),hr(2,a)+' 起')[i]
   return hr(i,a)+(' à ','–','–')[i]+hr(i,b)
 def mairies():return json.load(open(ICI+'/mairies.json'))
+SOIN=((('Danger immédiat','Le SAMU','15'),('Danger immédiat, partout en Europe','Depuis un portable, même étranger','112'),('Urgences à Ambérieu, 24 h/24','Hôpital privé d’Ambérieu','04 74 38 95 95'),('Pharmacie de garde','La nuit, le dimanche, les jours fériés','3237')),
+(('Life-threatening emergency','Ambulance and doctors (SAMU)','15'),('Any emergency, anywhere in Europe','Works from any mobile','112'),('Emergency room in Ambérieu, 24 hours','Hôpital privé d’Ambérieu','04 74 38 95 95'),('Duty pharmacy','At night, on Sundays and public holidays','3237')),
+(('生命危险','急救中心（SAMU）','15'),('欧洲通用紧急电话','任何手机均可拨打','112'),('安贝略急诊，24 小时','Hôpital privé d’Ambérieu','04 74 38 95 95'),('值班药房','夜间、周日及节假日','3237')))
+FS=(('Ambérieu-en-Bugey','5 rue Berthelot','09 70 21 19 25',('Lundi, mercredi, jeudi : 8 h 45 à 12 h 15, 13 h 30 à 16 h 45','Mardi : 8 h 45 à 12 h 15','Vendredi : 8 h 45 à 12 h 15, 13 h 30 à 16 h 15')),
+('Saint-Rambert-en-Bugey','108 rue du Docteur-Temporal','06 22 95 90 58',('Lundi : 9 h à 12 h 30, 13 h 30 à 17 h','Mardi et jeudi : 8 h 30 à 12 h 30, 13 h 30 à 18 h','Mercredi : 8 h 30 à 12 h 30, 13 h 30 à 17 h','Vendredi : 9 h à 12 h 30')),
+('Meximieux','En mairie, 3 rue du Ban-Thévenin','09 70 21 19 25',('Mercredi : 9 h à 12 h, 13 h 30 à 16 h 30',)),
+('Briord','En mairie, 593 route des Écoles','09 70 21 19 25',('Lundi : 9 h à 12 h','Jeudi : 13 h 30 à 16 h 30')),
+('Sault-Brénaz','En mairie, Grande rue','09 70 21 19 25',('Lundi : 13 h 30 à 16 h 30','Jeudi : 9 h à 12 h')))
+FST=(('Vos papiers, avec quelqu’un.','Impôts, CAF, retraite, France Travail, carte grise : un conseiller vous aide, gratuitement.','Horaires : communauté de communes, relevé du 29 décembre 2026.'),('Paperwork, with someone beside you.','Tax, benefits, pensions, job centre, vehicle papers: an adviser helps you, free of charge.','Hours: Communauté de communes, checked on 29 December 2026.'),('有人陪您办手续。','税务、补助、养老金、就业、车辆证件：顾问免费协助。','时间来源：市镇联合体，核对于 2026 年 12 月 29 日。'))
+SOI=('Se soigner','Health','就医')
+def sommaire(i):
+  return [('jour',V['auj'][i]),('mairie',V['mai'][i]),('soin',SOI[i]),('papiers',('Démarches','Paperwork','手续')[i]),('marches',V['mar'][i])]
+def soin(i):
+  t=lambda n:n.replace(' ','')
+  a=f'<section class="sec deux haute" id="soin"><div><h2>{SOI[i]}</h2></div><div class="liste tel">'+''.join(f'<a href="tel:{t(n)}"><h3>{x}</h3><span class="num">{n}</span><small{" lang=fr" if i and "priv" in y else ""}>{y}</small></a>' for x,y,n in SOIN[i])+f'<p class="src" style="margin-top:18px"><a href="https://www.sante.fr/node/1264585">Santé.fr</a>, <a href="https://www.3237.fr/">3237.fr</a></p></div></section>'
+  b=f'<section class="sec pale deux notes" id="papiers"><div><h2>{FST[i][0]}</h2><p>{FST[i][1]}</p></div><div class="liste regles" lang="fr">'+''.join(f'<div><h3>{c}</h3><p>{r}<br><a href="tel:{t(n)}">{n}</a><br>{"<br>".join(h)}</p></div>' for c,r,n,h in FS)+f'<p class="src" style="margin-top:18px"><a href="https://cc-plainedelain.fr/les-services/solidarite-et-proximite/les-maisons-france-services/">{FST[i][2]}</a></p></div></section>'
+  return a+b
 def vivre(i,haut,lien):
   v=lambda k:V[k][i];Mr=mairies()
   sem=''.join(f'<div data-j="{d}"><h3>{(V["JS"][i][d-1]).capitalize()}</h3><ul>'+''.join(f'<li><b lang="fr">{c}</b> <span>{plage(i,a,b)}{", " if l and i<2 else "，" if l else ""}<span lang="fr">{l}</span></span></li>' for q,c,l,a,b in MAR if q==d)+'</ul></div>' for d in(1,2,3,5,6,7))
   inf='' if i else f'<section class="sec deux notes"><div><h2>{v("info")}</h2></div><div class="liste regles">'+''.join(f'<div data-fin="{f}"><h3>{t}</h3><p>{d} <a class="src" href="{u}">{s}</a></p></div>' for t,d,f,s,u in INFOS)+'</div></section>'
   D=dict(i=i,mar=[[d,c,l,plage(i,a,b)] for d,c,l,a,b in MAR],sans=SANS,dec=DEC,fer=FERIES,t=V['js'][i],mai=Mr)
-  return haut(i,'ain',v('h'),v('p'))+f'<section class="sec jour"><h2 id="jour">{v("auj")}</h2><div class="cote"><div><h3>{v("mar")}</h3><div id="mj"></div></div><div><h3>{v("dec")}</h3><div id="dj"></div></div></div></section>'+inf\
-  +f'<section class="sec pale deux"><div><h2>{v("mai")}</h2></div><div><label for="com">{v("ch")}</label><select id="com" lang="fr"><option value="">...</option>'+''.join(f'<option>{m[0]}</option>' for m in Mr)+f'</select><div id="ma" role="status"></div><p class="src">{v("s3")}</p></div></section>'\
-  +f'<section class="sec haute"><h2>{v("sem")}</h2><div class="sem">{sem}</div><p class="src" style="margin-top:26px">{v("s1")} {v("s2")}</p></section>'\
+  return haut(i,'ain',v('h'),v('p'))+f'<section class="sec jour" id="aujourdhui"><h2 id="jour">{v("auj")}</h2><div class="cote"><div><h3>{v("mar")}</h3><div id="mj"></div></div><div><h3>{v("dec")}</h3><div id="dj"></div></div></div></section>'+inf\
+  +f'<section class="sec pale deux" id="mairie"><div><h2>{v("mai")}</h2></div><div><label for="com">{v("ch")}</label><select id="com" lang="fr"><option value="">...</option>'+''.join(f'<option>{m[0]}</option>' for m in Mr)+f'</select><div id="ma" role="status"></div><p class="src">{v("s3")}</p></div></section>'+soin(i)\
+  +f'<section class="sec haute" id="marches"><h2>{v("sem")}</h2><div class="sem">{sem}</div><p class="src" style="margin-top:26px">{v("s1")} {v("s2")}</p></section>'\
   +f'<section class="sec deux"><div><h2>{v("aide")}</h2></div><div class="liste"><a href="{lien(i,"venir")}"><h3>{v("tr")}</h3><span>Visit Plaine</span></a>'+''.join(f'<a href="{u}" rel="noopener"><h3>{a[i]}</h3><span lang="fr">{b}</span></a>' for a,b,u in V['A'])+f'</div></section><section class="sec bleu"><h2 style="max-width:18em">{v("v")}</h2><a class="bt" href="mailto:contact@visitplaine.fr?subject=Vivre%20ici">{v("vb")}</a></section>'\
   +'<script>{const D='+json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';'+open(ICI+'/vivre.js').read()+'}</script>'
