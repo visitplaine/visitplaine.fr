@@ -31,3 +31,7 @@ def tuiles(i,date,n=0):
 def ecoute(i):
   G=((7,'P'),(5,'P'),(4,''),(4,''),(4,''),(12,'P'))
   return f'<h2 class="tit">{X["aud"][i]}</h2><p style="padding:0 var(--m) 34px;font-size:19px">{X["audp"][i]}</p>'+mos(''.join(t(i,ph,v,s[i],B+u,c,(g,1),nom=True) for (k,v,ph,s,u),(g,c) in zip(AUD,((7,'P'),(5,'P'),(3,''),(3,''),(3,''),(3,'')))),'min(38vw,500px)')
+
+def schema(i,URL):
+  # sorties datées, pour Google ; la ferme de Bozzi, ouverte toute l'année, n'est pas un évènement
+  return [{'@context':'https://schema.org','@type':'Event','name':h[i],'startDate':d,'endDate':f,'eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode','eventStatus':'https://schema.org/EventScheduled','description':s[i],'image':f'{URL}/medias/{ph}-1280.webp','url':B+u,'location':{'@type':'Place','name':v,'address':{'@type':'PostalAddress','addressLocality':v,'addressRegion':'Ain','addressCountry':'FR'}}} for h,v,d,f,ph,s,u in EV if 'bozzi' not in u]
