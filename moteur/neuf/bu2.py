@@ -72,7 +72,7 @@ def tout(page,D,t):
   <footer class="pied"><div><a class="logo" href="#haut">{OI}Visit Plaine</a><p>La Plaine de l’Ain, en France, entre Lyon et Genève. Un guide indépendant.</p></div>
   <div><ul><li><a href="{V}/fr/business/s-installer/">S’installer</a></li><li><a href="{V}/fr/business/parc-industriel/">La carte du parc</a></li><li><a href="{V}/fr/entreprises/">Les entreprises</a></li><li><a href="/fr/business/seminaires/">Séminaires</a></li><li><a href="{V}/fr/business/actualites/">Actualités</a></li><li><a href="{V}/fr/tournages/">Tournages</a></li></ul></div>
   <div><ul><li><a href="{V}/fr/">Visiter</a></li><li><a href="{V}/fr/vivre-ici/">Vivre ici</a></li></ul></div>
-  <div class="src"><span>Photos : Visit Plaine et domaine public. Vues du ciel : IGN. <b class="nw" style="font-weight:400">Trains : SNCF.</b></span><a href="mailto:contact@visitplaine.fr">Nous écrire</a><a href="{V}/fr/mentions-legales/">Mentions légales</a><a href="{V}/fr/confidentialite/">Confidentialité</a><a href="{V}/fr/photos-et-licences/">Photos et licences</a></div></footer>
+  <div class="src"><span>© Visit Plaine {__import__("datetime").date.today().year}</span><a href="mailto:contact@visitplaine.fr">Nous écrire</a><a href="{V}/fr/mentions-legales/">Mentions légales</a><a href="{V}/fr/confidentialite/">Confidentialité</a><a href="{V}/fr/photos-et-licences/">Photos et licences</a></div></footer>
   <nav class="bas3" aria-label="Les trois parties"><a href="{V}/fr/">Visiter</a><a href="{V}/fr/vivre-ici/">Vivre ici</a><a href="#haut" aria-current="page">Business</a></nav>'''
   N='\u00a0'
   def ins(m):

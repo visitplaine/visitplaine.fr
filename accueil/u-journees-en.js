@@ -41,7 +41,7 @@ vaugelas:{n:'Place Vaugelas',c:'Meximieux',a:'place Vaugelas',la:45.90354,lo:5.1
 chateau:{n:'The castle park',c:'Meximieux',a:'allée du Château',la:45.90731,lo:5.19304,d:35,ph:'meximieux-ville',p:'From the lower end of the park you see the plain, the Bugey hills and, on a clear day, the Alps.'},
 dejm:{n:'Lunch',c:'Meximieux',a:'around place Vaugelas',la:45.90354,lo:5.19224,d:75,t:720,p:'In the centre. Book before you come.'},
 eglise:{n:'Saint-Apollinaire church',c:'Meximieux',a:'place de Blonay',la:45.90504,lo:5.19143,d:12,p:'In the choir, look at the carved wooden stalls.'},
-aubepin:{n:'Aubépin lake',c:'Meximieux',a:'chemin de l’Aubépin',la:45.906,lo:5.18384,d:25,ph:'perouges-aubepin',p:'It takes twenty minutes to walk round. Pérouges is just above.'},
+aubepin:{n:'Aubépin lake',c:'Meximieux',a:'chemin de l’Aubépin',la:45.906,lo:5.18384,d:25,ph:'aubepin',p:'It takes twenty minutes to walk round. Pérouges is just above.'},
 office:{n:'The tourist office',c:'Pérouges',a:'9 route de la Cité',la:45.90384,lo:5.17694,d:8,p:'The small guide costs €0.20 and comes in nine languages. Toilets behind.',si:'office'},
 egl:{n:'The fortress church',c:'Pérouges',a:'Porte d’En-Haut (upper gate)',la:45.9036,lo:5.17836,d:10,p:'Look for the arrow slits: it was part of the town wall. Closes at 17:00.'},
 tilleul:{n:'Place du Tilleul and the lanes',c:'Pérouges',a:'place du Tilleul',la:45.90334,lo:5.1795,d:55,ph:'place',p:'Go round by rue des Rondes, then try the galette, a thin sugar tart.',u:'/en/perouges/'},

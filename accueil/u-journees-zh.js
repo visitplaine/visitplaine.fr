@@ -41,7 +41,7 @@ vaugelas:{n:'Place Vaugelas 广场',c:'Meximieux',a:'place Vaugelas',la:45.90354
 chateau:{n:'城堡公园',c:'Meximieux',a:'allée du Château',la:45.90731,lo:5.19304,d:35,ph:'meximieux-ville',p:'从公园低处可以望见平原和 Bugey 山丘，晴天还能看到阿尔卑斯山。'},
 dejm:{n:'午餐',c:'Meximieux',a:'Place Vaugelas 广场周围',la:45.90354,lo:5.19224,d:75,t:720,p:'在镇中心，请提前订位。'},
 eglise:{n:'Saint-Apollinaire 教堂',c:'Meximieux',a:'place de Blonay',la:45.90504,lo:5.19143,d:12,p:'留意唱诗席的木雕座椅。'},
-aubepin:{n:'Aubépin 湖',c:'Meximieux',a:'chemin de l’Aubépin',la:45.906,lo:5.18384,d:25,ph:'perouges-aubepin',p:'环湖步行二十分钟，佩鲁日就在上方。'},
+aubepin:{n:'Aubépin 湖',c:'Meximieux',a:'chemin de l’Aubépin',la:45.906,lo:5.18384,d:25,ph:'aubepin',p:'环湖步行二十分钟，佩鲁日就在上方。'},
 office:{n:'游客中心',c:'Pérouges',a:'9 route de la Cité',la:45.90384,lo:5.17694,d:8,p:'小册子 0.20 欧元，有九种语言。卫生间在后面。',si:'office'},
 egl:{n:'堡垒教堂',c:'Pérouges',a:'Porte d’En-Haut（上城门）',la:45.9036,lo:5.17836,d:10,p:'找找墙上的射箭孔：它也曾是城墙的一部分。17:00 关门。'},
 tilleul:{n:'Place du Tilleul 广场与小巷',c:'Pérouges',a:'place du Tilleul',la:45.90334,lo:5.1795,d:55,ph:'place',p:'沿 Rue des Rondes 绕一圈，再尝尝当地的糖饼。',u:'/zh/perouges/'},

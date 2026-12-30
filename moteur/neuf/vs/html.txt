@@ -168,3 +168,18 @@ Dans l’église, des peintures restées cachées sous l’enduit jusqu’en 195
 De 1,2 à 9 km. La plus courte fait le tour d’un lac.|From 1.2 to 9 km. The shortest goes round a lake.|1.2 至 9 公里，最短的一条环湖而行。
 53 communes, entre Lyon et Genève|53 towns and villages, between Lyon and Geneva|53 个市镇，位于里昂与日内瓦之间
 le|on|日期
+Pérouges sur sa colline, vue des champs|Pérouges on its hill, seen from the fields|从田野望山丘上的佩鲁日
+Une ruelle de Pérouges, à Noël|A lane in Pérouges at Christmas|圣诞时节的佩鲁日小巷
+Touchez une commune pour ouvrir sa page.|Pick a town or village. Its page is in French.|请选择一个市镇，页面为法语。
+Choisir une commune|Choose a town or village|选择市镇
+Toutes les communes|All towns and villages|全部市镇
+Meximieux|Meximieux|Meximieux
+Lagnieu|Lagnieu|Lagnieu
+Ambérieu-en-Bugey|Ambérieu-en-Bugey|Ambérieu-en-Bugey
+Ambérieu|Ambérieu|Ambérieu
+32 min en train|32 min by train|火车 32 分钟
+25 min en train|25 min by train|火车 25 分钟
+La gare de Pérouges est ici. Marché le mercredi matin.|The station for Pérouges is here. Market on Wednesday morning.|佩鲁日的火车站就在这里。周三上午有集市。
+La plus grande ville. Marché le mercredi et le samedi matin.|The largest town. Markets on Wednesday and Saturday mornings.|本地最大的城镇。周三和周六上午有集市。
+Des étangs, des chemins, et le marché le lundi et le vendredi matin.|Ponds, footpaths, and markets on Monday and Friday mornings.|池塘、步道，周一和周五上午有集市。
+Ouvrir sa page|Open its page|打开页面

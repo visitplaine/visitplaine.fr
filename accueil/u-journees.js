@@ -41,7 +41,7 @@ vaugelas:{n:'Place Vaugelas',c:'Meximieux',a:'place Vaugelas',la:45.90354,lo:5.1
 chateau:{n:'Le parc du château',c:'Meximieux',a:'allée du Château',la:45.90731,lo:5.19304,d:35,ph:'meximieux-ville',p:'Du bas du parc, on voit la plaine, le Bugey et, par beau temps, les Alpes.'},
 dejm:{n:'Déjeuner',c:'Meximieux',a:'autour de la place Vaugelas',la:45.90354,lo:5.19224,d:75,t:720,p:'Dans le centre. Réservez avant de venir.'},
 eglise:{n:'L’église Saint-Apollinaire',c:'Meximieux',a:'place de Blonay',la:45.90504,lo:5.19143,d:12,p:'Dans le chœur, regardez les stalles de bois sculpté.'},
-aubepin:{n:'Le lac de l’Aubépin',c:'Meximieux',a:'chemin de l’Aubépin',la:45.906,lo:5.18384,d:25,ph:'perouges-aubepin',p:'Le tour prend vingt minutes. Pérouges est juste au-dessus.'},
+aubepin:{n:'Le lac de l’Aubépin',c:'Meximieux',a:'chemin de l’Aubépin',la:45.906,lo:5.18384,d:25,ph:'aubepin',p:'Le tour prend vingt minutes. Pérouges est juste au-dessus.'},
 office:{n:'L’office de tourisme',c:'Pérouges',a:'9 route de la Cité',la:45.90384,lo:5.17694,d:8,p:'Le petit guide coûte 0,20 € et existe en neuf langues. Toilettes derrière.',si:'office'},
 egl:{n:'L’église-forteresse',c:'Pérouges',a:'porte d’En-Haut',la:45.9036,lo:5.17836,d:10,p:'Cherchez les meurtrières : elle servait aussi de rempart. Ferme à 17 h.'},
 tilleul:{n:'La place du Tilleul et les ruelles',c:'Pérouges',a:'place du Tilleul',la:45.90334,lo:5.1795,d:55,ph:'place',p:'Faites le tour par la rue des Rondes, puis goûtez la galette.',u:'/fr/perouges/'},

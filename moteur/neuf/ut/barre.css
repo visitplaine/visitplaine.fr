@@ -5,3 +5,5 @@ nav.bas3 a:active{background:#f3eee6}
 nav.bas3 a[aria-current]{background:#f3eee6;color:#28231d!important;font-weight:600!important}
 nav.bas3 svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;display:block}
 @media(max-width:899px){.pied{padding-bottom:max(94px,calc(76px + env(safe-area-inset-bottom)))!important}}
+/* sur ordinateur, l'en-tête reste entier : les trois parties et les langues toujours là */
+@media(min-width:1101px){header.tete.cache,header.tete.cache:not(:focus-within){transform:none!important}header.tete.blanc .fine{display:flex!important;height:38px}header.tete.blanc .barre{height:58px;border-top-color:transparent}html{scroll-padding-top:112px}}
