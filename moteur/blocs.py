@@ -16,7 +16,7 @@ def fig(i,n,c='',g=(4,1),pos=''):
 def mos(x,h='min(46vw,560px)',c=''):return f'<section class="mos {c}" style="grid-auto-rows:{h}">{x}</section>'
 def galerie(i,N):
   # 2 à 7 photos, toujours des rangées pleines : (colonnes, classe au téléphone)
-  G={1:[(12,'P')],2:[(7,''),(5,'')],3:[(6,'P'),(3,''),(3,'')],4:[(5,''),(7,''),(7,''),(5,'')],5:[(7,'P'),(5,''),(4,''),(4,''),(4,'')],6:[(5,''),(7,''),(4,''),(4,''),(4,''),(12,'P')],7:[(7,'P'),(5,''),(4,''),(4,''),(4,''),(6,''),(6,'')]}[len(N)]
+  G={1:[(12,'P')],2:[(7,''),(5,'')],3:[(6,'P'),(3,''),(3,'')],4:[(5,''),(7,''),(7,''),(5,'')],5:[(7,'P'),(5,''),(4,''),(4,''),(4,'')],6:[(5,''),(7,''),(4,'P'),(4,''),(4,''),(12,'P')],7:[(7,'P'),(5,''),(4,''),(4,''),(4,''),(6,''),(6,'')]}[len(N)]
   return mos(''.join(fig(i,n,c,(g,1)) for n,(g,c) in zip(N,G)),'min(38vw,520px)')
 def haut(i,ph,t_,p,fr=''):
   return f'<section class="film court">{img(ph,"max(100vw,120vh)",True,leg(ph,i))}<div><h1{fr}>{t_}</h1>'+(f'<p>{p}</p>' if p else '')+'</div></section>'

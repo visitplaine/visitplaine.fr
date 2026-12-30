@@ -1,0 +1,389 @@
+toLocaleDateString('fr-FR',o).replace(/^1 /,'1er ').replace(/ 1 /,' 1er ')
+---
+toLocaleDateString('en-GB',o)
+---
+toLocaleDateString('zh-CN',o)
+===
+he=t=>t.replace(/^0/,'').replace(':',N+'h'+N)
+---
+he=t=>t
+---
+he=t=>t
+===
+hm=m=>m%60?he(Z(Math.floor(m/60))+':'+Z(m%60)):m/60+N+'h'
+---
+hm=m=>Math.floor(m/60)+':'+Z(m%60)
+---
+hm=m=>Math.floor(m/60)+':'+Z(m%60)
+===
+eur=x=>x.toFixed(2).replace('.',',')+N+'€'
+---
+eur=x=>'€'+x.toFixed(2)
+---
+eur=x=>x.toFixed(2)+N+'欧元'
+===
+'Fermer le menu':'Menu'
+---
+'Close the menu':'Menu'
+---
+'关闭菜单':'菜单'
+===
+[['Pérouges','perouges/','Lieu','cite medievale village'],['Ambronay, l’abbaye et le cloître','ambronay/','Lieu','musique festival'],['Le château des Allymes','allymes/','Lieu','forteresse amberieu'],['L’Albarine et la cascade de la Charabotte','albarine/','Lieu','riviere eau saint-rambert tenay'],['La confluence et l’église peinte','confluence/','Lieu','ain rhone saint-maurice'],['Le Bugey et ses vignes','bugey/','Lieu','vin cerdon montagnieu'],['Le train depuis Lyon','#venir','Venir','sncf ter gare horaires prix'],['Depuis Genève','depuis-geneve/','Venir','suisse aeroport'],['Trois journées toutes faites','#jours','Préparer','itineraire programme week-end'],['La galette de Pérouges','perouges/','À goûter','sucre beurre manger'],['Meximieux 1944','meximieux-1944/','Histoire','guerre americains bataille monument'],['Douze siècles d’histoire','histoire/','Histoire',''],['Quels papiers pour entrer en France','#questions','Préparer','visa passeport'],['L’agenda','agenda/','En ce moment','sortir marche fete evenement'],['Le chemin de l’Albarine, à pied','albarine/','Marcher','randonnee sentier marche'],['Tourner un film','tournages/','Pro','tournage cinema decor'],['Un week-end à la française','un-week-end/','Préparer','nuit dormir hotel deux jours samedi dimanche restaurant table manger dejeuner diner brunch bar'],['Cinq balades','balades/','Marcher','randonnee lac sentier a pied aubepin'],['Votre téléphone ici','votre-telephone/','Préparer','reseau 4g mobile esim roaming']]
+---
+[['Pérouges','perouges/','Place','medieval town village'],['Ambronay, the abbey and its cloister','ambronay/','Place','music festival'],['Les Allymes castle','allymes/','Place','fortress amberieu'],['The Albarine and the Charabotte waterfall','albarine/','Place','river water saint-rambert tenay'],['La confluence and the painted church','confluence/','Place','ain rhone saint-maurice'],['Le Bugey and its vineyards','bugey/','Place','wine cerdon montagnieu'],['The train from Lyon','#venir','Getting here','sncf ter station timetable price'],['From Geneva','day-trip-from-geneva/','Getting here','switzerland airport'],['Three days out, ready to go','#jours','Plan','itinerary programme'],['The Pérouges galette','perouges/','To taste','sugar butter eat food'],['Meximieux 1944','meximieux-1944/','History','war american battle memorial ww2'],['Twelve centuries of history','history/','History',''],['What you need to enter France','#questions','Plan','visa passport'],['What’s on','whats-on/','On now','event market festival'],['The Albarine on foot','albarine/','Walk','hike trail path'],['Film here','film-shoots/','Pro','shoot cinema location'],['A French weekend','french-weekend/','Plan','night sleep hotel two days saturday sunday restaurant eat lunch dinner brunch bar sleep stay hotel'],['Five easy walks','walks/','Walk','hike lake trail'],['Your phone here','your-phone/','Plan','network 4g mobile esim roaming']]
+---
+[['佩鲁日 Pérouges','perouges/','景点','medieval 中世纪 古城'],['昂布罗奈 Ambronay 修道院与回廊','ambronay/','景点','音乐节'],['Les Allymes 城堡','allymes/','景点','要塞 castle'],['Albarine 河与 Charabotte 瀑布','albarine/','景点','河 瀑布 water'],['两河交汇处与壁画教堂','confluence/','景点','ain rhone'],['Bugey 葡萄园','bugey/','景点','葡萄酒 cerdon wine'],['从里昂乘火车','#venir','交通','sncf 火车 时刻 票价 train'],['从日内瓦出发','day-trip-from-geneva/','交通','瑞士 机场'],['三条现成行程','#jours','准备','行程 路线'],['佩鲁日糖饼','perouges/','美味','galette 糖 黄油'],['梅克西米约 1944','meximieux-1944/','历史','二战 美军 纪念碑'],['十二个世纪的历史','history/','历史',''],['入境法国需要哪些证件','#questions','准备','签证 护照 visa'],['近期活动','whats-on/','活动','集市 节庆'],['徒步 Albarine 河谷','albarine/','徒步','步道'],['在这里拍摄','film-shoots/','专业','电影 取景'],['法式周末','french-weekend/','准备','住宿 两天 周六 周日 餐厅 吃饭 住宿 酒店 早午餐'],['五条步道','walks/','徒步','湖 步行'],['手机信号','your-phone/','准备','网络 4g esim 漫游']]
+===
+'Rien ici pour l’instant. Écrivez-nous.'
+---
+'Nothing here yet. Write to us.'
+---
+'暂无结果，请给我们写信。'
+===
+{clearsky:'ciel clair',fair:'belles éclaircies',partlycloudy:'nuages et soleil',cloudy:'ciel couvert',fog:'brouillard',lightrain:'pluie fine',rain:'pluie',heavyrain:'forte pluie',lightrainshowers:'averses',rainshowers:'averses',heavyrainshowers:'fortes averses',lightsnow:'un peu de neige',snow:'neige',heavysnow:'forte neige',lightsleet:'pluie et neige',sleet:'pluie et neige',snowshowers:'averses de neige',lightsnowshowers:'averses de neige'}
+---
+{clearsky:'clear sky',fair:'mostly sunny',partlycloudy:'sun and cloud',cloudy:'cloudy',fog:'fog',lightrain:'light rain',rain:'rain',heavyrain:'heavy rain',lightrainshowers:'showers',rainshowers:'showers',heavyrainshowers:'heavy showers',lightsnow:'a little snow',snow:'snow',heavysnow:'heavy snow',lightsleet:'sleet',sleet:'sleet',snowshowers:'snow showers',lightsnowshowers:'snow showers'}
+---
+{clearsky:'晴',fair:'少云',partlycloudy:'多云',cloudy:'阴',fog:'雾',lightrain:'小雨',rain:'雨',heavyrain:'大雨',lightrainshowers:'阵雨',rainshowers:'阵雨',heavyrainshowers:'强阵雨',lightsnow:'小雪',snow:'雪',heavysnow:'大雪',lightsleet:'雨夹雪',sleet:'雨夹雪',snowshowers:'阵雪',lightsnowshowers:'阵雪'}
+===
+A='13 h 30 à 18 h',B='10 h à 12 h 30 et 13 h 30 à 19 h'
+---
+A='13:30 to 18:00',B='10:00 to 12:30 and 13:30 to 19:00'
+---
+A='13:30 至 18:00',B='10:00 至 12:30 及 13:30 至 19:00'
+===
+s==IS?'aujourd’hui':s==DE?'demain':jour(s,
+---
+s==IS?'today':s==DE?'tomorrow':'on '+jour(s,
+---
+s==IS?'今天':s==DE?'明天':jour(s,
+===
+R={perouges:['37 min','1 h 31'],ambronay:['47 min','1 h 15'],allymes:['58 min','1 h 31'],albarine:['1 h 03','1 h 27'],confluence:['33 min','1 h 26'],bugey:['45 min','1 h 23']}
+---
+R={perouges:['37 min','1 h 31'],ambronay:['47 min','1 h 15'],allymes:['58 min','1 h 31'],albarine:['1 h 03','1 h 27'],confluence:['33 min','1 h 26'],bugey:['45 min','1 h 23']}
+---
+R={perouges:['37 分钟','1 小时 31 分钟'],ambronay:['47 分钟','1 小时 15 分钟'],allymes:['58 分钟','1 小时 31 分钟'],albarine:['1 小时 3 分钟','1 小时 27 分钟'],confluence:['33 分钟','1 小时 26 分钟'],bugey:['45 分钟','1 小时 23 分钟']}
+===
+NOM={A:'Une demi-journée à Pérouges',B:'Meximieux 1944 et Pérouges',C:'L’abbaye et le château'}
+---
+NOM={A:'Half a day in Pérouges',B:'Meximieux 1944 and Pérouges',C:'The abbey and the castle'}
+---
+NOM={A:'佩鲁日半日游',B:'梅克西米约 1944 与佩鲁日',C:'修道院与城堡'}
+===
+'La porte d’En-Bas',train?'À 20 minutes à pied de la gare.':'On se gare en bas, on entre à pied.'
+---
+'The lower gate',train?'A 20-minute walk from the station.':'Park below the town and walk in.'
+---
+'下城门',train?'从火车站步行 20 分钟。':'车停在山下，步行进入古城。'
+===
+'La place du Tilleul','L’arbre a été planté juste après la Révolution.'
+---
+'The lime tree square','The tree was planted just after the French Revolution.'
+---
+'椴树广场','这棵树种于法国大革命之后不久。'
+===
+'La galette','Pâte levée, beurre et sucre. On la fait ici depuis 1912. Selon les jours d’ouverture.'
+---
+'The galette','Raised dough, butter and sugar. Made here since 1912. Check opening days.'
+---
+'糖饼','发酵面团、黄油与糖。自 1912 年起在此制作。营业日以当地为准。'
+===
+'Neuf noms','Neuf Américains tombés ici le 1er septembre 1944. Le monument est sur le chemin du château.'
+---
+'Nine names','Nine American soldiers are remembered here. The memorial is on the way to the castle.'
+---
+'九个名字','这里纪念九位美国士兵。纪念碑就在通往城堡的路上。'
+===
+'Midi à Pérouges','La cité est à 20 minutes à pied de la gare.'
+---
+'Midday in Pérouges','The town is a 20-minute walk from the station.'
+---
+'佩鲁日的正午','古城距火车站步行 20 分钟。'
+===
+'Une part à emporter','Selon les jours d’ouverture, avant de redescendre.'
+---
+'A slice to take away','If the shop is open, before you walk back down.'
+---
+'外带一块糖饼','下山前买一块，视店铺营业日而定。'
+===
+'L’abbaye d’Ambronay','L’église d’abord, le cloître ensuite.'
+---
+'Ambronay abbey','The church first, then the cloister.'
+---
+'昂布罗奈修道院','先看教堂，再看回廊。'
+===
+'Le château des Allymes','Dix minutes à pied depuis le parking.'
+---
+'Les Allymes castle','A ten-minute walk from the car park.'
+---
+'Les Allymes 城堡','从停车场步行十分钟。'
+===
+'L’Albarine','À 26 minutes de route. On finit au bord de l’eau.'
+---
+'L’Albarine','A 26-minute drive. End the day by the water.'
+---
+'L’Albarine','车程 26 分钟，在水边结束一天。'
+===
+'L’Albarine','À Saint-Rambert, au bord de l’eau.'
+---
+'L’Albarine','In Saint-Rambert, by the water.'
+---
+'L’Albarine','在 Saint-Rambert 的水边。'
+===
+'La Charabotte','Une chute de 115 mètres. Le belvédère est libre toute l’année.'
+---
+'La Charabotte','A 115-metre waterfall. The viewpoint is open all year.'
+---
+'Charabotte 瀑布','落差 115 米，观景台全年开放。'
+===
+al[1]=='0'
+---
+al[1]=='0'
+---
+al[1]=='0'
+===
+ville=g?'Genève':'Lyon'
+---
+ville=g?'Geneva':'Lyon'
+---
+ville=g?'日内瓦':'里昂'
+===
+g?'depuis l’aéroport de Genève':'depuis le centre de Lyon'
+---
+g?'from Geneva airport':'from central Lyon'
+---
+g?'从日内瓦机场起算':'从里昂市中心起算'
+===
+.replace(/ /g,N)+' de '+ville
+---
+.replace(/ /g,N)+' from '+ville
+---
+.replace(/^/,'距'+ville+' ')
+===
+al?'7 €, ouvert '+nx(v)+' dès '+al.split(' à ')[0].replace(/ /g,N):'Fermé '+nx(v)
+---
+al?'€7, open '+nx(v)+' from '+al.split(' to ')[0]:'Closed '+nx(v)
+---
+al?'7 欧元，'+nx(v)+' '+al.split(' 至 ')[0]+' 起开放':nx(v)+'关闭'
+===
+'Gratuit, de 9'+N+'h à '+(hiv?16:18)+N+'h'
+---
+'Free, 9:00 to '+(hiv?16:18)+':00'
+---
+'免费，9:00 至 '+(hiv?16:18)+':00'
+===
+NOM[J].split(/(demi-journée)/).forEach(x=>$('#dt').append(x=='demi-journée'?el('span',x,'nw'):x))
+---
+$('#dt').append(NOM[J])
+---
+$('#dt').append(NOM[J])
+===
+so='Soleil couché à '+hm(soleil(D(v)))+'.'
+---
+so='Sunset at '+hm(soleil(D(v)))+'.'
+---
+so='日落 '+hm(soleil(D(v)))+'。'
+===
+c.textContent=jr+'. '+so
+---
+c.textContent=jr+'. '+so
+---
+c.textContent=jr+'。'+so
+===
+c.textContent=jr+' : '+Math.round(Math.max(...q.t))+'°, '+(CI[q.c]||'')+'. '+so
+---
+c.textContent=jr+': '+Math.round(Math.max(...q.t))+'°C, '+(CI[q.c]||'')+'. '+so
+---
+c.textContent=jr+'：'+Math.round(Math.max(...q.t))+'°C，'+(CI[q.c]||'')+'。'+so
+===
+ti('Vos trains',eur(t.p*2));BL.append(el('p','Par adulte, aller et retour, plein tarif.','pt'))
+---
+ti('Your trains',eur(t.p*2));BL.append(el('p','Per adult, there and back, full fare.','pt'))
+---
+ti('您的车次',eur(t.p*2));BL.append(el('p','每位成人，往返全价。','pt'))
+===
+el('summary','Changer d’heure')
+---
+el('summary','Change time')
+---
+el('summary','更改时间')
+===
+m<60?m+N+'min':hm(m)
+---
+m<60?m+N+'min':Math.floor(m/60)+N+'h'+N+Z(m%60)
+---
+m<60?m+N+'分钟':Math.floor(m/60)+N+'小时'+N+m%60+N+'分钟'
+===
+', un changement à Ambérieu':''
+---
+', one change at Ambérieu':''
+---
+'，在 Ambérieu 换乘一次':''
+===
+tr1('Aller',t.A,t.a,g?'Genève':'Lyon Part-Dieu'
+---
+tr1('Outward',t.A,t.a,g?'Geneva':'Lyon Part-Dieu'
+---
+tr1('去程',t.A,t.a,g?'日内瓦':'里昂 Part-Dieu'
+===
+tr1('Retour',t.B,t.b,'Meximieux',g?'Genève':'Lyon Part-Dieu'
+---
+tr1('Return',t.B,t.b,'Meximieux',g?'Geneva':'Lyon Part-Dieu'
+---
+tr1('返程',t.B,t.b,'Meximieux',g?'日内瓦':'里昂 Part-Dieu'
+===
+'De la gare à la cité, 20 minutes à pied.'
+---
+'From the station to the old town, 20 minutes on foot.'
+---
+'从火车站步行 20 分钟到古城。'
+===
+bas('Acheter le billet'
+---
+bas('Buy the ticket'
+---
+bas('购买车票'
+===
+ti('Vos trains','');BL.append(el('p',TR.d[le.value.replace(/-/g,'')]!=null?'Aucun train direct ne convient ce jour-là. Choisissez une autre date, ou la voiture.':'Les horaires de ce jour ne sont pas encore publiés. Choisissez une autre date.','pt'))
+---
+ti('Your trains','');BL.append(el('p',TR.d[le.value.replace(/-/g,'')]!=null?'No direct train suits this day. Please choose another date, or the car.':'The timetable for this day is not out yet. Please choose another date.','pt'))
+---
+ti('您的车次','');BL.append(el('p',TR.d[le.value.replace(/-/g,'')]!=null?'当天没有合适的直达火车，请选择其他日期或自驾。':'当天时刻表尚未公布，请选择其他日期。','pt'))
+===
+ti('La route',R[q][k].replace(/ /g,N))
+---
+ti('The drive',R[q][k].replace(/ /g,N))
+---
+ti('驾车',R[q][k])
+===
+(g?'De l’aéroport de Genève':'Du centre de Lyon')+' à '+(C?'Ambronay':'Pérouges')+', sans bouchon.'
+---
+(g?'From Geneva airport':'From central Lyon')+' to '+(C?'Ambronay':'Pérouges')+', without traffic.'
+---
+(g?'从日内瓦机场':'从里昂市中心')+'到'+(C?'昂布罗奈':'佩鲁日')+'，按不堵车计算。'
+===
+li('L’abbaye','Gratuite, de 9'+N+'h à '+(hiv?16:18)+N+'h'),li('Le château',al?'7 €, dès '+al.split(' à ')[0].replace(/ /g,N):'Fermé ce jour-là')
+---
+li('The abbey','Free, 9:00 to '+(hiv?16:18)+':00'),li('The castle',al?'€7, from '+al.split(' to ')[0]:'Closed that day')
+---
+li('修道院','免费，9:00 至 '+(hiv?16:18)+':00'),li('城堡',al?'7 欧元，'+al.split(' 至 ')[0]+' 起':'当天关闭')
+===
+li('La cité','Accès libre')
+---
+li('The old town','Free to enter')
+---
+li('古城','免费进入')
+===
+li('Le soleil se couche',hm(soleil(D(v)))),el('p',C?'On finit la route à Saint-Rambert, au bord de l’Albarine.':'On se gare en bas, on entre à pied.','pt avant')
+---
+li('Sunset',hm(soleil(D(v)))),el('p',C?'The drive ends in Saint-Rambert, by the Albarine.':'Park below the town and walk in.','pt avant')
+---
+li('日落',hm(soleil(D(v)))),el('p',C?'终点是 Saint-Rambert 的 Albarine 河畔。':'车停在山下，步行进入古城。','pt avant')
+===
+bas('Ouvrir l’itinéraire'
+---
+bas('Open directions'
+---
+bas('打开导航'
+===
+el('button','Partager','lk'),z=el('button','Dans mon agenda','lk')
+---
+el('button','Share','lk'),z=el('button','Add to calendar','lk')
+---
+el('button','分享','lk'),z=el('button','加入日历','lk')
+===
+visitplaine.fr/fr/
+---
+visitplaine.fr/en/
+---
+visitplaine.fr/zh/
+===
+//Visit Plaine//FR
+---
+//Visit Plaine//EN
+---
+//Visit Plaine//ZH
+===
+ok?'Lien copié':'Copie refusée';setTimeout(()=>z.textContent='Partager',2400)
+---
+ok?'Link copied':'Copy refused';setTimeout(()=>z.textContent='Share',2400)
+---
+ok?'链接已复制':'无法复制';setTimeout(()=>z.textContent='分享',2400)
+===
+'Crèches des cinq continents','Ambérieu-en-Bugey, église Saint-Symphorien. Gratuit, tous les après-midi sauf le lundi.'
+---
+'Nativity scenes from five continents','Ambérieu-en-Bugey, Saint-Symphorien church. Free, every afternoon except Monday.'
+---
+'五大洲耶稣诞生场景展','Ambérieu-en-Bugey，圣桑福里安教堂（Saint-Symphorien）。免费，除周一外每天下午开放。'
+===
+'Escape game à l’abbaye','Ambronay, de 4 à 8 joueurs, sur réservation. Dès\u00a092\u00a0€.'
+---
+'Escape game at the abbey','Ambronay, 4 to 8 players, book ahead. From €92.'
+---
+'修道院密室逃脱','Ambronay，4 至 8 人，需预订。92 欧元起。'
+===
+'Pérouges, les écouteurs sur les oreilles','Une visite audio, quand vous voulez. Gratuit.'
+---
+'Pérouges, with your headphones on','An audio tour, whenever you like. Free.'
+---
+'戴上耳机游佩鲁日','语音导览，随时收听。免费。'
+===
+'Le marché du vendredi','Saint-Rambert-en-Bugey, de 15 h 30 à 18 h 30.',S+'vivre-ici/marches/'
+---
+'The Friday market','Saint-Rambert-en-Bugey, 15:30 to 18:30.',S+'whats-on/'
+---
+'周五集市','Saint-Rambert-en-Bugey，15:30 至 18:30。',S+'whats-on/'
+===
+d.append('Toute',el('strong','l’année'))
+---
+d.append('All',el('strong','year'))
+---
+d.append('全年',el('strong','开放'))
+===
+d.append(k?jour(f,{weekday:'long'}):'Jusqu’au',el('strong',jour(f,{day:'numeric'})),jour(f,{month:'long'}))
+---
+d.append(k?jour(f,{weekday:'long'}):'Until',el('strong',jour(f,{day:'numeric'})),jour(f,{month:'long'}))
+---
+d.append(k?jour(f,{weekday:'long'}):'展期至',el('strong',jour(f,{day:'numeric'}).replace('日','')),jour(f,{month:'long'}))
+===
+'Le château ouvre '+nx(na)+', de '+allymes(na).replace(/(\d) h( \d+)?/g,(m,p,q)=>p+N+'h'+(q?N+q.trim():''))+'.'
+---
+'The castle opens '+nx(na)+', '+allymes(na)+'.'
+---
+'城堡'+nx(na)+'开放，'+allymes(na)+'。'
+===
+<b>Une carte d’identité, et c’est tout.</b>
+---
+<b>An identity card, and that is all.</b>
+---
+<b>只需身份证。</b>
+===
+<b>Une carte d’identité ou un passeport en cours de validité.</b> Pas de visa.
+---
+<b>A valid identity card or passport.</b> No visa.
+---
+<b>有效身份证或护照。</b>无需签证。
+===
+<b>Un passeport, sans visa jusqu’à 90 jours.</b> Il doit avoir moins de dix ans et rester valable trois mois après votre départ. Vérifiez votre cas sur ${FV}.
+---
+<b>A passport, and no visa for up to 90 days.</b> It must be less than ten years old and valid for three months after you leave. Check your own case on ${FV}.
+---
+<b>护照即可，90 天内免签。</b>护照签发须在十年以内，且在离开申根区之日后至少还有三个月有效期。请在 ${FV} 核实您的情况。
+===
+<b>Un passeport et un visa de court séjour.</b> La demande se fait avant le départ, sur ${FV}.
+---
+<b>A passport and a short-stay visa.</b> Apply before you travel, on ${FV}.
+---
+<b>护照和短期申根签证。</b>请在出发前通过 ${FV} 申请。
+===
+<b>À vérifier selon votre pays</b>, sur ${FV}.
+---
+<b>It depends on your country.</b> Check on ${FV}.
+---
+<b>视国家或地区而定。</b>请在 ${FV} 查询。
+===
+'Aéroport de Genève':'Lyon, France'
+---
+'Geneva Airport':'Lyon, France'
+---
+'Geneva Airport':'Lyon, France'

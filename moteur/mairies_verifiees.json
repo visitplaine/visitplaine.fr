@@ -1,0 +1,1959 @@
+[
+ {
+  "nom": "L’Abergement-de-Varey",
+  "code_insee": "01002",
+  "url": "https://abergement-de-varey.fr/pratique/informations-de-la-mairie/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "16:00",
+     "19:00"
+    ]
+   ],
+   "mardi": [],
+   "mercredi": [
+    [
+     "16:00",
+     "19:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "16:00",
+     "19:00"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "lundi, mercredi, jeudi de 16h à 19h"
+ },
+ {
+  "nom": "Ambérieu-en-Bugey",
+  "code_insee": "01004",
+  "url": "https://ville-amberieuenbugey.fr/horaires-et-contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "08:00",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "mardi": [
+    [
+     "08:00",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:00",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:00",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:00",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Fermé les après-midi des 24/12 et 31/12/2026.",
+  "preuve": "Lundi, Mardi, Mercredi, Jeudi et Vendredi : 8h -12h / 13h30 – 17h30"
+ },
+ {
+  "nom": "Ambronay",
+  "code_insee": "01007",
+  "url": "https://www.ambronay.fr/informations-pratiques-de-la-mairie/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "11:45"
+    ]
+   ],
+   "mardi": [
+    [
+     "08:30",
+     "11:45"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:30",
+     "11:45"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:30",
+     "11:45"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "11:45"
+    ],
+    [
+     "13:45",
+     "17:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Chaque matin du lundi au vendredi, de 08h30 à 11h45"
+ },
+ {
+  "nom": "Ambutrix",
+  "code_insee": "01008",
+  "url": "https://www.ambutrix.fr/fr/rb/2408148/la-mairie-77",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [
+    [
+     "08:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : semaines paires seulement.",
+  "preuve": "Samedi (les semaines paires) • 8h00 - 12h00"
+ },
+ {
+  "nom": "Arandas",
+  "code_insee": "01013",
+  "url": null,
+  "date_lecture": "2026-12-30",
+  "statut": "site muet",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Argis",
+  "code_insee": "01017",
+  "url": null,
+  "date_lecture": "2026-12-30",
+  "statut": "site muet",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Bénonces",
+  "code_insee": "01037",
+  "url": "https://webmaster01470.wixsite.com/benonces",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "13:30",
+     "15:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Permanence téléphonique lundi, mardi, jeudi 8 h 30 à 12 h.",
+  "preuve": "Horaires d'accueil : Lun 13h30-15h Mar/Jeu 14h-17h"
+ },
+ {
+  "nom": "Bettant",
+  "code_insee": "01041",
+  "url": "https://mairie-bettant.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "15:00",
+     "17:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "15:00",
+     "17:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "15:00",
+     "17:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "15:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "10:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : dernier samedi du mois. Fermé les 24, 26 et 31/12/2026 (affiche du 19/11).",
+  "preuve": "Le samedi : 10h00 à 12h00 (le dernier samedi du mois)"
+ },
+ {
+  "nom": "Blyes",
+  "code_insee": "01047",
+  "url": "https://www.blyes.fr/fr/rb/2228423/presentation-50",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [
+    [
+     "10:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : permanence des élus seulement. Téléphone du lundi au vendredi.",
+  "preuve": "Mardi 14h-18h Jeudi 14h-18h Samedi 10h-12h (permanence des élus)"
+ },
+ {
+  "nom": "Bourg-Saint-Christophe",
+  "code_insee": "01054",
+  "url": "https://www.bourg-saint-christophe.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "mardi": [],
+   "mercredi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "jeudi": [],
+   "vendredi": [
+    [
+     "15:00",
+     "18:30"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Lundi et Mercredi : 9h - 12h Vendredi : 15h - 18h30"
+ },
+ {
+  "nom": "Briord",
+  "code_insee": "01064",
+  "url": "https://www.briord.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "13:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Secrétariat fermé du 24/12/2026 ; réouverture le 04/01/2027.",
+  "preuve": "Vendredi de 13h00 à 17h00"
+ },
+ {
+  "nom": "Chaley",
+  "code_insee": "01076",
+  "url": "https://chaley.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "09:00",
+     "16:30"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Mercredi sur rendez-vous.",
+  "preuve": "Mardi et jeudi de 09h à 16h30"
+ },
+ {
+  "nom": "Charnoz-sur-Ain",
+  "code_insee": "01088",
+  "url": "https://www.mairie-charnoz.fr/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mardi": [],
+   "mercredi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "15:00",
+     "18:00"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : semaines impaires. Rendez-vous possibles hors horaires.",
+  "preuve": "Samedi : 09H – 12H (semaine impaire)"
+ },
+ {
+  "nom": "Château-Gaillard",
+  "code_insee": "01089",
+  "url": "https://www.chateaugaillard01.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "13:00",
+     "16:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "13:00",
+     "15:30"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : 1er samedi du mois seulement.",
+  "preuve": "Mardi : 13h00 à 16h30"
+ },
+ {
+  "nom": "Chazey-sur-Ain",
+  "code_insee": "01099",
+  "url": "https://www.chazey-sur-ain.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "illisible",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Cleyzieu",
+  "code_insee": "01107",
+  "url": "https://cleyzieu.fr/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "13:00",
+     "17:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [],
+   "vendredi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "13:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Mardi : 9h-12h / 13h-17h"
+ },
+ {
+  "nom": "Conand",
+  "code_insee": "01111",
+  "url": null,
+  "date_lecture": "2026-12-30",
+  "statut": "site muet",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Douvres",
+  "code_insee": "01149",
+  "url": "https://douvres.fr/mairie-et-vie-municipale/horaires-douverture/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Fermée du 23 au 27/12 et du 30/12/2026 au 03/01/2027 (affiche https://douvres.fr/fermeture-mairie/). Samedi : 1er du mois (09/01, 06/02, 06/03/2027), autres sur rendez-vous ; après-midi sur rendez-vous.",
+  "preuve": "Samedi :9-12h (le 1er samedi de chaque mois)"
+ },
+ {
+  "nom": "Faramans",
+  "code_insee": "01156",
+  "url": "https://www.commune-faramans.fr/Horaires-ouverture-de-la.html",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "mardi": [],
+   "mercredi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "jeudi": [],
+   "vendredi": [
+    [
+     "16:00",
+     "19:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Le vendredi de 16h00 à 19h00"
+ },
+ {
+  "nom": "Innimond",
+  "code_insee": "01190",
+  "url": "https://innimond.fr/mairie/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "08:30",
+     "12:30"
+    ],
+    [
+     "13:00",
+     "16:30"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "08:30",
+     "12:30"
+    ],
+    [
+     "13:00",
+     "16:30"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "les mardi et jeudi : de 8h30 à 12h30"
+ },
+ {
+  "nom": "Joyeux",
+  "code_insee": "01198",
+  "url": "https://www.commune-joyeux.fr/fr/login",
+  "date_lecture": "2026-12-30",
+  "statut": "illisible",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": "Site fermé au public"
+ },
+ {
+  "nom": "Lagnieu",
+  "code_insee": "01202",
+  "url": "https://lagnieu.fr/la-mairie/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "mardi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Fermeture à 16 h 30 les 24 et 31/12/2026 ; fermée les 26/12 et 02/01/2027.",
+  "preuve": "Lundi au vendredi 8h30 à 12h et 13h30 à 17h30"
+ },
+ {
+  "nom": "Leyment",
+  "code_insee": "01213",
+  "url": "https://www.leymentmairie.com/fr/rb/246339/la-mairie-7",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "14:30",
+     "19:00"
+    ]
+   ],
+   "jeudi": [],
+   "vendredi": [
+    [
+     "14:30",
+     "19:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Fermé les samedis 26/12/2026 et 02/01/2027.",
+  "preuve": "Les mardis et samedis: de 9h à 12h"
+ },
+ {
+  "nom": "Lhuis",
+  "code_insee": "01216",
+  "url": "http://www.lhuis.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "12:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "09:00",
+     "12:30"
+    ]
+   ],
+   "jeudi": [],
+   "vendredi": [
+    [
+     "09:00",
+     "12:30"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Mardi, Mercredi et Vendredi : 09H00-12H30"
+ },
+ {
+  "nom": "Lompnas",
+  "code_insee": "01219",
+  "url": "https://www.lompnas.com/copie-de-mairie-4",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "mardi": [],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Lundi et Jeudi de 9h à 12h"
+ },
+ {
+  "nom": "Loyettes",
+  "code_insee": "01224",
+  "url": "https://commune-loyettes.fr/mairie/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "mardi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "18:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Fermée le samedi. Affiche : fermeture à 12 h le 24/12/2026 (l'adresse de la page annonce 16 h les 24 et 31).",
+  "preuve": "Jeudi 8h30 à 12h 13h30 à 18h30"
+ },
+ {
+  "nom": "Marchamp",
+  "code_insee": "01233",
+  "url": "https://marchamp.fr/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Téléphone le jeudi de 8 h à 12 h.",
+  "preuve": "Les jeudis et vendredis : 14h00 à 18h00"
+ },
+ {
+  "nom": "Meximieux",
+  "code_insee": "01244",
+  "url": "https://ville-meximieux.fr/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "mardi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "13:30",
+     "17:30"
+    ]
+   ],
+   "samedi": [
+    [
+     "10:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi réservé aux habitants. Les 24 et 31/12/2026 : 7 h à 13 h ; fermée les 25, 26/12, 01 et 02/01/2027 (https://ville-meximieux.fr/conges-noel-2026/).",
+  "preuve": "Samedi (réservé aux habitants de Meximieux) : 10h00 à 12h00"
+ },
+ {
+  "nom": "Montagnieu",
+  "code_insee": "01255",
+  "url": "https://montagnieu-01.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "08:30",
+     "12:15"
+    ]
+   ],
+   "mercredi": [
+    [
+     "13:00",
+     "18:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "13:00",
+     "18:00"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "le mercredi et le jeudi de 13 h 00 à 18 h00"
+ },
+ {
+  "nom": "Le Montellier",
+  "code_insee": "01260",
+  "url": "https://ville-lemontellier.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "13:00",
+     "17:00"
+    ]
+   ],
+   "mardi": [],
+   "mercredi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "13:00",
+     "17:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "12:30"
+    ]
+   ],
+   "samedi": [
+    [
+     "10:30",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Mercredi : semaines impaires. Samedi : semaines paires, permanence des élus.",
+  "preuve": "Mercredi : 09h00-12h00 (semaines impaires)"
+ },
+ {
+  "nom": "Nivollet-Montgriffon",
+  "code_insee": "01277",
+  "url": null,
+  "date_lecture": "2026-12-30",
+  "statut": "site muet",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Oncieu",
+  "code_insee": "01279",
+  "url": null,
+  "date_lecture": "2026-12-30",
+  "statut": "site muet",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Ordonnaz",
+  "code_insee": "01280",
+  "url": null,
+  "date_lecture": "2026-12-30",
+  "statut": "site muet",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Pérouges",
+  "code_insee": "01290",
+  "url": "https://perouges.fr/heures-douverture-de-la-mairie/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "09:00",
+     "11:30"
+    ]
+   ],
+   "mardi": [
+    [
+     "09:00",
+     "11:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "09:00",
+     "11:30"
+    ]
+   ],
+   "jeudi": [],
+   "vendredi": [
+    [
+     "09:00",
+     "11:30"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Jeudi fermé. Élus sur rendez-vous.",
+  "preuve": "9h00 à 11h30 9h00 à 11h30 9h00 à 11h30 Fermé 9h00 à 11h30"
+ },
+ {
+  "nom": "Rignieux-le-Franc",
+  "code_insee": "01325",
+  "url": "https://www.rignieux-le-franc.fr/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : 1er du mois, sauf juillet et août.",
+  "preuve": "1er samedi du mois : 9h00 à 12h00 (sauf Juillet et Aout)"
+ },
+ {
+  "nom": "Saint-Denis-en-Bugey",
+  "code_insee": "01345",
+  "url": "https://mairie-saintdenisenbugey.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "14:00",
+     "18:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "08:30",
+     "11:30"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : 1er du mois.",
+  "preuve": "Le 1 er samedi du mois : de 8h30 à 11h30"
+ },
+ {
+  "nom": "Saint-Éloi",
+  "code_insee": "01349",
+  "url": "https://sainteloi.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "12:30"
+    ],
+    [
+     "13:30",
+     "17:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "13:00",
+     "16:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "09:00",
+     "12:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "13:30",
+     "17:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Mercredi : semaines impaires.",
+  "preuve": "Mardi : 9h-12h30 et 13h30 -17h"
+ },
+ {
+  "nom": "Saint-Jean-de-Niost",
+  "code_insee": "01361",
+  "url": "https://saintjeandeniost.fr/contacter-mairie-saint-jean-de-niost/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Mercredi - Vendredi : 8h - 12h et 14h - 17h"
+ },
+ {
+  "nom": "Saint-Maurice-de-Gourdans",
+  "code_insee": "01378",
+  "url": "https://saintmauricedegourdans.fr/bienvenue/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Du lundi au vendredi : 9h 12h/ 14h 17h"
+ },
+ {
+  "nom": "Saint-Maurice-de-Rémens",
+  "code_insee": "01379",
+  "url": "https://www.saint-maurice-de-remens.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "08:30",
+     "11:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:30",
+     "11:30"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:30",
+     "11:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Mercredi : mairie seule (sans la poste).",
+  "preuve": "Vendredi 8H30-12H00 14H00-17H30"
+ },
+ {
+  "nom": "Saint-Rambert-en-Bugey",
+  "code_insee": "01384",
+  "url": "https://www.saintrambertenbugey.fr/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "mardi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Lundi à jeudi : 8h30-12h et 14h-17h30"
+ },
+ {
+  "nom": "Saint-Sorlin-en-Bugey",
+  "code_insee": "01386",
+  "url": "https://saint-sorlin-en-bugey.info/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "15:00",
+     "18:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "15:00",
+     "18:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Secrétariat fermé du 23 au 29/12/2026.",
+  "preuve": "mardi : 15h → 18h / jeudi : 8h30 → 12h"
+ },
+ {
+  "nom": "Saint-Vulbas",
+  "code_insee": "01390",
+  "url": "https://www.ville-saint-vulbas.fr/26-06-mairie/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "11:30"
+    ],
+    [
+     "16:30",
+     "18:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "09:00",
+     "11:30"
+    ]
+   ],
+   "jeudi": [
+    [
+     "14:00",
+     "16:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "09:00",
+     "11:30"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "11:30"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Mardi de 9h00 à 11h30 et de 16h30 à 18h00"
+ },
+ {
+  "nom": "Sainte-Julie",
+  "code_insee": "01366",
+  "url": "https://www.saintejulie.fr/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mardi": [],
+   "mercredi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "16:45"
+    ]
+   ],
+   "vendredi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Jeudi : 9h–12h et 14h–16h45"
+ },
+ {
+  "nom": "Sault-Brénaz",
+  "code_insee": "01396",
+  "url": "https://www.sault-brenaz.org/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "15:00",
+     "17:30"
+    ]
+   ],
+   "mardi": [
+    [
+     "15:00",
+     "17:30"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "09:30",
+     "12:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Lundi & mardi : 15h - 17h30"
+ },
+ {
+  "nom": "Seillonnaz",
+  "code_insee": "01400",
+  "url": null,
+  "date_lecture": "2026-12-30",
+  "statut": "site muet",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Serrières-de-Briord",
+  "code_insee": "01403",
+  "url": "https://www.mairieserrieresdebriord.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "11:30"
+    ]
+   ],
+   "mardi": [
+    [
+     "13:30",
+     "18:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "08:30",
+     "11:30"
+    ]
+   ],
+   "vendredi": [
+    [
+     "13:30",
+     "18:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "08:30",
+     "11:30"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : semaines impaires. Accueil fermé du 31/12/2026 au 03/01/2027.",
+  "preuve": "samedi (semaines impaires)"
+ },
+ {
+  "nom": "Souclin",
+  "code_insee": "01411",
+  "url": null,
+  "date_lecture": "2026-12-30",
+  "statut": "site muet",
+  "horaires": null,
+  "exceptions": "",
+  "preuve": ""
+ },
+ {
+  "nom": "Tenay",
+  "code_insee": "01416",
+  "url": "https://www.tenay.fr/contact/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "08:30",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : le site dit « 2ème » dans un bloc, « 2ème et 4ème » dans un autre.",
+  "preuve": "Du lundi au vendredi de 8h30 à 12h00"
+ },
+ {
+  "nom": "Torcieu",
+  "code_insee": "01421",
+  "url": "https://torcieu.fr/vie-publique/mairie/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "14:30",
+     "17:30"
+    ]
+   ],
+   "jeudi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "vendredi": [],
+   "samedi": [],
+   "dimanche": []
+  },
+  "exceptions": "Secrétariat fermé du 21/12/2026 au 01/01/2027 ; accueil du public repris le 05/01/2027. Rendez-vous possibles.",
+  "preuve": "Mercredi : 14h30 à 17h30"
+ },
+ {
+  "nom": "Vaux-en-Bugey",
+  "code_insee": "01431",
+  "url": "https://www.vauxenbugey.com/fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "08:00",
+     "12:00"
+    ]
+   ],
+   "mercredi": [],
+   "jeudi": [
+    [
+     "08:00",
+     "12:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "08:00",
+     "12:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "08:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "",
+  "preuve": "Secrétariat ouvert de 8h à 12h les mardi, jeudi, vendredi"
+ },
+ {
+  "nom": "Villebois",
+  "code_insee": "01444",
+  "url": "https://mairievillebois.fr/",
+  "date_lecture": "2026-12-30",
+  "statut": "différent",
+  "horaires": {
+   "lundi": [],
+   "mardi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "mercredi": [
+    [
+     "09:00",
+     "12:00"
+    ],
+    [
+     "15:30",
+     "17:30"
+    ]
+   ],
+   "jeudi": [],
+   "vendredi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Lundi et jeudi fermée.",
+  "preuve": "Mercredi : 9h-12h / 15h30-17h30"
+ },
+ {
+  "nom": "Villieu-Loyes-Mollon",
+  "code_insee": "01450",
+  "url": "https://www.mairievlm.fr/contact.php",
+  "date_lecture": "2026-12-30",
+  "statut": "identique",
+  "horaires": {
+   "lundi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "mardi": [
+    [
+     "14:00",
+     "18:30"
+    ]
+   ],
+   "mercredi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "jeudi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "vendredi": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "samedi": [
+    [
+     "09:00",
+     "12:00"
+    ]
+   ],
+   "dimanche": []
+  },
+  "exceptions": "Samedi : 1er et 3e du mois. Urbanisme exclu.",
+  "preuve": "Samedi (ouverture 1er et 3ème du mois) 9h00-12h00"
+ }
+]

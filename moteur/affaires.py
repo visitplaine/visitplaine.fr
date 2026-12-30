@@ -13,7 +13,9 @@ ACT=[
 ]
 JDE='https://www.lejournaldesentreprises.com/'
 CHIF='<section class="num tr"><div><b>8 001</b><span>salariés dans le parc industriel</span></div><div><b>188</b><span>entreprises sur ce même parc</span></div><div><b>5 800</b><span>établissements dans toute la Plaine</span></div></section><p class="src" style="padding:0 var(--m) 48px">Parc : 31 décembre 2025, <a href="https://www.lejournaldesentreprises.com/breve/le-pipa-repasse-le-cap-des-8-000-emplois-2142510" rel="noopener">Le Journal des Entreprises</a>. Plaine : communauté de communes.</p>'
-def villes(lien):return '<h2 class="tit">Vous venez travailler ici ?</h2>'+mos(t(0,'ciel-amberieu','Ambérieu-en-Bugey','La gare, l’hôpital, le marché du mercredi.',lien(0,'commune')+'?c=Ambérieu-en-Bugey','P',(6,1))+t(0,'ciel-meximieux','Meximieux','Lyon à 32 minutes en train.',lien(0,'commune')+'?c=Meximieux','P',(6,1))+t(0,'etang','Lagnieu','Le marché du lundi.',lien(0,'commune')+'?c=Lagnieu','',(6,1))+t(0,'cloitre2','Ambronay','L’abbaye au milieu du bourg.',lien(0,'commune')+'?c=Ambronay','',(6,1)),'min(38vw,480px)')
+import sys
+def vil(lien,n,s_):return f'/fr/vivre-ici/communes/{s_}/' if '--neuves' in sys.argv else lien(0,'commune')+'?c='+n
+def villes(lien):return '<h2 class="tit">Vous venez travailler ici ?</h2>'+mos(t(0,'ciel-amberieu','Ambérieu-en-Bugey','La gare, l’hôpital, le marché du mercredi.',vil(lien,'Ambérieu-en-Bugey','amberieu-en-bugey'),'P',(6,1))+t(0,'ciel-meximieux','Meximieux','Lyon à 32 minutes en train.',vil(lien,'Meximieux','meximieux'),'P',(6,1))+t(0,'etang','Lagnieu','Le marché du lundi.',vil(lien,'Lagnieu','lagnieu'),'',(6,1))+t(0,'cloitre2','Ambronay','L’abbaye au milieu du bourg.',vil(lien,'Ambronay','ambronay'),'',(6,1)),'min(38vw,480px)')
 def accueil(lien):
   a=ACT[0]
   return film('parc','8 001 personnes travaillent ici.','188 entreprises sur un seul parc, au bord du Rhône.',True,'parc')\

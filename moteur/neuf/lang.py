@@ -62,7 +62,7 @@ Voir l’église peinte de Saint-Maurice-de-Gourdans|See the painted church of S
 De 7 h à 19 h|7 am to 7 pm|7:00 至 19:00
 Longer l’Albarine à Saint-Rambert|Follow the Albarine in Saint-Rambert|在 Saint-Rambert 沿 Albarine 河漫步
 Voir l’Ain rejoindre le Rhône|Watch the Ain meet the Rhône|看安河汇入罗讷河
-Deux sentiers|Two trails|两条步道
+Deux sentiers|Two trails|两条散步路线
 Souffler au bord d’un étang|Take a breath by a pond|在池塘边歇一歇
 À Lagnieu|In Lagnieu|位于 Lagnieu
 Voir la brume se lever à Tenay|See the mist lift in Tenay|看 Tenay 晨雾散去
@@ -71,7 +71,7 @@ Suivre la vallée de l’Albarine à pied|Walk the Albarine valley|徒步 Albari
 Regarder Pérouges depuis les champs|Look at Pérouges from the fields|从田野眺望佩鲁日
 Côté sud|From the south|南侧
 Finir à pied jusqu’aux Allymes|Walk the last stretch to Les Allymes|步行走完通往 Les Allymes 的最后一段
-10 min de sentier|A 10-minute path|步道 10 分钟
+10 min de sentier|A 10-minute path|散步路线 10 分钟
 Pédaler sur une ancienne voie ferrée|Cycle along an old railway line|沿旧铁路线骑行
 De Villebois à Lagnieu|From Villebois to Lagnieu|从 Villebois 到 Lagnieu
 La galette de Pérouges, au sucre et au beurre|The Pérouges galette, sugar and butter|佩鲁日糖饼，黄油与糖
@@ -124,7 +124,7 @@ De Genève|From Geneva|从日内瓦
 Que faut-il pour entrer en France ?|What do you need to enter France?|入境法国需要什么？
 J’ai un passeport de ce pays|I have a passport from|我的护照签发地
 Choisir un pays|Choose a country|请选择
-Un autre pays|Another country|其他国家
+Un autre pays|Another country|其他国家或地区
 À Pérouges, les prochains jours|In Pérouges, over the next few days|佩鲁日未来几天
 Lecture de la météo.|Loading the weather.|正在读取天气。
 Pérouges vue des champs|Pérouges seen from the fields|从田野看佩鲁日
@@ -156,7 +156,7 @@ Cloître gratuit|Cloister free|回廊免费
 Une forteresse du XIVe siècle au-dessus d’Ambérieu. Les dix dernières minutes se font à pied.|A 14th-century fortress above Ambérieu. You walk the last ten minutes.|Ambérieu 上方的十四世纪要塞。最后十分钟需步行。
 7 €, sur place|€7, at the door|7 欧元，现场购票
 Une rivière à remonter par la vallée, jusqu’à la cascade de la Charabotte et ses 115 mètres.|A river to follow up its valley, to the Charabotte waterfall, 115 metres high.|沿河谷上行，直到落差 115 米的 Charabotte 瀑布。
-Là où l’Ain rejoint le Rhône, à Saint-Maurice-de-Gourdans. Deux sentiers, et une église peinte au village.|Where the Ain meets the Rhône, in Saint-Maurice-de-Gourdans. Two trails, and a painted church in the village.|安河在 Saint-Maurice-de-Gourdans 汇入罗讷河。两条步道，村里还有一座彩绘教堂。
+Là où l’Ain rejoint le Rhône, à Saint-Maurice-de-Gourdans. Deux sentiers, et une église peinte au village.|Where the Ain meets the Rhône, in Saint-Maurice-de-Gourdans. Two trails, and a painted church in the village.|安河在 Saint-Maurice-de-Gourdans 汇入罗讷河。两条散步路线，村里还有一座彩绘教堂。
 Six hectares de parc autour d’un château, au bord de l’Ain. Le parc est ouvert, le château était en travaux en 2026.|Six hectares of parkland around a castle, on the river Ain. The park is open, the castle was under repair in 2026.|安河畔的城堡与六公顷园林。园林开放，城堡 2026 年曾在维修。
 Parc libre|Park free|园林免费
 Des vignes en coteau, des chemins, et le cerdon, un rosé à bulles.|Hillside vineyards, footpaths, and cerdon, a sparkling rosé.|山坡葡萄园、小径，还有桃红起泡酒 Cerdon。

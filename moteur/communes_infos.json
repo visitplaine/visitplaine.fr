@@ -1,0 +1,4135 @@
+[
+ {
+  "nom": "L'Abergement-de-Varey",
+  "code": "01002",
+  "pop": 270,
+  "cp": [
+   "01640"
+  ],
+  "centre": [
+   5.4247,
+   46.0071
+  ],
+  "mairie": [
+   5.4233,
+   46.0072
+  ],
+  "eau": {
+   "code_prelevement": "00100152393",
+   "libelle_parametre": "Calcium",
+   "resultat_alphanumerique": "91,1",
+   "resultat_numerique": 91.1,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-09-29T09:59:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148704",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "26,26",
+   "resultat_numerique": 26.26,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-12-23T11:25:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152393",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "2,90",
+   "resultat_numerique": 2.9,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-09-29T09:59:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Ambérieu-en-Bugey",
+  "code": "01004",
+  "pop": 15934,
+  "cp": [
+   "01500"
+  ],
+  "centre": [
+   5.3706,
+   45.9575
+  ],
+  "mairie": [
+   5.3596,
+   45.9584
+  ],
+  "eau": {
+   "code_prelevement": "00100152852",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "6,50",
+   "resultat_numerique": 6.5,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-30T10:23:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148188",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "20,48",
+   "resultat_numerique": 20.48,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-11-19T14:07:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152852",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "6,50",
+   "resultat_numerique": 6.5,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-30T10:23:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole maternelle Jules Ferry",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Place du Champ de Mars",
+    "telephone": "0474380723",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Lycée professionnel Alexandre Bérard",
+    "type_etablissement": "Lycée",
+    "statut_public_prive": "Public",
+    "adresse_1": "223 rue Alexandre Bérard",
+    "telephone": "04 74 38 01 99",
+    "web": "https://alexandre-berard.ent.auvergnerhonealpes.fr/",
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Circonscription d'inspection du 1er degré d'Ambérieu en Bugey",
+    "type_etablissement": "Service Administratif",
+    "statut_public_prive": null,
+    "adresse_1": "48 rue Jean Jaurès",
+    "telephone": "0474350809",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole primaire Jean de Paris",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "180 rue Saint-Georges",
+    "telephone": "0474381491",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole primaire privée Sainte Marie",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Privé",
+    "adresse_1": "21 rue du Pensionnat",
+    "telephone": "0474381075",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle Jean Jaurès",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "46 rue Jean Jaurès",
+    "telephone": "0474383189",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole élémentaire Jean Jaurès",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "48 rue Jean Jaurès",
+    "telephone": "0474380188",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle Le Tiret",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "100 rue Jacques Prévert",
+    "telephone": "0474340250",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Collège Sainte-Marie",
+    "type_etablissement": "Collège",
+    "statut_public_prive": "Privé",
+    "adresse_1": "21 rue du Pensionnat",
+    "telephone": "04 74 38 10 75",
+    "web": "https://saintemarieamberieu.fr/",
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Centre d'information et d'orientation d'Ambérieu-en-Bugey",
+    "type_etablissement": "Information et orientation",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue Marcel Paul",
+    "telephone": "04 74 38 33 46",
+    "web": "https://amberieu.cio.ac-lyon.fr/spip/",
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Centre d'information et d'orientation d'Ambérieu-en-Bugey - Antenne Belley",
+    "type_etablissement": "Information et orientation",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue du promenoir",
+    "telephone": "04 79 81 08 65",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole élémentaire Jules Ferry",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Place du Champ de Mars",
+    "telephone": "0474380712",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Collège Saint-Exupéry",
+    "type_etablissement": "Collège",
+    "statut_public_prive": "Public",
+    "adresse_1": "6 rue Aguetant",
+    "telephone": "04 74 38 40 77",
+    "web": "https://stexupery-amberieu.ent.auvergnerhonealpes.fr/",
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Lycée de la Plaine de l'Ain",
+    "type_etablissement": "Lycée",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue Léon Blum",
+    "telephone": "04 74 38 17 24",
+    "web": "https://plaine-ain.ent.auvergnerhonealpes.fr/",
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Ambronay",
+  "code": "01007",
+  "pop": 2841,
+  "cp": [
+   "01500"
+  ],
+  "centre": [
+   5.3627,
+   46.0099
+  ],
+  "mairie": [
+   5.3611,
+   46.0078
+  ],
+  "eau": {
+   "code_prelevement": "00100152658",
+   "libelle_parametre": "Turbidité néphélométrique NFU",
+   "resultat_alphanumerique": "<0,1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "NFU",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-13T08:34:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148372",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "23,90",
+   "resultat_numerique": 23.9,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-11-19T10:27:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152658",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "9,70",
+   "resultat_numerique": 9.7,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-13T08:34:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Institut thérapeutique, éducatif et pédagogique de rééducation Thérèse Hérold",
+    "type_etablissement": "Médico-social",
+    "statut_public_prive": "Privé",
+    "adresse_1": "CHATEAU DE SAINT GRAZ",
+    "telephone": "0474380930",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Institut médico-éducatif Thérèse Hérold",
+    "type_etablissement": "Médico-social",
+    "statut_public_prive": "Privé",
+    "adresse_1": "Château de St Graz",
+    "telephone": null,
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Route Merlan",
+    "telephone": "0972342965",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole élémentaire Olympe de Gouges",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "3 rue des Ruettes",
+    "telephone": "0474346544",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Ambutrix",
+  "code": "01008",
+  "pop": 760,
+  "cp": [
+   "01500"
+  ],
+  "centre": [
+   5.3359,
+   45.9347
+  ],
+  "mairie": [
+   5.3368,
+   45.9388
+  ],
+  "eau": {
+   "code_prelevement": "00100152722",
+   "libelle_parametre": "Bact. et spores sulfito-rédu./100ml",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-19T14:25:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147475",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "30,98",
+   "resultat_numerique": 30.98,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-09-30T11:02:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152661",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "34,90",
+   "resultat_numerique": 34.9,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-13T09:34:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation non-conforme aux exigences de qualité.",
+   "conformite_limites_bact_prelevement": "N",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "9 rue de Ternant",
+    "telephone": "0474345315",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Arandas",
+  "code": "01013",
+  "pop": 138,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.4982,
+   45.8885
+  ],
+  "mairie": [
+   5.4858,
+   45.8966
+  ],
+  "eau": {
+   "code_prelevement": "00100152810",
+   "libelle_parametre": "Sedaxane",
+   "resultat_alphanumerique": "<0,005",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "µg/L",
+   "limite_qualite_parametre": "<=0,1 µg/L",
+   "nom_uge": "ARANDAS",
+   "nom_distributeur": "MAIRIE DE ARANDAS",
+   "nom_moa": "MAIRIE DE ARANDAS",
+   "date_prelevement": "2026-09-02T09:21:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "durete": {
+   "code_prelevement": "00100147202",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "29,10",
+   "resultat_numerique": 29.1,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "ARANDAS",
+   "nom_distributeur": "MAIRIE DE ARANDAS",
+   "nom_moa": "MAIRIE DE ARANDAS",
+   "date_prelevement": "2025-09-09T11:45:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152810",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "6,20",
+   "resultat_numerique": 6.2,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "ARANDAS",
+   "nom_distributeur": "MAIRIE DE ARANDAS",
+   "nom_moa": "MAIRIE DE ARANDAS",
+   "date_prelevement": "2026-09-02T09:21:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Argis",
+  "code": "01017",
+  "pop": 419,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.4819,
+   45.9322
+  ],
+  "mairie": [
+   5.4895,
+   45.9341
+  ],
+  "eau": {
+   "code_prelevement": "00100152670",
+   "libelle_parametre": "Bact. et spores sulfito-rédu./100ml",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": null,
+   "nom_uge": "ARGIS",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "MAIRIE DE ARGIS",
+   "date_prelevement": "2026-10-14T11:19:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148678",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "18,24",
+   "resultat_numerique": 18.24,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "ARGIS",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "MAIRIE DE ARGIS",
+   "date_prelevement": "2025-12-18T08:39:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152670",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "6,60",
+   "resultat_numerique": 6.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "ARGIS",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "MAIRIE DE ARGIS",
+   "date_prelevement": "2026-10-14T11:19:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "1  rue de l'école",
+    "telephone": "0474364002",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Bénonces",
+  "code": "01037",
+  "pop": 311,
+  "cp": [
+   "01470"
+  ],
+  "centre": [
+   5.4834,
+   45.842
+  ],
+  "mairie": [
+   5.4778,
+   45.8268
+  ],
+  "eau": {
+   "code_prelevement": "00100152748",
+   "libelle_parametre": "Entérocoques /100ml-MS",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": "<=0 n/(100mL)",
+   "nom_uge": "BENONCES",
+   "nom_distributeur": "MAIRIE DE BENONCES",
+   "nom_moa": "MAIRIE DE BENONCES",
+   "date_prelevement": "2026-10-28T09:01:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148287",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "19,48",
+   "resultat_numerique": 19.48,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "BENONCES",
+   "nom_distributeur": "MAIRIE DE BENONCES",
+   "nom_moa": "MAIRIE DE BENONCES",
+   "date_prelevement": "2025-11-24T10:18:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152474",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "2,00",
+   "resultat_numerique": 2.0,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "BENONCES",
+   "nom_distributeur": "MAIRIE DE BENONCES",
+   "nom_moa": "MAIRIE DE BENONCES",
+   "date_prelevement": "2026-10-08T12:20:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "ECOLE ELEMENTAIRE PUBLIQUE",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue Principale",
+    "telephone": "0474361046",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Bettant",
+  "code": "01041",
+  "pop": 774,
+  "cp": [
+   "01500"
+  ],
+  "centre": [
+   5.3648,
+   45.9366
+  ],
+  "mairie": [
+   5.3627,
+   45.9433
+  ],
+  "eau": {
+   "code_prelevement": "00100152109",
+   "libelle_parametre": "Magnésium",
+   "resultat_alphanumerique": "2,4",
+   "resultat_numerique": 2.4,
+   "libelle_unite": "mg(Mg)/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-09-04T09:39:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "durete": {
+   "code_prelevement": "00100148642",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "31,29",
+   "resultat_numerique": 31.29,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-12-12T08:40:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152109",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "33,10",
+   "resultat_numerique": 33.1,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-09-04T09:39:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Route de Saint Denis",
+    "telephone": "0966936836",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Blyes",
+  "code": "01047",
+  "pop": 1401,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.2515,
+   45.8442
+  ],
+  "mairie": [
+   5.2495,
+   45.8461
+  ],
+  "eau": {
+   "code_prelevement": "00100152747",
+   "libelle_parametre": "Escherichia coli /100ml - MF",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": "<=0 n/(100mL)",
+   "nom_uge": "BLYES",
+   "nom_distributeur": "MAIRIE DE BLYES",
+   "nom_moa": "MAIRIE DE BLYES",
+   "date_prelevement": "2026-10-28T12:13:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152747",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "10,10",
+   "resultat_numerique": 10.1,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "BLYES",
+   "nom_distributeur": "MAIRIE DE BLYES",
+   "nom_moa": "MAIRIE DE BLYES",
+   "date_prelevement": "2026-10-28T12:13:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "99 chemin de Ruvaison",
+    "telephone": "0474615438",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Bourg-Saint-Christophe",
+  "code": "01054",
+  "pop": 1562,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.1393,
+   45.8842
+  ],
+  "mairie": [
+   5.1578,
+   45.8898
+  ],
+  "eau": {
+   "code_prelevement": "00100150503",
+   "libelle_parametre": "Metconazol",
+   "resultat_alphanumerique": "<0,005",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "µg/L",
+   "limite_qualite_parametre": "<=0,1 µg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-04-28T11:37:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "S",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "S",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100150108",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "15,30",
+   "resultat_numerique": 15.3,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-04-15T10:18:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Place de la Mairie",
+    "telephone": "0474614845",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Briord",
+  "code": "01064",
+  "pop": 1119,
+  "cp": [
+   "01470"
+  ],
+  "centre": [
+   5.4832,
+   45.768
+  ],
+  "mairie": [
+   5.4592,
+   45.7825
+  ],
+  "eau": {
+   "code_prelevement": "00100152388",
+   "libelle_parametre": "Carbone organique total",
+   "resultat_alphanumerique": "0,5",
+   "resultat_numerique": 0.5,
+   "libelle_unite": "mg(C)/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "BRIORD",
+   "nom_distributeur": "MAIRIE DE BRIORD",
+   "nom_moa": "MAIRIE DE BRIORD",
+   "date_prelevement": "2026-09-28T12:03:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147165",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "28,55",
+   "resultat_numerique": 28.55,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "BRIORD",
+   "nom_distributeur": "MAIRIE DE BRIORD",
+   "nom_moa": "MAIRIE DE BRIORD",
+   "date_prelevement": "2025-09-03T10:28:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152388",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "4,50",
+   "resultat_numerique": 4.5,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "BRIORD",
+   "nom_distributeur": "MAIRIE DE BRIORD",
+   "nom_moa": "MAIRIE DE BRIORD",
+   "date_prelevement": "2026-09-28T12:03:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "768 route des Ecoles",
+    "telephone": "0474367420",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Collège Chartreuse de Portes",
+    "type_etablissement": "Collège",
+    "statut_public_prive": "Public",
+    "adresse_1": "300 rue du savoir",
+    "telephone": "04 26 08 81 00",
+    "web": "https://briord.ent.auvergnerhonealpes.fr/",
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Chaley",
+  "code": "01076",
+  "pop": 129,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.5408,
+   45.9511
+  ],
+  "mairie": [
+   5.5304,
+   45.9551
+  ],
+  "eau": {
+   "code_prelevement": "00100152299",
+   "libelle_parametre": "Bact. aér. revivifiables à 36°-44h",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/mL",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CHALEY",
+   "nom_distributeur": "MAIRIE DE CHALEY",
+   "nom_moa": "MAIRIE DE CHALEY",
+   "date_prelevement": "2026-09-24T10:26:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147860",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "22,34",
+   "resultat_numerique": 22.34,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CHALEY",
+   "nom_distributeur": "MAIRIE DE CHALEY",
+   "nom_moa": "MAIRIE DE CHALEY",
+   "date_prelevement": "2025-10-24T11:12:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152299",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "5,30",
+   "resultat_numerique": 5.3,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "CHALEY",
+   "nom_distributeur": "MAIRIE DE CHALEY",
+   "nom_moa": "MAIRIE DE CHALEY",
+   "date_prelevement": "2026-09-24T10:26:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Charnoz-sur-Ain",
+  "code": "01088",
+  "pop": 951,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.2251,
+   45.8756
+  ],
+  "mairie": [
+   5.2218,
+   45.8672
+  ],
+  "eau": {
+   "code_prelevement": "00100152539",
+   "libelle_parametre": "Saveur (qualitatif)",
+   "resultat_alphanumerique": "Aucun changement anormal",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "SANS OBJET",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CHARNOZ",
+   "nom_distributeur": "MAIRIE DE CHARNOZ",
+   "nom_moa": "MAIRIE DE CHARNOZ",
+   "date_prelevement": "2026-10-07T08:41:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147147",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "22,58",
+   "resultat_numerique": 22.58,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CHARNOZ",
+   "nom_distributeur": "MAIRIE DE CHARNOZ",
+   "nom_moa": "MAIRIE DE CHARNOZ",
+   "date_prelevement": "2025-08-25T11:43:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152539",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "10,30",
+   "resultat_numerique": 10.3,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "CHARNOZ",
+   "nom_distributeur": "MAIRIE DE CHARNOZ",
+   "nom_moa": "MAIRIE DE CHARNOZ",
+   "date_prelevement": "2026-10-07T08:41:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "LOYAT",
+    "telephone": "0474614566",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Château-Gaillard",
+  "code": "01089",
+  "pop": 2443,
+  "cp": [
+   "01500"
+  ],
+  "centre": [
+   5.3091,
+   45.9723
+  ],
+  "mairie": [
+   5.305,
+   45.9735
+  ],
+  "eau": {
+   "code_prelevement": "00100152452",
+   "libelle_parametre": "Chlorures",
+   "resultat_alphanumerique": "6,70",
+   "resultat_numerique": 6.7,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-07T12:28:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148373",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "23,44",
+   "resultat_numerique": 23.44,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-11-19T10:55:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152452",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "8,70",
+   "resultat_numerique": 8.7,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-07T12:28:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "61 route Cormoz",
+    "telephone": "0474385267",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Chazey-sur-Ain",
+  "code": "01099",
+  "pop": 1632,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.2604,
+   45.8937
+  ],
+  "mairie": [
+   5.2551,
+   45.8927
+  ],
+  "eau": {
+   "code_prelevement": "00100152540",
+   "libelle_parametre": "Conductivité à 25°C",
+   "resultat_alphanumerique": "467",
+   "resultat_numerique": 467.0,
+   "libelle_unite": "µS/cm",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CHAZEY-SUR-AIN",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "MAIRIE DE CHAZEY-SUR-AIN",
+   "date_prelevement": "2026-10-07T09:08:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148771",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "23,08",
+   "resultat_numerique": 23.08,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. MIXTE DE LA PLAINE DE L'AIN",
+   "nom_distributeur": "SAUR LIMONEST",
+   "nom_moa": "SYND.MIXTE DE LA PLAINE DE L'AIN",
+   "date_prelevement": "2025-12-16T10:08:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152540",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "13,70",
+   "resultat_numerique": 13.7,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "CHAZEY-SUR-AIN",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "MAIRIE DE CHAZEY-SUR-AIN",
+   "date_prelevement": "2026-10-07T09:08:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Route Sainte-Julie",
+    "telephone": "0474619072",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Cleyzieu",
+  "code": "01107",
+  "pop": 143,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.4317,
+   45.9027
+  ],
+  "mairie": [
+   5.4309,
+   45.9081
+  ],
+  "eau": {
+   "code_prelevement": "00100152620",
+   "libelle_parametre": "Chlore total",
+   "resultat_alphanumerique": "0,52",
+   "resultat_numerique": 0.52,
+   "libelle_unite": "mg(Cl2)/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CLEYZIEU",
+   "nom_distributeur": "MAIRIE DE CLEYZIEU",
+   "nom_moa": "MAIRIE DE CLEYZIEU",
+   "date_prelevement": "2026-10-08T12:06:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147289",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "18,56",
+   "resultat_numerique": 18.56,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CLEYZIEU",
+   "nom_distributeur": "MAIRIE DE CLEYZIEU",
+   "nom_moa": "MAIRIE DE CLEYZIEU",
+   "date_prelevement": "2025-09-16T09:42:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152620",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "2,70",
+   "resultat_numerique": 2.7,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "CLEYZIEU",
+   "nom_distributeur": "MAIRIE DE CLEYZIEU",
+   "nom_moa": "MAIRIE DE CLEYZIEU",
+   "date_prelevement": "2026-10-08T12:06:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Conand",
+  "code": "01111",
+  "pop": 134,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.4787,
+   45.8836
+  ],
+  "mairie": [
+   5.4731,
+   45.8923
+  ],
+  "eau": {
+   "code_prelevement": "00100152853",
+   "libelle_parametre": "Bact. aér. revivifiables à 36°-44h",
+   "resultat_alphanumerique": "200",
+   "resultat_numerique": 200.0,
+   "libelle_unite": "n/mL",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CONAND",
+   "nom_distributeur": "MAIRIE DE CONAND",
+   "nom_moa": "MAIRIE DE CONAND",
+   "date_prelevement": "2026-10-30T08:01:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148843",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "17,31",
+   "resultat_numerique": 17.31,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "CONAND",
+   "nom_distributeur": "MAIRIE DE CONAND",
+   "nom_moa": "MAIRIE DE CONAND",
+   "date_prelevement": "2025-12-31T10:22:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152074",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "6,50",
+   "resultat_numerique": 6.5,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "CONAND",
+   "nom_distributeur": "MAIRIE DE CONAND",
+   "nom_moa": "MAIRIE DE CONAND",
+   "date_prelevement": "2026-09-02T11:47:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Douvres",
+  "code": "01149",
+  "pop": 1104,
+  "cp": [
+   "01500"
+  ],
+  "centre": [
+   5.3724,
+   45.9847
+  ],
+  "mairie": [
+   5.3735,
+   45.989
+  ],
+  "eau": {
+   "code_prelevement": "00100152106",
+   "libelle_parametre": "Odeur (qualitatif)",
+   "resultat_alphanumerique": "Aucun changement anormal",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "SANS OBJET",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-09-04T10:08:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152106",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "4,10",
+   "resultat_numerique": 4.1,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-09-04T10:08:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "30 route Ambérieu",
+    "telephone": "0474346894",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Faramans",
+  "code": "01156",
+  "pop": 934,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.126,
+   45.9086
+  ],
+  "mairie": [
+   5.1251,
+   45.9042
+  ],
+  "eau": {
+   "code_prelevement": "00100150558",
+   "libelle_parametre": "Ammonium (en NH4)",
+   "resultat_alphanumerique": "<0,01",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-05-21T10:39:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100150558",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "12,90",
+   "resultat_numerique": 12.9,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-05-21T10:39:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "ECOLE MARLIEN",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "LE BOURG",
+    "telephone": "0474613875",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Innimond",
+  "code": "01190",
+  "pop": 95,
+  "cp": [
+   "01680"
+  ],
+  "centre": [
+   5.5723,
+   45.7875
+  ],
+  "mairie": [
+   5.5724,
+   45.7825
+  ],
+  "eau": {
+   "code_prelevement": "00100152422",
+   "libelle_parametre": "Bact. aér. revivifiables à 36°-44h",
+   "resultat_alphanumerique": "1",
+   "resultat_numerique": 1.0,
+   "libelle_unite": "n/mL",
+   "limite_qualite_parametre": null,
+   "nom_uge": "INNIMOND",
+   "nom_distributeur": "MAIRIE DE INNIMOND",
+   "nom_moa": "MAIRIE DE INNIMOND",
+   "date_prelevement": "2026-09-25T11:01:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100146845",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "28,51",
+   "resultat_numerique": 28.51,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "INNIMOND",
+   "nom_distributeur": "MAIRIE DE INNIMOND",
+   "nom_moa": "MAIRIE DE INNIMOND",
+   "date_prelevement": "2025-08-26T10:50:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152422",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "2,60",
+   "resultat_numerique": 2.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "INNIMOND",
+   "nom_distributeur": "MAIRIE DE INNIMOND",
+   "nom_moa": "MAIRIE DE INNIMOND",
+   "date_prelevement": "2026-09-25T11:01:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Joyeux",
+  "code": "01198",
+  "pop": 262,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.0998,
+   45.946
+  ],
+  "mairie": [
+   5.1001,
+   45.9614
+  ],
+  "eau": {
+   "code_prelevement": "00100150183",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "23,76",
+   "resultat_numerique": 23.76,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-04-22T10:13:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100150183",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "3,49",
+   "resultat_numerique": 3.49,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-04-22T10:13:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole de Joyeux",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "176 route du Mont",
+    "telephone": "0474982157",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Lagnieu",
+  "code": "01202",
+  "pop": 7411,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.3396,
+   45.8863
+  ],
+  "mairie": [
+   5.3487,
+   45.9039
+  ],
+  "eau": {
+   "code_prelevement": "00100152822",
+   "libelle_parametre": "Chlore libre",
+   "resultat_alphanumerique": "0,32",
+   "resultat_numerique": 0.32,
+   "libelle_unite": "mg(Cl2)/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "LAGNIEU",
+   "nom_distributeur": "AQUALTER EXPLOITATION CHARTRES",
+   "nom_moa": "MAIRIE DE LAGNIEU",
+   "date_prelevement": "2026-10-20T14:09:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148506",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "29,59",
+   "resultat_numerique": 29.59,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "LAGNIEU",
+   "nom_distributeur": "AQUALTER EXPLOITATION CHARTRES",
+   "nom_moa": "MAIRIE DE LAGNIEU",
+   "date_prelevement": "2025-12-09T09:40:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152822",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "23,40",
+   "resultat_numerique": 23.4,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "LAGNIEU",
+   "nom_distributeur": "AQUALTER EXPLOITATION CHARTRES",
+   "nom_moa": "MAIRIE DE LAGNIEU",
+   "date_prelevement": "2026-10-20T14:09:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole élémentaire du Vieux Château",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "53 rue Trélacour",
+    "telephone": "0474357510",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole élémentaire Les Charmettes",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "161 rue des Charmettes",
+    "telephone": "0474357260",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle Centre",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "12 rue des Ecoles",
+    "telephone": "0474357295",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle Les Tournelles",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Allée Guy de la Verpillière",
+    "telephone": "0474357663",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole primaire privée Jeanne d'Arc",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Privé",
+    "adresse_1": "30 rue Charles de Gaulle",
+    "telephone": "0474357376",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle L'Etraz",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "275 avenue de l'Etraz",
+    "telephone": "0474358457",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Collège Paul Claudel",
+    "type_etablissement": "Collège",
+    "statut_public_prive": "Public",
+    "adresse_1": "98 avenue Saint-Exupéry",
+    "telephone": "04 74 35 76 10",
+    "web": "https://paulclaudel.ent.auvergnerhonealpes.fr/",
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Leyment",
+  "code": "01213",
+  "pop": 1441,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.2927,
+   45.9287
+  ],
+  "mairie": [
+   5.293,
+   45.9232
+  ],
+  "eau": {
+   "code_prelevement": "00100152541",
+   "libelle_parametre": "Bactéries coliformes /100ml-MS",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": null,
+   "nom_uge": "LEYMENT",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "MAIRIE DE LEYMENT",
+   "date_prelevement": "2026-10-07T11:52:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147925",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "27,47",
+   "resultat_numerique": 27.47,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "LEYMENT",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "MAIRIE DE LEYMENT",
+   "date_prelevement": "2025-10-30T11:30:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152541",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "20,20",
+   "resultat_numerique": 20.2,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "LEYMENT",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "MAIRIE DE LEYMENT",
+   "date_prelevement": "2026-10-07T11:52:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "ECOLE DU MUGUET",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "159 rue de l'Ecole",
+    "telephone": "0474349180",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Collège de la Plaine de l'Ain",
+    "type_etablissement": "Collège",
+    "statut_public_prive": "Public",
+    "adresse_1": "59 rue du collège",
+    "telephone": "04 74 34 99 00",
+    "web": "https://plainedelain.ent.auvergnerhonealpes.fr/",
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Lhuis",
+  "code": "01216",
+  "pop": 886,
+  "cp": [
+   "01680"
+  ],
+  "centre": [
+   5.5398,
+   45.7469
+  ],
+  "mairie": [
+   5.5348,
+   45.7458
+  ],
+  "eau": {
+   "code_prelevement": "00100152857",
+   "libelle_parametre": "Sulfates",
+   "resultat_alphanumerique": "6,70",
+   "resultat_numerique": 6.7,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "LHUIS",
+   "nom_distributeur": "MAIRIE DE LHUIS",
+   "nom_moa": "MAIRIE DE LHUIS",
+   "date_prelevement": "2026-10-30T09:20:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148178",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "29,95",
+   "resultat_numerique": 29.95,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "LHUIS",
+   "nom_distributeur": "MAIRIE DE LHUIS",
+   "nom_moa": "MAIRIE DE LHUIS",
+   "date_prelevement": "2025-11-18T10:35:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152857",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "11,10",
+   "resultat_numerique": 11.1,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "LHUIS",
+   "nom_distributeur": "MAIRIE DE LHUIS",
+   "nom_moa": "MAIRIE DE LHUIS",
+   "date_prelevement": "2026-10-30T09:20:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "LE VILLAGE",
+    "telephone": "0474398360",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Lompnas",
+  "code": "01219",
+  "pop": 171,
+  "cp": [
+   "01680"
+  ],
+  "centre": [
+   5.5263,
+   45.8118
+  ],
+  "mairie": [
+   5.519,
+   45.8028
+  ],
+  "eau": {
+   "code_prelevement": "00100152895",
+   "libelle_parametre": "Kystes intègres giardia sp/100 L",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100L)",
+   "limite_qualite_parametre": null,
+   "nom_uge": "LOMPNAS",
+   "nom_distributeur": "MAIRIE DE LOMPNAS",
+   "nom_moa": "MAIRIE DE LOMPNAS",
+   "date_prelevement": "2026-10-30T11:36:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148655",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "32,66",
+   "resultat_numerique": 32.66,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "LOMPNAS",
+   "nom_distributeur": "MAIRIE DE LOMPNAS",
+   "nom_moa": "MAIRIE DE LOMPNAS",
+   "date_prelevement": "2025-12-09T09:06:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152635",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "24,00",
+   "resultat_numerique": 24.0,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "LOMPNAS",
+   "nom_distributeur": "MAIRIE DE LOMPNAS",
+   "nom_moa": "MAIRIE DE LOMPNAS",
+   "date_prelevement": "2026-10-09T11:20:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "ECOLE DE LOMPNAS",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "35 rue du Bac à Thomas",
+    "telephone": "0474409260",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Loyettes",
+  "code": "01224",
+  "pop": 3554,
+  "cp": [
+   "01360"
+  ],
+  "centre": [
+   5.2163,
+   45.7953
+  ],
+  "mairie": [
+   5.2035,
+   45.7742
+  ],
+  "eau": {
+   "code_prelevement": "00100152752",
+   "libelle_parametre": "Entérocoques /100ml-MS",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": "<=0 n/(100mL)",
+   "nom_uge": "LOYETTES",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE LOYETTES",
+   "date_prelevement": "2026-10-28T13:28:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152752",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "10,20",
+   "resultat_numerique": 10.2,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "LOYETTES",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE LOYETTES",
+   "date_prelevement": "2026-10-28T13:28:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "GROUPE SCOLAIRE SAINT-EXUPERY",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "348 rue du Carillon",
+    "telephone": "0478327124",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "GROUPE SCOLAIRE SAINT-EXUPERY",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "30 rue du Carillon",
+    "telephone": "0478327235",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Marchamp",
+  "code": "01233",
+  "pop": 137,
+  "cp": [
+   "01680"
+  ],
+  "centre": [
+   5.5509,
+   45.7762
+  ],
+  "mairie": [
+   5.5482,
+   45.7784
+  ],
+  "eau": {
+   "code_prelevement": "00100152544",
+   "libelle_parametre": "Température de l'eau",
+   "resultat_alphanumerique": "17,2",
+   "resultat_numerique": 17.2,
+   "libelle_unite": "°C",
+   "limite_qualite_parametre": null,
+   "nom_uge": "MARCHAMP",
+   "nom_distributeur": "MAIRIE DE MARCHAMP",
+   "nom_moa": "MAIRIE DE MARCHAMP",
+   "date_prelevement": "2026-10-09T10:41:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100146652",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "26,61",
+   "resultat_numerique": 26.61,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "MARCHAMP",
+   "nom_distributeur": "MAIRIE DE MARCHAMP",
+   "nom_moa": "MAIRIE DE MARCHAMP",
+   "date_prelevement": "2025-08-12T10:47:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152423",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "5,20",
+   "resultat_numerique": 5.2,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "MARCHAMP",
+   "nom_distributeur": "MAIRIE DE MARCHAMP",
+   "nom_moa": "MAIRIE DE MARCHAMP",
+   "date_prelevement": "2026-09-25T11:50:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Meximieux",
+  "code": "01244",
+  "pop": 8247,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.2116,
+   45.9047
+  ],
+  "mairie": [
+   5.1959,
+   45.9051
+  ],
+  "eau": {
+   "code_prelevement": "00100152507",
+   "libelle_parametre": "Escherichia coli /100ml - MF",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": "<=0 n/(100mL)",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-10-01T08:33:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152507",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "10,80",
+   "resultat_numerique": 10.8,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-10-01T08:33:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole élémentaire Le Ménel",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "1254 rue Docteur Berthier",
+    "telephone": "0474612342",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle Pauline Kergomard",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Place Lieutenant Giraud",
+    "telephone": "0474610502",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle Le Ménel",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "1254 avenue du Docteur Berthier",
+    "telephone": "0474610543",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Section d'enseignement général et professionnel adapté du Collège Vaugelas",
+    "type_etablissement": "Collège",
+    "statut_public_prive": "Public",
+    "adresse_1": "19 avenue DOCTEUR BERTHIER",
+    "telephone": "0474611472",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole primaire privée Sainte Blandine-St Jean Bosco",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Privé",
+    "adresse_1": "Rue du Puits Volant",
+    "telephone": "0474610287",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue de Beauvallon",
+    "telephone": "0474614398",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Collège Vaugelas",
+    "type_etablissement": "Collège",
+    "statut_public_prive": "Public",
+    "adresse_1": "19 avenue du Docteur Berthier",
+    "telephone": "04 74 61 14 72",
+    "web": "https://vaugelas-meximieux.ent.auvergnerhonealpes.fr/",
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole élémentaire Champ de Foire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "48 rue de Genève",
+    "telephone": "0474610458",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole élémentaire La Bovagne",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue de Beauvallon",
+    "telephone": "0474613902",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Montagnieu",
+  "code": "01255",
+  "pop": 668,
+  "cp": [
+   "01470"
+  ],
+  "centre": [
+   5.4598,
+   45.802
+  ],
+  "mairie": [
+   5.4687,
+   45.7932
+  ],
+  "eau": {
+   "code_prelevement": "00100152389",
+   "libelle_parametre": "Entérocoques /100ml-MS",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": "<=0 n/(100mL)",
+   "nom_uge": "MONTAGNIEU",
+   "nom_distributeur": "MAIRIE DE MONTAGNIEU",
+   "nom_moa": "MAIRIE DE MONTAGNIEU",
+   "date_prelevement": "2026-09-28T12:23:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147166",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "24,25",
+   "resultat_numerique": 24.25,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "MONTAGNIEU",
+   "nom_distributeur": "MAIRIE DE MONTAGNIEU",
+   "nom_moa": "MAIRIE DE MONTAGNIEU",
+   "date_prelevement": "2025-09-03T10:55:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152389",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "5,80",
+   "resultat_numerique": 5.8,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "MONTAGNIEU",
+   "nom_distributeur": "MAIRIE DE MONTAGNIEU",
+   "nom_moa": "MAIRIE DE MONTAGNIEU",
+   "date_prelevement": "2026-09-28T12:23:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire publique",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "LES GRANGES",
+    "telephone": "0474367763",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Le Montellier",
+  "code": "01260",
+  "pop": 336,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.0699,
+   45.9284
+  ],
+  "mairie": [
+   5.0723,
+   45.9305
+  ],
+  "eau": {
+   "code_prelevement": "00100152706",
+   "libelle_parametre": "Flurochloridone",
+   "resultat_alphanumerique": "<0,005",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "µg/L",
+   "limite_qualite_parametre": "<=0,1 µg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-09-30T09:51:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "S",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "S",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152399",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "10,50",
+   "resultat_numerique": 10.5,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-09-30T09:50:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole élémentaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "VILLAGE",
+    "telephone": "0478066355",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Nivollet-Montgriffon",
+  "code": "01277",
+  "pop": 122,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.4567,
+   46.0002
+  ],
+  "mairie": [
+   5.4462,
+   45.993
+  ],
+  "eau": {
+   "code_prelevement": "00100151017",
+   "libelle_parametre": "Nitrites (en NO2)",
+   "resultat_alphanumerique": "<0,01",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=0,5 mg/L",
+   "nom_uge": "SI BOREY",
+   "nom_distributeur": "AQUALTER EXPLOITATION CHARTRES",
+   "nom_moa": "SIE DU BOREY",
+   "date_prelevement": "2026-06-17T11:26:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100151017",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "4,50",
+   "resultat_numerique": 4.5,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI BOREY",
+   "nom_distributeur": "AQUALTER EXPLOITATION CHARTRES",
+   "nom_moa": "SIE DU BOREY",
+   "date_prelevement": "2026-06-17T11:26:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Oncieu",
+  "code": "01279",
+  "pop": 72,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.4716,
+   45.9685
+  ],
+  "mairie": [
+   5.4742,
+   45.9595
+  ],
+  "eau": {
+   "code_prelevement": "00100152791",
+   "libelle_parametre": "Bactéries coliformes /100ml-MS",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-26T10:30:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "durete": {
+   "code_prelevement": "00100148844",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "21,97",
+   "resultat_numerique": 21.97,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-12-31T11:55:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152621",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "5,20",
+   "resultat_numerique": 5.2,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-08T09:35:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Ordonnaz",
+  "code": "01280",
+  "pop": 151,
+  "cp": [
+   "01510"
+  ],
+  "centre": [
+   5.5439,
+   45.8357
+  ],
+  "mairie": [
+   5.5381,
+   45.8371
+  ],
+  "eau": {
+   "code_prelevement": "00100152481",
+   "libelle_parametre": "Escherichia coli /100ml - MF",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": "<=0 n/(100mL)",
+   "nom_uge": "ORDONNAZ",
+   "nom_distributeur": "MAIRIE DE ORDONNAZ",
+   "nom_moa": "MAIRIE DE ORDONNAZ",
+   "date_prelevement": "2026-10-09T11:55:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147203",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "18,84",
+   "resultat_numerique": 18.84,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "ORDONNAZ",
+   "nom_distributeur": "MAIRIE DE ORDONNAZ",
+   "nom_moa": "MAIRIE DE ORDONNAZ",
+   "date_prelevement": "2025-09-09T09:48:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152481",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "2,00",
+   "resultat_numerique": 2.0,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "ORDONNAZ",
+   "nom_distributeur": "MAIRIE DE ORDONNAZ",
+   "nom_moa": "MAIRIE DE ORDONNAZ",
+   "date_prelevement": "2026-10-09T11:55:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Pérouges",
+  "code": "01290",
+  "pop": 1387,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.1791,
+   45.8789
+  ],
+  "mairie": [
+   5.1785,
+   45.9031
+  ],
+  "eau": {
+   "code_prelevement": "00100152697",
+   "libelle_parametre": "17b-estradiol",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "ng/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-10-07T10:15:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "S",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "S",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152698",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "9,10",
+   "resultat_numerique": 9.1,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-10-07T10:14:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire privée de l'ABCdaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Privé",
+    "adresse_1": "Rue de la Tour",
+    "telephone": "0470611090",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole élémentaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "253 route de Péage",
+    "telephone": "0474613702",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Rignieux-le-Franc",
+  "code": "01325",
+  "pop": 1180,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.1675,
+   45.9513
+  ],
+  "mairie": [
+   5.1896,
+   45.9406
+  ],
+  "eau": {
+   "code_prelevement": "00100151475",
+   "libelle_parametre": "Bactéries coliformes /100ml-MS",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-07-31T10:35:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100151475",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "8,90",
+   "resultat_numerique": 8.9,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-07-31T10:35:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "LE VILLAGE",
+    "telephone": "0474612529",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Saint-Denis-en-Bugey",
+  "code": "01345",
+  "pop": 2246,
+  "cp": [
+   "01500"
+  ],
+  "centre": [
+   5.326,
+   45.9497
+  ],
+  "mairie": [
+   5.3302,
+   45.9523
+  ],
+  "eau": {
+   "code_prelevement": "00100152660",
+   "libelle_parametre": "Chlore total",
+   "resultat_alphanumerique": "0,40",
+   "resultat_numerique": 0.4,
+   "libelle_unite": "mg(Cl2)/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-13T09:06:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100128140",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "23,33",
+   "resultat_numerique": 23.33,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2021-10-25T09:33:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152660",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "4,60",
+   "resultat_numerique": 4.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-13T09:06:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Place Alexandre Bérard",
+    "telephone": "0474382915",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Saint-Éloi",
+  "code": "01349",
+  "pop": 525,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.1507,
+   45.9343
+  ],
+  "mairie": [
+   5.1533,
+   45.9314
+  ],
+  "eau": {
+   "code_prelevement": "00100152025",
+   "libelle_parametre": "Chlore libre",
+   "resultat_alphanumerique": "0,08",
+   "resultat_numerique": 0.08,
+   "libelle_unite": "mg(Cl2)/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-08-27T13:57:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152025",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "9,80",
+   "resultat_numerique": 9.8,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-08-27T13:57:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole Maternelle",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "LE VILLAGE",
+    "telephone": "0474460167",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Saint-Jean-de-Niost",
+  "code": "01361",
+  "pop": 1866,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.2066,
+   45.8384
+  ],
+  "mairie": [
+   5.2176,
+   45.8403
+  ],
+  "eau": {
+   "code_prelevement": "00100152592",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "21,90",
+   "resultat_numerique": 21.9,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SAINT-JEAN-DE-NIOST",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-JEAN-DE-NIOST",
+   "date_prelevement": "2026-10-15T09:21:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148339",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "27,55",
+   "resultat_numerique": 27.55,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SAINT-JEAN-DE-NIOST",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-JEAN-DE-NIOST",
+   "date_prelevement": "2025-11-28T09:01:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152592",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "21,90",
+   "resultat_numerique": 21.9,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SAINT-JEAN-DE-NIOST",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-JEAN-DE-NIOST",
+   "date_prelevement": "2026-10-15T09:21:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "240 chemin du plan",
+    "telephone": "0474618361",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Sainte-Julie",
+  "code": "01366",
+  "pop": 1094,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.2837,
+   45.8802
+  ],
+  "mairie": [
+   5.2775,
+   45.8892
+  ],
+  "eau": {
+   "code_prelevement": "00100152316",
+   "libelle_parametre": "Aspect (qualitatif)",
+   "resultat_alphanumerique": "Aspect normal",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "SANS OBJET",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SAINTE-JULIE",
+   "nom_distributeur": "MAIRIE DE SAINTE-JULIE",
+   "nom_moa": "MAIRIE DE SAINTE-JULIE",
+   "date_prelevement": "2026-09-22T10:24:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152316",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "10,60",
+   "resultat_numerique": 10.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SAINTE-JULIE",
+   "nom_distributeur": "MAIRIE DE SAINTE-JULIE",
+   "nom_moa": "MAIRIE DE SAINTE-JULIE",
+   "date_prelevement": "2026-09-22T10:24:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue Mairie",
+    "telephone": "0474619346",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Saint-Maurice-de-Gourdans",
+  "code": "01378",
+  "pop": 2903,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.172,
+   45.819
+  ],
+  "mairie": [
+   5.1941,
+   45.8207
+  ],
+  "eau": {
+   "code_prelevement": "00100152807",
+   "libelle_parametre": "Tribenuron-méthyle",
+   "resultat_alphanumerique": "<0,020",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "µg/L",
+   "limite_qualite_parametre": "<=0,1 µg/L",
+   "nom_uge": "SAINT-MAURICE-DE-GOURDANS",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-MAURICE-DE-GOURDANS",
+   "date_prelevement": "2026-10-15T09:44:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "S",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "S",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148723",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "32,75",
+   "resultat_numerique": 32.75,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SAINT-MAURICE-DE-GOURDANS",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-MAURICE-DE-GOURDANS",
+   "date_prelevement": "2025-11-28T09:32:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation non-conforme aux exigences de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "N",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152593",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "16,80",
+   "resultat_numerique": 16.8,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SAINT-MAURICE-DE-GOURDANS",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-MAURICE-DE-GOURDANS",
+   "date_prelevement": "2026-10-15T09:43:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "10 ROUTE DE LA CHARRIERE",
+    "telephone": "0474618238",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Saint-Maurice-de-Rémens",
+  "code": "01379",
+  "pop": 756,
+  "cp": [
+   "01500"
+  ],
+  "centre": [
+   5.2706,
+   45.9542
+  ],
+  "mairie": [
+   5.2755,
+   45.9591
+  ],
+  "eau": {
+   "code_prelevement": "00100152451",
+   "libelle_parametre": "Odeur (qualitatif)",
+   "resultat_alphanumerique": "Aucun changement anormal",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "SANS OBJET",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SIEP RIVES DE L'AIN RD",
+   "nom_distributeur": "SIEP RIVES DE L'AIN",
+   "nom_moa": "SIEP RIVES DE L'AIN",
+   "date_prelevement": "2026-10-07T11:22:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147308",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "18,44",
+   "resultat_numerique": 18.44,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SIEP RIVES DE L'AIN RD",
+   "nom_distributeur": "SIEP RIVES DE L'AIN",
+   "nom_moa": "SIEP RIVES DE L'AIN",
+   "date_prelevement": "2025-09-15T12:04:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152451",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "9,60",
+   "resultat_numerique": 9.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SIEP RIVES DE L'AIN RD",
+   "nom_distributeur": "SIEP RIVES DE L'AIN",
+   "nom_moa": "SIEP RIVES DE L'AIN",
+   "date_prelevement": "2026-10-07T11:22:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue de la Libération",
+    "telephone": "0474354460",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Saint-Rambert-en-Bugey",
+  "code": "01384",
+  "pop": 2190,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.4418,
+   45.953
+  ],
+  "mairie": [
+   5.4396,
+   45.9486
+  ],
+  "eau": {
+   "code_prelevement": "00100152623",
+   "libelle_parametre": "Nitrates/50 + Nitrites/3",
+   "resultat_alphanumerique": "0,09",
+   "resultat_numerique": 0.09,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=1 mg/L",
+   "nom_uge": "SERA SUEZ - ST RAMBERT EN B",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-08T08:45:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148936",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "19,49",
+   "resultat_numerique": 19.49,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SERA SUEZ - ST RAMBERT EN B",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-12-31T11:37:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152623",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "4,30",
+   "resultat_numerique": 4.3,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SERA SUEZ - ST RAMBERT EN B",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-08T08:45:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire Claude Guichard",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "8 place des Anciens Combattants",
+    "telephone": "0474363786",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Collège de l'Albarine",
+    "type_etablissement": "Collège",
+    "statut_public_prive": "Public",
+    "adresse_1": "48 avenue de l'Europe",
+    "telephone": "04 74 36 32 68",
+    "web": "https://albarine.ent.auvergnerhonealpes.fr/",
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Saint-Sorlin-en-Bugey",
+  "code": "01386",
+  "pop": 1152,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.369,
+   45.8863
+  ],
+  "mairie": [
+   5.3716,
+   45.8848
+  ],
+  "eau": {
+   "code_prelevement": "00100152435",
+   "libelle_parametre": "Calcium",
+   "resultat_alphanumerique": "77,6",
+   "resultat_numerique": 77.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SAINT-SORLIN-EN-BUGEY",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-SORLIN-EN-BUGEY",
+   "date_prelevement": "2026-09-28T08:25:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147551",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "18,37",
+   "resultat_numerique": 18.37,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SAINT-SORLIN-EN-BUGEY",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-SORLIN-EN-BUGEY",
+   "date_prelevement": "2025-09-26T09:10:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152435",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "11,00",
+   "resultat_numerique": 11.0,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SAINT-SORLIN-EN-BUGEY",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SAINT-SORLIN-EN-BUGEY",
+   "date_prelevement": "2026-09-28T08:25:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "109 grande rue",
+    "telephone": "0474348322",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Lycée agricole privé de Saint-Sorlin",
+    "type_etablissement": "Lycée",
+    "statut_public_prive": "Privé",
+    "adresse_1": "10 place de la Halle",
+    "telephone": "04 74 35 72 34",
+    "web": "https://lyceesaintsorlin.org",
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Saint-Vulbas",
+  "code": "01390",
+  "pop": 1247,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.267,
+   45.8234
+  ],
+  "mairie": [
+   5.2936,
+   45.8361
+  ],
+  "eau": {
+   "code_prelevement": "00100152751",
+   "libelle_parametre": "Bact. aér. revivifiables à 22°-68h",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/mL",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. MIXTE DE LA PLAINE DE L'AIN",
+   "nom_distributeur": "SAUR LIMONEST",
+   "nom_moa": "SYND.MIXTE DE LA PLAINE DE L'AIN",
+   "date_prelevement": "2026-10-28T12:40:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": null,
+  "nitrates": {
+   "code_prelevement": "00100152751",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "9,60",
+   "resultat_numerique": 9.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. MIXTE DE LA PLAINE DE L'AIN",
+   "nom_distributeur": "SAUR LIMONEST",
+   "nom_moa": "SYND.MIXTE DE LA PLAINE DE L'AIN",
+   "date_prelevement": "2026-10-28T12:40:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "1558 rue de Claires Fontaines",
+    "telephone": "0474615257",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Sault-Brénaz",
+  "code": "01396",
+  "pop": 1021,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.4007,
+   45.8612
+  ],
+  "mairie": [
+   5.4061,
+   45.8571
+  ],
+  "eau": {
+   "code_prelevement": "00100152858",
+   "libelle_parametre": "Bact. et spores sulfito-rédu./100ml",
+   "resultat_alphanumerique": "<1",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "n/(100mL)",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SAULT-BRENAZ",
+   "nom_distributeur": "MAIRIE DE SAULT-BRENAZ",
+   "nom_moa": "MAIRIE DE SAULT-BRENAZ",
+   "date_prelevement": "2026-10-30T07:26:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation non-conforme aux limites de qualité et conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "N",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100146576",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "28,39",
+   "resultat_numerique": 28.39,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SAULT-BRENAZ",
+   "nom_distributeur": "MAIRIE DE SAULT-BRENAZ",
+   "nom_moa": "MAIRIE DE SAULT-BRENAZ",
+   "date_prelevement": "2025-07-24T08:14:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152858",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "8,50",
+   "resultat_numerique": 8.5,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SAULT-BRENAZ",
+   "nom_distributeur": "MAIRIE DE SAULT-BRENAZ",
+   "nom_moa": "MAIRIE DE SAULT-BRENAZ",
+   "date_prelevement": "2026-10-30T07:26:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation non-conforme aux limites de qualité et conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "N",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Grande rue",
+    "telephone": "0474365622",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Seillonnaz",
+  "code": "01400",
+  "pop": 134,
+  "cp": [
+   "01470"
+  ],
+  "centre": [
+   5.504,
+   45.8006
+  ],
+  "mairie": [
+   5.49,
+   45.8066
+  ],
+  "eau": {
+   "code_prelevement": "00100152859",
+   "libelle_parametre": "Carbone organique total",
+   "resultat_alphanumerique": "0,54",
+   "resultat_numerique": 0.54,
+   "libelle_unite": "mg(C)/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SEILLONNAZ",
+   "nom_distributeur": "MAIRIE DE SEILLONNAZ",
+   "nom_moa": "MAIRIE DE SEILLONNAZ",
+   "date_prelevement": "2026-10-30T10:35:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148395",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "28,46",
+   "resultat_numerique": 28.46,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SEILLONNAZ",
+   "nom_distributeur": "MAIRIE DE SEILLONNAZ",
+   "nom_moa": "MAIRIE DE SEILLONNAZ",
+   "date_prelevement": "2025-12-02T11:54:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152859",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "3,20",
+   "resultat_numerique": 3.2,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SEILLONNAZ",
+   "nom_distributeur": "MAIRIE DE SEILLONNAZ",
+   "nom_moa": "MAIRIE DE SEILLONNAZ",
+   "date_prelevement": "2026-10-30T10:35:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": []
+ },
+ {
+  "nom": "Serrières-de-Briord",
+  "code": "01403",
+  "pop": 1317,
+  "cp": [
+   "01470"
+  ],
+  "centre": [
+   5.4424,
+   45.8129
+  ],
+  "mairie": [
+   5.4532,
+   45.8071
+  ],
+  "eau": {
+   "code_prelevement": "00100152861",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "24,19",
+   "resultat_numerique": 24.19,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SERRIERES-DE-BRIORD",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SERRIERES-DE-BRIORD",
+   "date_prelevement": "2026-10-30T08:18:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148577",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "23,10",
+   "resultat_numerique": 23.1,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SERRIERES-DE-BRIORD",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SERRIERES-DE-BRIORD",
+   "date_prelevement": "2025-12-18T09:39:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152861",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "19,20",
+   "resultat_numerique": 19.2,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SERRIERES-DE-BRIORD",
+   "nom_distributeur": "SUEZ EAU FRANCE - ARA",
+   "nom_moa": "MAIRIE DE SERRIERES-DE-BRIORD",
+   "date_prelevement": "2026-10-30T08:18:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue du Bugey",
+    "telephone": "0474361265",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Souclin",
+  "code": "01411",
+  "pop": 262,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.4368,
+   45.8811
+  ],
+  "mairie": [
+   5.4164,
+   45.8765
+  ],
+  "eau": {
+   "code_prelevement": "00100152475",
+   "libelle_parametre": "Chlore libre",
+   "resultat_alphanumerique": "4,62",
+   "resultat_numerique": 4.62,
+   "libelle_unite": "mg(Cl2)/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SOUCLIN",
+   "nom_distributeur": "MAIRIE DE SOUCLIN",
+   "nom_moa": "MAIRIE DE SOUCLIN",
+   "date_prelevement": "2026-10-08T09:24:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148574",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "18,86",
+   "resultat_numerique": 18.86,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SOUCLIN",
+   "nom_distributeur": "MAIRIE DE SOUCLIN",
+   "nom_moa": "MAIRIE DE SOUCLIN",
+   "date_prelevement": "2025-12-18T12:13:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation non-conforme aux exigences de qualité.",
+   "conformite_limites_bact_prelevement": "N",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "N",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152612",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "15,90",
+   "resultat_numerique": 15.9,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SOUCLIN",
+   "nom_distributeur": "MAIRIE DE SOUCLIN",
+   "nom_moa": "MAIRIE DE SOUCLIN",
+   "date_prelevement": "2026-09-24T10:47:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "ECOLE ELEMENTAIRE PUBLIQUE",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "2 place de la mairie",
+    "telephone": "0474376563",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Tenay",
+  "code": "01416",
+  "pop": 1030,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.5147,
+   45.9222
+  ],
+  "mairie": [
+   5.509,
+   45.9181
+  ],
+  "eau": {
+   "code_prelevement": "00100152298",
+   "libelle_parametre": "Température de l'eau",
+   "resultat_alphanumerique": "21,2",
+   "resultat_numerique": 21.2,
+   "libelle_unite": "°C",
+   "limite_qualite_parametre": null,
+   "nom_uge": "TENAY",
+   "nom_distributeur": "VEOLIA TERRIT. HTE SAVOIE AIN JURA",
+   "nom_moa": "MAIRIE DE TENAY",
+   "date_prelevement": "2026-09-24T10:13:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148541",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "19,46",
+   "resultat_numerique": 19.46,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "TENAY",
+   "nom_distributeur": "VEOLIA TERRIT. HTE SAVOIE AIN JURA",
+   "nom_moa": "MAIRIE DE TENAY",
+   "date_prelevement": "2025-11-24T10:20:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152298",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "4,60",
+   "resultat_numerique": 4.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "TENAY",
+   "nom_distributeur": "VEOLIA TERRIT. HTE SAVOIE AIN JURA",
+   "nom_moa": "MAIRIE DE TENAY",
+   "date_prelevement": "2026-09-24T10:13:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole élémentaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "37 rue Centrale",
+    "telephone": "0474364225",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Torcieu",
+  "code": "01421",
+  "pop": 739,
+  "cp": [
+   "01230"
+  ],
+  "centre": [
+   5.4056,
+   45.9189
+  ],
+  "mairie": [
+   5.3968,
+   45.9207
+  ],
+  "eau": {
+   "code_prelevement": "00100152136",
+   "libelle_parametre": "Conductivité à 25°C",
+   "resultat_alphanumerique": "381",
+   "resultat_numerique": 381.0,
+   "libelle_unite": "µS/cm",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-09-10T08:27:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100147523",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "20,02",
+   "resultat_numerique": 20.02,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-09-16T11:00:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux limites de qualité et non conforme aux références de qualité.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "N"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152136",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "6,30",
+   "resultat_numerique": 6.3,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-09-10T08:27:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Grande rue",
+    "telephone": "0474362456",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Vaux-en-Bugey",
+  "code": "01431",
+  "pop": 1201,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.3612,
+   45.9184
+  ],
+  "mairie": [
+   5.3537,
+   45.9275
+  ],
+  "eau": {
+   "code_prelevement": "00100152662",
+   "libelle_parametre": "Saveur (qualitatif)",
+   "resultat_alphanumerique": "Aucun changement anormal",
+   "resultat_numerique": 0.0,
+   "libelle_unite": "SANS OBJET",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-13T09:55:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148089",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "25,08",
+   "resultat_numerique": 25.08,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2025-11-13T11:12:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152662",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "4,70",
+   "resultat_numerique": 4.7,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SYND. EAUX REGION D'AMBERIEU-EN-B",
+   "nom_distributeur": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "nom_moa": "SERA - SYNDICAT DES EAUX DE LA REGION D'AMBERIEU-EN-BUGEY",
+   "date_prelevement": "2026-10-13T09:55:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue Principale",
+    "telephone": "0474357336",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Villebois",
+  "code": "01444",
+  "pop": 1206,
+  "cp": [
+   "01150"
+  ],
+  "centre": [
+   5.4483,
+   45.8499
+  ],
+  "mairie": [
+   5.4343,
+   45.8488
+  ],
+  "eau": {
+   "code_prelevement": "00100152862",
+   "libelle_parametre": "Calcium",
+   "resultat_alphanumerique": "84,6",
+   "resultat_numerique": 84.6,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "VILLEBOIS",
+   "nom_distributeur": "MAIRIE DE VILLEBOIS",
+   "nom_moa": "MAIRIE DE VILLEBOIS",
+   "date_prelevement": "2026-10-30T07:57:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148291",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "22,51",
+   "resultat_numerique": 22.51,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "VILLEBOIS",
+   "nom_distributeur": "MAIRIE DE VILLEBOIS",
+   "nom_moa": "MAIRIE DE VILLEBOIS",
+   "date_prelevement": "2025-11-24T12:25:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152862",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "9,40",
+   "resultat_numerique": 9.4,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "VILLEBOIS",
+   "nom_distributeur": "MAIRIE DE VILLEBOIS",
+   "nom_moa": "MAIRIE DE VILLEBOIS",
+   "date_prelevement": "2026-10-30T07:57:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole primaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue des Ecoles",
+    "telephone": "0474366063",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "nom": "Villieu-Loyes-Mollon",
+  "code": "01450",
+  "pop": 3849,
+  "cp": [
+   "01800"
+  ],
+  "centre": [
+   5.2265,
+   45.929
+  ],
+  "mairie": [
+   5.2235,
+   45.9217
+  ],
+  "eau": {
+   "code_prelevement": "00100152542",
+   "libelle_parametre": "Calcium",
+   "resultat_alphanumerique": "73,2",
+   "resultat_numerique": 73.2,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-10-07T10:34:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "durete": {
+   "code_prelevement": "00100148767",
+   "libelle_parametre": "Titre hydrotimétrique",
+   "resultat_alphanumerique": "29,74",
+   "resultat_numerique": 29.74,
+   "libelle_unite": "°f",
+   "limite_qualite_parametre": null,
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2025-12-11T08:21:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "nitrates": {
+   "code_prelevement": "00100152542",
+   "libelle_parametre": "Nitrates (en NO3)",
+   "resultat_alphanumerique": "2,10",
+   "resultat_numerique": 2.1,
+   "libelle_unite": "mg/L",
+   "limite_qualite_parametre": "<=50 mg/L",
+   "nom_uge": "SI DOMBES COTIERE",
+   "nom_distributeur": "SOGEDO LYON",
+   "nom_moa": "SIE DOMBES COTIERE",
+   "date_prelevement": "2026-10-07T10:34:00Z",
+   "conclusion_conformite_prelevement": "Eau d'alimentation conforme aux exigences de qualité en vigueur pour l'ensemble des paramètres mesurés.",
+   "conformite_limites_bact_prelevement": "C",
+   "conformite_limites_pc_prelevement": "C",
+   "conformite_references_bact_prelevement": "C",
+   "conformite_references_pc_prelevement": "C"
+  },
+  "ecoles": [
+   {
+    "nom_etablissement": "Ecole élémentaire",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue des écoles",
+    "telephone": "0474610210",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   },
+   {
+    "nom_etablissement": "Ecole maternelle publique du Toison",
+    "type_etablissement": "Ecole",
+    "statut_public_prive": "Public",
+    "adresse_1": "Rue des Ecoles",
+    "telephone": "0474362090",
+    "web": null,
+    "date_maj_ligne": "2026-12-23"
+   }
+  ]
+ }
+]
