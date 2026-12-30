@@ -38,6 +38,7 @@ CACHE|={k for k,t_ in(('manger','table'),('dormir','nuit')) if not any(a['type']
 police=lambda f,n,w,u:f"@font-face{{font-family:'{f}';font-weight:{w};font-display:swap;src:url(/fonts/{n}.woff2) format('woff2');unicode-range:{u}}}"
 LAT='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';EXT='U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'
 POL=''.join(police(*a) for a in(('Commissioner','commissioner-latin-1',400,LAT),('Commissioner','commissioner-latin-ext-0',400,EXT),('Commissioner','commissioner-latin-3','500 700',LAT),('Commissioner','commissioner-latin-ext-2','500 700',EXT),('Philosopher','philosopher-latin-400',400,LAT),('Philosopher','philosopher-latin-ext-400',400,EXT),('Philosopher','philosopher-latin-700',700,LAT)))
+EQ='\n'+open(R+'/moteur/neuf/equilibre.css',encoding='utf-8').read()
 def regles(x):
   # découpe une feuille en (sélecteur, contenu)
   x=re.sub(r'/\*.*?\*/','',x,flags=re.S);o=[];k=0
@@ -103,7 +104,7 @@ open(R+'/accueil/trains.json','w').write(json.dumps(geneve(json.load(open(ICI+'/
 VER=hashlib.md5((CSS+NCSS+''.join(JS.values())).encode()).hexdigest()[:8]
 ACC=NEUF.tout()
 if NEUVES:
-  ENTIER.update(VI2.tout(json.loads(ACC[1]['data'].replace('<\\/','</'))));open(R+'/accueil/vivre.css','w').write(POL+VI2.css());VER=hashlib.md5((VER+''.join(open(R+'/accueil/'+x).read() for x in('vivre.css','vivre-home.js','vivre-commune.js','vivre-data.js'))).encode()).hexdigest()[:8]
+  ENTIER.update(VI2.tout(json.loads(ACC[1]['data'].replace('<\\/','</'))));open(R+'/accueil/vivre.css','w').write(POL+VI2.css()+EQ);VER=hashlib.md5((VER+''.join(open(R+'/accueil/'+x).read() for x in('vivre.css','vivre-home.js','vivre-commune.js','vivre-data.js'))).encode()).hexdigest()[:8]
 brut=lambda s:re.sub('<[^>]+>','',s)
 def date(e,i):
   a,b=(D.date.fromisoformat(x) for x in e[2:4])
@@ -177,8 +178,8 @@ def dater(ch,x):
   if DATES.get(ch,[''])[0]!=e:DATES[ch]=[e,D.date.today().isoformat()]
 if NEUVES:UT.TD.VERS=vers;UT.TD.PROPRE=set(VI2.NOMS)|{'Pérouges','Montagnieu, Saint-Sorlin'};UT.B53=UT.base53(json.loads((lambda x:x[x.index('=')+1:].rstrip().rstrip(';'))(open(R+'/accueil/vivre-data.js').read())))
 if NEUVES:
-  ENTIER.update(VS2.tout([ACC[0]['c'],accueil(1)['c'],accueil(2)['c']],vers,json.load(open(R+'/accueil/trains.json'))));open(R+'/accueil/visiter.css','w').write(POL+VS2.css())
-  ENTIER.update(BU2.tout(ACC[2]['c'],json.loads(ACC[2]['data'].replace('<\\/','</')),json.load(open(R+'/accueil/trains.json'))));open(R+'/accueil/business.css','w').write(POL+BU2.css())
+  ENTIER.update(VS2.tout([ACC[0]['c'],accueil(1)['c'],accueil(2)['c']],vers,json.load(open(R+'/accueil/trains.json'))));open(R+'/accueil/visiter.css','w').write(POL+VS2.css()+EQ)
+  ENTIER.update(BU2.tout(ACC[2]['c'],json.loads(ACC[2]['data'].replace('<\\/','</')),json.load(open(R+'/accueil/trains.json'))));open(R+'/accueil/business.css','w').write(POL+BU2.css()+EQ)
   CAD_I=CAD2.vivre(ENTIER[0,'accueil']['c'],VI2.NOMS,VI2.slug)
   VER=hashlib.md5((VER+''.join(open(f'{R}/accueil/{x}').read() for x in('visiter.css','visiter.js','visiter-en.js','visiter-zh.js','visiter-trains.js','business.css','business.js','business-data.js'))).encode()).hexdigest()[:8]
 ICO=('<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>','<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5h-15a.5.5 0 0 1-.5-.5z"/><path d="M9.8 20v-6h4.4v6"/>','<path d="M5 20V5.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5V20M14 10h4.5a.5.5 0 0 1 .5.5V20M3 20h18M8 9h3M8 12.5h3M8 16h3"/>','<rect x="3" y="7" width="12.5" height="10.5" rx="1.5"/><path d="M15.5 11l5.5-3v8.5l-5.5-3"/>')
