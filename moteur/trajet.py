@@ -7,7 +7,7 @@ GARE=dict(mex=('Meximieux - Pérouges','87723585'),vil=('Villars-les-Dombes','87
 VERS=dict(perouges=('mex','pied',20,37,'20:16','16:45'),ambronay=('amb','taxi',9,47,'22:02','17:05'),chazey=('mex','taxi',8,37,'20:16','16:45'),allymes=('amb','taxi',17,58,'22:02','17:05'),bugey=('amb','taxi',10,45,'22:02','17:05'),albarine=('amb','taxi',22,63,'22:02','17:05'),confluence=('mex','taxi',11,33,'20:16','16:45'),dombes=('vil','la',0,41,'20:13','18:48'))
 DE=(('lys',('Aéroport de Lyon','Lyon airport','里昂机场'),'Aéroport de Lyon-Saint-Exupéry'),('gva',('Aéroport de Genève','Geneva airport','日内瓦机场'),'Aéroport de Genève'),('lyon',('Lyon centre','Central Lyon','里昂市区'),'Gare de Lyon Part-Dieu'))
 X=dict(
- t=('Dites-nous d’où vous partez.','Tell us where you start.','告诉我们您从哪里出发。'),
+ t=('Votre trajet','Your route','您的路线'),
  p=('On vous donne le trajet, le prix et le bon site pour le billet.','You get the route, the price and the right site for each ticket.','我们告诉您路线、票价，以及在哪个官网购票。'),
  de=('Je pars de','I am starting from','出发地'),a=('Je vais à','I am going to','目的地'),
  train=('En train','By train','乘火车'),sans=('Sans voiture','Without a car','不开车'),car=('En voiture','By car','驾车'),best=('Le plus simple','The easiest way','最方便'),

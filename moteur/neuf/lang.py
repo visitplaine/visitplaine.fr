@@ -173,7 +173,7 @@ Dîner dès 19 h|Dinner from 7 pm|19:00 开始用餐
 70 €|€70|70 欧元
 Terrier, marionnettes|Terrier, a puppet show|木偶剧 Terrier
 20 h, Espace Vaugelas|8 pm, Espace Vaugelas|20:00，Espace Vaugelas
-Pérouges, les écouteurs sur les oreilles|Pérouges, with your headphones on|戴上耳机游佩鲁日
+La visite audio de Pérouges|Pérouges, with your headphones on|戴上耳机游佩鲁日
 Visite audio, quand vous voulez|Audio tour, whenever you like|语音导览，随时可听
 De 15 h 30 à 18 h 30, place des Écoles|3.30 pm to 6.30 pm, place des Écoles|15:30 至 18:30，place des Écoles
 Le marché du samedi|The Saturday market|周六集市

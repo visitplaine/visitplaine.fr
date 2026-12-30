@@ -7,16 +7,16 @@ ICI=os.path.dirname(os.path.abspath(__file__));RES=json.load(open(ICI+'/../resea
 WN=('Un week-end à la française','A French weekend','法式周末')
 WT=('Un week-end à la française, près de Lyon','A French weekend near Lyon, without a car','里昂附近的法式周末，无需开车')
 WD=('Deux jours et une nuit à Pérouges et Meximieux, en train : les ruelles, la galette, le pain du dimanche. Heure par heure.','Two days and one night in Pérouges and Meximieux, by train: old lanes, warm galette, Sunday bread. Hour by hour.','乘火车游佩鲁日与梅克西米约，两天一夜：古巷、热糖饼、周日面包，逐时安排。')
-WH=('Vivre à la française,<br>le temps d’un week‑end.','Live like the French<br>for a weekend.','像法国人一样，<br>过一个周末。')
-WS=('Un petit train, une cité médiévale, une nuit. Sans voiture.','One small train, one medieval town, one night. No car.','一趟区间火车，一座中世纪古城，住一晚。无需开车。')
+WH=('Un week-end à la française','A French weekend','法式周末')
+WS=('Deux jours à Pérouges et Meximieux, en train.','Two days in Pérouges and Meximieux, by train.','乘火车游佩鲁日与梅克西米约，两天。')
 H=lambda h,m:(f'{h} h'+(f' {m:02d}' if m else ''),f'{h}:{m:02d}',f'{h}:{m:02d}')
-WE=((('Samedi','Saturday','周六'),('glycine',('Une façade de Pérouges','A house front in Pérouges','佩鲁日民居')),(
+WE=((('Samedi','Saturday','周六'),('perouges-detour',('Une façade de Pérouges','A house front in Pérouges','佩鲁日民居')),(
 ((10,12),('Le train','The train','乘火车'),('Lyon Part-Dieu, Meximieux-Pérouges. 32 minutes, sans réservation.','Lyon Part-Dieu to Meximieux-Pérouges. 32 minutes, no booking.','里昂 Part-Dieu 站至 Meximieux-Pérouges 站，32 分钟，无需预订座位。')),
 ((11,5),('Monter à Pérouges','Walk up to Pérouges','步行上山到佩鲁日'),('Vingt minutes à pied. En haut, des galets et des maisons de pierre.','Twenty minutes on foot. At the top, cobbles and stone houses.','步行约 20 分钟。山上是卵石路与石屋。')),
 ((12,30),('Déjeuner dans la cité','Lunch inside the walls','在古城午餐'),('À table, dans les vieux murs. Réservez avant de venir.','A table inside the old walls. Book before you come.','在老城墙内用餐。请提前预订。')),
 ((15,0),('Une part de galette','A slice of galette','来一块糖饼'),('Tiède, au sucre et au beurre. On la fait ici depuis 1912.','Warm, with sugar and butter. Made here since 1912.','温热，加糖与黄油。自 1912 年起在此制作。')),
 ((19,30),('Dîner à Meximieux','Dinner in Meximieux','在梅克西米约晚餐'),('On redescend à pied, 20 minutes. Réservez votre table.','Walk back down, 20 minutes. Book your table.','步行下山约 20 分钟。请提前订位。')),
-((21,30),('Un dernier verre','One last drink','睡前小酌'),('À Meximieux. On prend son temps, demain rien ne presse.','In Meximieux. Take your time, there is no rush tomorrow.','在梅克西米约。慢慢来，明天不赶时间。')))),
+((21,30),('Un dernier verre','One last drink','睡前小酌'),('À Meximieux.','In Meximieux.','在梅克西米约。')))),
 (('Dimanche','Sunday','周日'),('colline',('Pérouges, vue des champs','Pérouges from the fields','从田野望佩鲁日')),(
 ((9,0),('Le pain du dimanche','Sunday bread','周日的面包'),('À la boulangerie, à Meximieux. On dit bonjour, puis on demande une baguette.','At the bakery, in Meximieux. Say “bonjour” first, then ask for “une baguette”.','在梅克西米约的面包店。先说“bonjour”（您好），再要“une baguette”（一根法棍）。')),
 ((9,30),('La vieille ville','The old town','老城'),('Montez jusqu’à l’église. En septembre 1944, des soldats américains se sont battus ici.','Walk up to the church. In September 1944, American soldiers fought here.','一路走到教堂。1944 年 9 月，美国士兵曾在此作战。')),
@@ -24,7 +24,7 @@ WE=((('Samedi','Saturday','周六'),('glycine',('Une façade de Pérouges','A ho
 ((11,45),('Déjeuner tôt','An early lunch','早点吃午餐'),('À Meximieux, avant le lac et le train. Réservez.','In Meximieux, before the lake and the train. Book ahead.','在梅克西米约，之后去湖边，再乘火车。请提前预订。')),
 ((13,0),('Le tour du lac','Around the lake','环湖散步'),('L’Aubépin, un petit lac. Vingt minutes pour en faire le tour.','The Aubépin, a small lake. Twenty minutes all the way round.','Aubépin 小湖，绕行一圈约 20 分钟。')),
 ((14,16),('Le train du retour','The train home','返程火车'),('À Lyon à 14 h 48. Il y en a d’autres à 16 h 16, 18 h 16, 19 h 16 et 20 h 16.','In Lyon at 14:48. Later trains at 16:16, 18:16, 19:16 and 20:16.','14:48 抵达里昂。之后还有 16:16、18:16、19:16 和 20:16 的车次。')))))
-SQ=('Vous n’êtes jamais seul.','You are never on your own.','一路有人照应。')
+SQ=('Avant de partir','Before you go','出发前')
 SER=((('Où dormir','Where to sleep','住在哪里'),('À Pérouges ou à Meximieux, à 20 minutes à pied l’une de l’autre. Réservez avant de prendre le train.','In Pérouges or in Meximieux, a 20-minute walk apart. Book before you take the train.','佩鲁日或梅克西米约，两地步行约 20 分钟。请先订好住宿再乘车。')),
 (('Votre téléphone passe','Your phone works','手机有信号'),('À Pérouges et à Meximieux, les quatre réseaux français sont très bons.','In Pérouges and Meximieux, all four French networks are rated very good.','在佩鲁日与梅克西米约，法国四大网络信号均为“很好”。')),
 (('En cas d’urgence','In an emergency','紧急情况'),('Appelez le 112, gratuit. Les urgences d’Ambérieu sont ouvertes jour et nuit.','Call 112, free of charge. The emergency room in Ambérieu is open day and night.','拨打 112，免费。Ambérieu 急诊昼夜开放。')),
@@ -44,7 +44,7 @@ PN=('Votre téléphone','Your phone here','手机信号')
 PT=('Le réseau mobile dans la Plaine de l’Ain','Will your phone work near Pérouges, France?','在佩鲁日一带手机有信号吗？')
 C=RES['com'];N=sum(all(v in('TBC','BC') for v in x.values()) for x in C.values())
 PD=(f'Dans {N} communes sur {len(C)}, les quatre réseaux sont bons. Lieu par lieu, et ce qu’il faut savoir quand on vient de l’étranger.',f'In {N} of our {len(C)} towns, all four French networks are good. Place by place, plus roaming, eSIM and emergency numbers.',f'{len(C)} 个市镇中有 {N} 个，四大网络信号均良好。逐地查看，并了解漫游、eSIM 与紧急电话。')
-PH=('Votre téléphone passe ici.','Will your phone work here?','您的手机在这里有信号吗？')
+PH=('Le réseau mobile','Mobile coverage','手机信号')
 PS=(f'Dans {N} communes sur {len(C)}, les quatre réseaux sont bons.',f'Yes, almost everywhere. In {N} of our {len(C)} towns, all four networks are good.',f'几乎处处都有。{len(C)} 个市镇中有 {N} 个，四大网络信号均良好。')
 OP=(('OF','Orange'),('SFR0','SFR'),('BOUY','Bouygues'),('FREE','Free'))
 NE=dict(TBC=('Très bon','Very good','很好'),BC=('Bon','Good','良好'),CL=('Faible','Weak','较弱'))

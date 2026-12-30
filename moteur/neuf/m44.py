@@ -7,11 +7,11 @@ W='contact@visitplaine.fr'
 NOM=('Meximieux 1944','Meximieux 1944','梅克西米约 1944')
 TITRE=('Meximieux 1944 : sur les pas des soldats américains','Meximieux 1944: where Americans fell, near Lyon','梅克西米约 1944：里昂附近的美军战场')
 DESC=('Le 1er septembre 1944, des Américains et des résistants défendent Meximieux contre des chars allemands. Le récit, le mémorial et la marche à faire aujourd’hui.','On 1 September 1944, American soldiers and French Resistance fighters held Meximieux against German tanks. The story, the memorial and the walk you can take today.','1944 年 9 月 1 日，美军士兵与法国抵抗战士在梅克西米约抵挡德军坦克。战斗经过、纪念碑，以及今天可以走的路线。')
-H1=('Des Américains sont tombés ici.<br>La ville s’en souvient.','Americans fell here.<br>The town remembers.','美国士兵在此牺牲。<br>小城至今铭记。')
-SOUS=('Meximieux, 1er septembre 1944. À une demi-heure de Lyon en train.','Meximieux, 1 September 1944. Half an hour from Lyon by train.','梅克西米约，1944 年 9 月 1 日。距里昂火车半小时。')
+H1=('La bataille de Meximieux','The battle of Meximieux','梅克西米约之战')
+SOUS=('1er septembre 1944. À une demi-heure de Lyon en train.','1 September 1944. Half an hour from Lyon by train.','1944 年 9 月 1 日。距里昂火车半小时。')
 CIT=('Aux soldats de l’armée américaine et des Forces françaises combattantes de l’intérieur, tombés au cours ou des suites de la bataille de Meximieux du 1er septembre 1944.','To the soldiers of the American Army and of the French Forces of the Interior who fell in the Battle of Meximieux on 1 September 1944, or died as a result of it.','献给在 1944 年 9 月 1 日梅克西米约之战中阵亡或因战伤去世的美国陆军士兵与法国内地军战士。')
 PAR=('La ville de Meximieux, reconnaissante.','With gratitude, the town of Meximieux.','梅克西米约市敬立，永志感激。')
-ALT=(('Meximieux, vue du ciel','Meximieux from the air','俯瞰梅克西米约'),('La plaque de remerciement, sur le monument aux morts de Meximieux','The plaque of thanks on the Meximieux memorial','梅克西米约纪念碑上的致谢石碑'),('Plaque de marbre avec les noms de neuf soldats américains','Marble plaque with the names of nine American soldiers','刻有九位美国士兵姓名的大理石碑'))
+ALT=(('Meximieux, vue du parc du château','Meximieux from the castle park','从城堡公园俯瞰梅克西米约'),('La plaque de remerciement, sur le monument aux morts de Meximieux','The plaque of thanks on the Meximieux memorial','梅克西米约纪念碑上的致谢石碑'),('Plaque de marbre avec les noms de neuf soldats américains','Marble plaque with the names of nine American soldiers','刻有九位美国士兵姓名的大理石碑'))
 T1=('Ce qui s’est passé','What happened','战斗经过')
 JO=(
 (('30 août','30 August','8 月 30 日'),('Une jeep arrive','A jeep drives in','一辆吉普车驶来'),('Quelques Américains du 179e régiment d’infanterie entrent dans Meximieux. Les habitants sortent les accueillir.','A few Americans from the 179th Infantry reach Meximieux. People come out to greet them.','第 179 步兵团的几名美国士兵抵达梅克西米约，居民纷纷出门迎接。')),
@@ -38,7 +38,7 @@ def page(i,source):
   lg=' lang="fr"' if i else ''
   jo=''.join(f'<li><time>{t[i]}</time><div><h3>{a[i]}</h3><p>{b[i]}</p></div></li>' for t,a,b in JO)
   pas=''.join(f'<li><b>{n}</b><div><h3>{a[i]}</h3><p>{b[i]}</p></div></li>' for n,(a,b) in enumerate(PAS,1))
-  return f'''<section class="film court">{im("ciel-meximieux",ALT[0][i],"max(100vw,140vh)",False)}<div><h1>{H1[i]}</h1><p>{SOUS[i]}</p></div></section>{CSS}
+  return f'''<section class="film court">{im("meximieux-ville",ALT[0][i],"max(100vw,140vh)",False)}<div><h1>{H1[i]}</h1><p>{SOUS[i]}</p></div></section>{CSS}
 <section class="sec merci"><div>{im("plaque-merci",ALT[1][i],"(max-width:900px) 100vw,55vw")}</div><blockquote><p>{CIT[i]}</p><footer>{PAR[i]}</footer></blockquote></section>
 <section class="sec q44"><h2>{T1[i]}</h2><ol>{jo}</ol></section>
 <section class="noms9">{im("plaque-noms",ALT[2][i],"(max-width:900px) 100vw,60vw")}<div><h2>{T2[i]}</h2><p>{P2[i]}</p></div></section>

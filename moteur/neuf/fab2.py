@@ -12,7 +12,7 @@ gl=lambda a,u,z:A_(u,'<b>'+a+'</b><span>'+(z or 'Ouvrir')+'</span>')
 carton=lambda a,b,z,u:A_(u,'<small>'+z+'</small><b>'+a+'</b><span>'+b+'</span><i>'+('Appeler' if u[:4]=='tel:' else 'Ouvrir')+FL+'</i>')
 france=F.france
 # ================= VIVRE ICI
-MV=(('Aujourd’hui','jour',[('Ma mairie','#commune'),('Le prochain marché','#semaine:m'),('La déchèterie ouverte','#auj'),('Le prochain train','#direct'),('Le plein au moins cher','#direct')],(('rambert','Saint-Rambert-en-Bugey','#semaine'),('etang','Un étang à Lagnieu','#commune'))),
+MV=(('Aujourd’hui','jour',[('Ma mairie','#commune'),('Le prochain marché','#semaine:m'),('La déchèterie ouverte','#auj'),('Le prochain train','#direct'),('Le plein au moins cher','#direct')],(('rambert','Saint-Rambert-en-Bugey','#semaine'),('lagnieu-parc','Un étang à Lagnieu','#commune'))),
 ('Cette semaine','semaine',[('Tout','#semaine:'),('Les marchés','#semaine:m'),('Tous les marchés','/fr/vivre-ici/marches/'),('Avec les enfants','#semaine:f'),('Gratuit','#semaine:0'),('Le soir','#semaine:s')],(('archives','Escape game à Ambronay',EV[2]['u']),('hotel','Loyettes, marché du dimanche','#semaine:m'))),
 ('Il me faut','besoins',[('Une urgence','#besoins:0'),('Un médecin','#besoins:1'),('Une aide pour mes papiers','#besoins:2'),('Un transport','#besoins:3'),('La déchèterie','#besoins:4'),('Un travail','#besoins:8'),('Rencontrer du monde','#besoins:7')],(('passerelle','Saint-Rambert, la passerelle','#besoins'),('mairie','La mairie d’Ambronay','#besoins:2'))),
 ('Ma commune','commune',[('Les 53 communes','#commune'),('Les horaires des mairies','/fr/vivre-ici/ma-commune/'),('Les aides, les démarches','/fr/vivre-ici/demarches/'),('À noter','#noter'),('Annoncer quelque chose','mailto:contact@visitplaine.fr?subject=Vivre%20ici')],(('argis','Argis','#commune'),('vignes','Saint-Sorlin-en-Bugey','#commune'))))
@@ -26,7 +26,7 @@ BES=(('Une urgence','secours danger accident feu incendie samu pompiers police g
 ('Rencontrer du monde','association associations club sport musique benevole benevolat amis sortir mjc',(('Les associations d’Ambérieu',AM+'annuaire-associatif-3/',''),('La MJC Louise-Michel','https://www.mjc-amberieu.org/',''),('Donner un coup de main',AM+'rubrique/culture-sport-vie-associative/benevolat-rubrique/',''))),
 ('Un travail, un projet','emploi boulot embauche entreprise creer creation interim offre',(('Les offres d’emploi du coin',MY+'employment-offer/',''),('Un bureau et un coup de main pour démarrer',PI+'creer-son-entreprise/',''),('Tout pour les entreprises','business.html',''))))
 # photos vraies de communes : (photo, légende)
-PHC={'Ambérieu-en-Bugey':('neige','La forteresse des Allymes, à Ambérieu'),'Ambronay':('mairie','La mairie d’Ambronay'),'Argis':('argis','Argis et son église'),'Saint-Rambert-en-Bugey':('rambert','Saint-Rambert-en-Bugey'),'Lagnieu':('etang','Un étang à Lagnieu'),'Loyettes':('hotel','La place de Loyettes'),'Saint-Maurice-de-Gourdans':('clocher','L’église de Saint-Maurice-de-Gourdans'),'Saint-Vulbas':('biblio','La bibliothèque de Saint-Vulbas'),'Pérouges':('place','La place du Tilleul, à Pérouges'),'Saint-Sorlin-en-Bugey':('vignes','Les vignes de Saint-Sorlin'),'Tenay':('brume','L’Albarine, à Tenay')}
+PHC={'Ambérieu-en-Bugey':('neige','La forteresse des Allymes, à Ambérieu'),'Ambronay':('mairie','La mairie d’Ambronay'),'Argis':('argis','Argis et son église'),'Saint-Rambert-en-Bugey':('rambert','Saint-Rambert-en-Bugey'),'Lagnieu':('lagnieu-parc','L’étang de Lagnieu'),'Loyettes':('hotel','La place de Loyettes'),'Saint-Maurice-de-Gourdans':('clocher','L’église de Saint-Maurice-de-Gourdans'),'Saint-Vulbas':('biblio','La bibliothèque de Saint-Vulbas'),'Pérouges':('place','La place du Tilleul, à Pérouges'),'Saint-Sorlin-en-Bugey':('vignes','Les vignes de Saint-Sorlin'),'Tenay':('brume','L’Albarine, à Tenay')}
 # lieux : photos de la fiche, adresse pour l'itinéraire, position
 _c=lambda n:[round(x,4) for x in CENTRE[n]]
 GA=dict(perouges=(['glycine','ruelle','place','galette','colline'],'Cité médiévale de Pérouges, 01800 Pérouges',_c('Pérouges')),
@@ -34,7 +34,7 @@ ambronay=(['cloitre','cloitre2','galerie','nef','archives'],'Abbaye d’Ambronay
 allymes=(['neige','cour','tour','puits'],'Château des Allymes, 01500 Ambérieu-en-Bugey',_c('Ambérieu-en-Bugey')),
 albarine=(['charabotte','passerelle','rambert','brume','albarine'],'Cascade de la Charabotte, 01230 Chaley',_c('Saint-Rambert-en-Bugey')),
 confluence=(['clocher','fresque','choeur','ciel-conf'],'Saint-Maurice-de-Gourdans, 01800',_c('Saint-Maurice-de-Gourdans')),
-chazey=(['ciel-chazey'],'Château de Chazey-sur-Ain, 01150',_c('Chazey-sur-Ain')),
+chazey=(['chazey-chateau'],'Château de Chazey-sur-Ain, 01150',_c('Chazey-sur-Ain')),
 bugey=(['vignes','ciel-sorlin'],'Saint-Sorlin-en-Bugey, 01150',_c('Saint-Sorlin-en-Bugey')),
 dombes=(['etangd'],'Villars-les-Dombes, 01330',[46.0022,5.0303]))
 NC=[n[0] for n in V.mairies()]

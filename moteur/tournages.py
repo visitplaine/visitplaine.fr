@@ -12,7 +12,7 @@ CNC='https://www.cnc.fr/web/en/funds/the-tax-rebate-for-international-production
 X=dict(
 titre=('Tournage près de Lyon : lieux et autorisations','Filming near Lyon, France: locations and permits','里昂附近拍摄：取景地与许可'),
 desc=('Tourner dans la Plaine de l’Ain, près de Lyon : ce qui est possible, ce qui ne l’est pas, et qui appeler dans chacune des 53 communes.','Film in the Plaine de l’Ain, near Lyon: what is possible, what is not, and who to call in each of its 53 towns and villages.','在里昂附近的安省平原拍摄：哪些可行，哪些不可行，以及 53 个市镇各自的联系人。'),
-h=('Le décor est déjà là.','The set is already built.','现成的布景。'),
+h=('Tourner un film ici','Shoot your film here','在这里拍摄'),
 p=('Dites-nous votre idée. On vous dit si elle est possible ici, et qui appeler.','Tell us your idea. We tell you whether it can be done here, and who to call.','告诉我们您的想法。我们告诉您这里能否实现，以及该联系谁。'),
 q=('C’est possible ?','Can we do it?','可以拍吗？'),
 oui=('Oui','Yes','可以'),acc=('Avec un accord','With permission','需许可'),non=('Non','No','不可以'),
@@ -60,8 +60,8 @@ A=((('La mairie','Pour la rue, le stationnement et les lieux de la commune. Souv
     ('法国国家电影中心（CNC），巴黎','面向外国制作：法国境内合格支出 30% 的退税；视觉特效支出超过 200 万欧元时为 40%。支出须达 25 万欧元或预算的一半，真人剧情片须在法国拍摄至少 5 天，并通过文化测试。',CNC))),
 off=('Site officiel','Official site','官方网站'),
 f=('Déjà tournés à Pérouges','Already filmed in Pérouges','曾在佩鲁日取景'),
-l=('Une ville du Moyen Âge, une forteresse, une vallée.','A medieval town, a fortress, a valley.','中世纪古城、要塞、河谷。'),
-e=('Racontez-nous la scène.','Tell us about the scene.','说说您的场景。'),ep=('Le lieu rêvé, les dates, la taille de l’équipe, un drone ou non. Même si l’idée paraît folle.','The place you have in mind, the dates, the crew size, drone or no drone. Even if it sounds crazy.','理想地点、日期、团队规模、是否使用无人机。再大胆的想法也可以。'),
+l=('Les décors','Locations','取景地'),
+e=('Décrire votre tournage','Describe your shoot','介绍您的拍摄计划'),ep=('Le lieu rêvé, les dates, la taille de l’équipe, un drone ou non.','The place you have in mind, the dates, the crew size, drone or no drone.','理想地点、日期、团队规模、是否使用无人机。'),
 eb=('Décrire mon tournage','Describe my shoot','描述我的拍摄'),
 m=('Production et pays :\nType de projet (film, série, pub, clip, photo) :\nLa scène en quelques mots :\nLieu souhaité :\nDates :\nTaille de l’équipe et véhicules :\nDrone, nuit, rue fermée, effets :\n','Production company and country:\nProject (film, series, advert, music video, photo):\nThe scene in a few words:\nPlace you have in mind:\nDates:\nCrew size and vehicles:\nDrone, night, closed street, effects:\n','制作公司与国家：\n项目类型（电影、剧集、广告、MV、照片）：\n场景简述：\n理想地点：\n日期：\n团队人数与车辆：\n无人机、夜间、封路、特效：\n'))
 from blocs import img,haut,t,mos,fig
@@ -72,7 +72,7 @@ def tournages(i,lien,LIEUX,FILMS):
   poss=''.join(f'<details class="v"{" open" if n==0 else ""}><summary>{x(k)}<span>{"<br>".join(a[0] for a in x("o")[n])}</span></summary><div class="liste regles">'+''.join(ligne(*a,x('src')) for a in x('o')[n])+'</div></details>' for n,k in enumerate(('oui','acc','non')))
   D=dict(z=Z,m={k:[v[2],v[3]] for k,v in M.items()},t=x('js'),f=x('fal'))
   mail='mailto:contact@visitplaine.fr?subject='+quote(('Tournage','Film shoot','影视拍摄')[i])+'&amp;body='+quote(x('m').replace('\n','\r\n'))
-  L=(('halle','perouges',7,'P'),(('puits' if '--neuves' in sys.argv else 'cour'),'allymes',5,''),('galerie','ambronay',5,''),('brume','albarine',7,'P'),('venelle','perouges',4,''),('neige','allymes',4,''),('charabotte','albarine',4,'P'))
+  L=(('perouges-noel','perouges',7,'P'),(('puits' if '--neuves' in sys.argv else 'cour'),'allymes',5,''),('galerie','ambronay',5,''),('brume','albarine',7,'P'),('venelle','perouges',4,''),('neige','allymes',4,''),('charabotte','albarine',4,'P'))
   return haut(i,'cour' if '--neuves' in sys.argv else 'ruelle',x('h'),x('p'))+f'<h2 class="tit">{x("l")}</h2>'+mos(''.join(t(i,ph,LIEUX[q]['nom'],leg(ph,i),lien(i,q),c,(g,1),nom=True) for ph,q,g,c in L),'min(40vw,540px)')\
   +f'<section class="sec"><h2 style="margin-bottom:26px">{x("q")}</h2>{poss}</section>'\
   +f'<section class="sec bleu deux lieu"><div><h2>{x("c")}</h2><p>{x("cp")}</p></div><div><label for="com">{x("ch")}</label><select id="com" lang="fr"><option value="">...</option>'+''.join(f'<option>{k}</option>' for k in M)+f'</select><dl id="ou" role="status"></dl><p class="src">{x("note")}</p></div></section>'\

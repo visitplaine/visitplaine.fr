@@ -77,7 +77,6 @@ Des vignes, et le cerdon, un rosé à bulles.|Vineyards, and cerdon, a sparkling
 À Saint-Sorlin-en-Bugey|In Saint-Sorlin-en-Bugey|位于 Saint-Sorlin-en-Bugey
 En ce moment|On now|近期活动
 Tout l’agenda|All events|全部活动
-Les Allymes, l’hiver aussi|Les Allymes, in winter too|Les Allymes，冬季也开放
 Venir à Pérouges|Getting to Pérouges|前往佩鲁日
 En train|By train|火车
 En voiture|By car|自驾
@@ -118,8 +117,30 @@ Histoire|History|历史
 Depuis Lyon|From Lyon|从里昂出发
 Depuis Genève|From Geneva|从日内瓦出发
 Agences de voyage|Travel agencies|旅行社
-Photos du domaine public. Trains : SNCF. Météo : MET Norway.|Public domain photos. Trains: SNCF. Weather: MET Norway.|图片属公有领域。火车：法国国铁（SNCF）。天气：MET Norway。
+Photos : Visit Plaine et domaine public. Trains : SNCF.|Photos: Visit Plaine and public domain. Trains: SNCF.|图片：Visit Plaine 与公有领域。火车：法国国铁（SNCF）。
 Nous écrire|Write to us|联系我们
 Mentions légales|Legal notice|法律声明
 Confidentialité|Privacy and cookies|隐私与 Cookie
 Photos et licences|Photo credits|图片与许可
+Pérouges et ses environs, à 32 minutes de Lyon en train.|Pérouges and the country around it, 32 minutes from Lyon by train.|佩鲁日及周边，从里昂乘火车 32 分钟。
+Temps en voiture depuis le centre de Lyon.|Driving time from central Lyon.|从里昂市中心驾车所需时间。
+47 min|47 min|47 分钟
+58 min|58 min|58 分钟
+1 h 03|1 h 03|1 小时 3 分钟
+33 min|33 min|33 分钟
+45 min|45 min|45 分钟
+Pour une journée ou deux|For a day or two|一日或两日
+Une demi-journée, en train|Half a day, by train|半天，乘火车
+Une heure, à pied dans la ville|One hour, on foot in the town|城中步行一小时
+Deux jours, en train|Two days, by train|两天，乘火车
+Les trains pour Pérouges|Trains to Pérouges|前往佩鲁日的火车
+Aller|Out|去程
+Retour|Back|返程
+aller et retour, par adulte|return, per adult|往返，每位成人
+Acheter le billet|Buy the ticket|购买车票
+La gare est à 20 minutes à pied de la cité. En voiture : 37 min de Lyon, 1 h 31 de l’aéroport de Genève.|The station is a 20-minute walk from the old town. By car: 37 min from Lyon, 1 h 31 from Geneva airport.|火车站距古城步行 20 分钟。驾车：从里昂 37 分钟，从日内瓦机场 1 小时 31 分钟。
+Tous les trajets|All routes|全部路线
+Le château des Allymes|Les Allymes castle|Les Allymes 城堡
+À Pérouges, oui : 32 minutes de train depuis Lyon, puis 20 minutes à pied. Pour les autres lieux, la voiture est plus simple.|To Pérouges, yes: 32 minutes by train from Lyon, then a 20-minute walk. For the other places, a car is easier.|去佩鲁日可以：从里昂乘火车 32 分钟，再步行 20 分钟。其他地方自驾更方便。
+Union européenne et Suisse : une carte d’identité ou un passeport valide. Autres pays : la règle dépend du vôtre, elle est sur|EU and Switzerland: a valid identity card or passport. Other countries: the rule depends on yours, see|欧盟与瑞士公民：有效身份证或护照。其他国家或地区：规定各不相同，请查询
+France-Visas|France-Visas|France-Visas

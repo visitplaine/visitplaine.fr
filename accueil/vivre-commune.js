@@ -114,7 +114,7 @@ $('#bento').replaceChildren(carteM,carteR,carteD,carteF,carteT,...P);
 // sortir : par date, ici d'abord a jour egal
 const S=D.ev.filter(e=>e[1]>=IS&&km(c.p,D.com[e[3]].p)<22).map(e=>({s:e[0]<IS?IS:e[0],long:e[0]!=e[1],t:e[2],c:e[3],p:insec(e[4]+(/[.]$/.test(e[4])?'':'.')+(e[5]?' '+e[5]+'.':'')),u:e[6],fin:e[1]})).sort((a,b)=>(b.c==n)-(a.c==n)||a.long-b.long||(a.s<b.s?-1:1)).slice(0,4);
 S.sort((a,b)=>a.long-b.long||(a.s<b.s?-1:1));$('#so').append(...S.map(x=>carteSortie(x,n,new Set,1)));if(!S.length)$('#sortir').hidden=true;
-const Vo=D.voir[n];if(Vo){$('#tv').textContent='À pied, depuis '+n;$('#voir .voir').append(...Vo.map(([t,p,k,u])=>k?h('a.c.photo',{href:u},h('figure'+(k=='plaque-merci'?'.ent':''),0,image(k,t)),h('div',0,h('h3',0,insec(t)),h('p',0,insec(p)))):h('div.c.g.texte',0,h('h3',0,insec(t)),h('p',0,insec(p)))))}else $('#voir').hidden=true;
+const Vo=D.voir[n];if(Vo){$('#tv').textContent='À voir à '+n;$('#voir .voir').append(...Vo.map(([t,p,k,u])=>k?h((u?'a':'div')+'.c.photo',u?{href:u}:0,h('figure'+(k=='plaque-merci'?'.ent':''),0,image(k,t)),h('div',0,h('h3',0,insec(t)),h('p',0,insec(p)))):h('div.c.g.texte',0,h('h3',0,insec(t)),h('p',0,insec(p)))))}else $('#voir').hidden=true;
 $('#vo').replaceChildren(...Object.keys(D.com).filter(x=>x!=n).map(x=>[km(c.p,D.com[x].p),x]).sort((a,b)=>a[0]-b[0]).slice(0,6).map(([,x])=>h('a.c',{href:PAGE(x)},h('b',0,x),h('span',0,'À '+loin(n,x)))));
 $('#garde').hidden=ICI==n;$('#garde').onclick=e=>{ICI=n;try{localStorage.commune=n}catch(_){}e.target.textContent='C’est noté';e.target.disabled=true};
 $('#mail').href='mailto:contact@visitplaine.fr?subject='+encodeURIComponent('Une date, une erreur : '+n)+'&body='+encodeURIComponent('Commune : '+n+'\nQuoi :\nOù :\nQuand :\nPrix :\nLien :\n');

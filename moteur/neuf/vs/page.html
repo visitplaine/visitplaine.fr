@@ -4,50 +4,43 @@
 <div class="fine"><div><a href="#haut" aria-current="page">Visiter</a><a href="{{S}}vivre-ici/">Vivre ici</a><a href="{{S}}business/">Business</a></div><div><a href="#haut" lang="fr" aria-current="true">FR</a><a href="https://visitplaine.fr/en/" lang="en" hreflang="en">EN</a><a href="https://visitplaine.fr/zh/" lang="zh" hreflang="zh">中文</a></div></div>
 <div class="barre"><a class="logo" href="#haut" aria-label="Visit Plaine, haut de la page">{{OIS}}Visit Plaine</a>
 <nav class="rub" aria-label="Visiter"><button aria-expanded="false" aria-controls="m-ou">Où aller {{BAS}}</button><button aria-expanded="false" aria-controls="m-faire">Que faire {{BAS}}</button><a href="#moment">Agenda</a><a href="#venir">Venir</a></nav>
-<button class="rd" aria-label="Chercher" aria-expanded="false" aria-controls="cherche">{{LOUPE}}</button><a class="bt" href="#sejour">Préparer ma visite</a><button class="rd burger" aria-label="Menu" aria-expanded="false" aria-controls="tiroir"><i></i><i></i></button></div>
+<button class="rd" aria-label="Chercher" aria-expanded="false" aria-controls="cherche">{{LOUPE}}</button><a class="bt" href="#venir">Préparer ma visite</a><button class="rd burger" aria-label="Menu" aria-expanded="false" aria-controls="tiroir"><i></i><i></i></button></div>
 <div class="pan" id="m-ou" hidden><div class="tuiles">{{TUILES}}</div></div>
 <div class="pan" id="m-faire" hidden><div class="tuiles quatre">{{ENVIES}}</div></div>
 <div class="pan" id="cherche" hidden><div class="ch"><label for="mot">Que cherchez-vous ?</label><input id="mot" type="search" autocomplete="off" placeholder="château, train, galette"><ul id="trouve" aria-live="polite"></ul></div></div>
-<div class="pan" id="tiroir" hidden><div class="tuiles">{{TUILES}}</div><div class="liste"><details><summary>Que faire {{BAS}}</summary><div>{{ENVIESL}}</div></details><a href="#jours">Trois journées toutes faites {{DR}}</a><a href="{{S}}un-week-end/">Un week-end à la française {{DR}}</a><a href="{{S}}balades/">Cinq balades {{DR}}</a><a href="#moment">Agenda {{DR}}</a><a href="#venir">Venir {{DR}}</a><a href="#questions">Questions {{DR}}</a></div><div class="lg"><a href="#haut" lang="fr" aria-current="true">FR</a><a href="https://visitplaine.fr/en/" lang="en" hreflang="en">EN</a><a href="https://visitplaine.fr/zh/" lang="zh" hreflang="zh">中文</a></div></div>
+<div class="pan" id="tiroir" hidden><div class="tuiles">{{TUILES}}</div><div class="liste"><a href="{{S}}un-week-end/">Un week-end à la française {{DR}}</a><a href="{{S}}balades/">Cinq balades {{DR}}</a><a href="#moment">Agenda {{DR}}</a><a href="#venir">Venir {{DR}}</a><a href="#questions">Questions {{DR}}</a></div><div class="lg"><a href="#haut" lang="fr" aria-current="true">FR</a><a href="https://visitplaine.fr/en/" lang="en" hreflang="en">EN</a><a href="https://visitplaine.fr/zh/" lang="zh" hreflang="zh">中文</a></div></div>
 </header>
 <main id="contenu">
 <div class="haut" id="haut"><div class="im">{{I:ruelle|La rue du Prince, à Pérouges, au soleil}}</div>
-<div class="mot"><p class="pays"><span class="dra" role="img" aria-label="Drapeau français"></span>France, entre Lyon et Genève</p><h1>La Plaine de l’Ain</h1><p>Une cité médiévale à 32 minutes de Lyon en train, et de quoi rester deux jours.</p></div><p class="leg">Rue du Prince, à Pérouges</p></div>
-<form class="choix" id="sejour" aria-label="Préparer ma visite">
-<label class="pil"><span>Je pars de</span><b></b>{{BAS}}<select id="de"><option value="lyo">Lyon</option><option value="gve">Genève</option></select></label>
-<label class="pil"><span>En</span><b></b>{{BAS}}<select id="pa"><option value="t">train</option><option value="v">voiture</option></select></label>
-<label class="pil"><span>Le</span><b></b>{{BAS}}<input id="le" type="date"></label>
-<label class="pil"><span class="po">Pour</span><b></b>{{BAS}}<select id="du" aria-label="Pour combien de temps"><option value="0">une demi-journée</option><option value="1">une journée</option></select></label></form>
-
-<section class="s prog" id="jours"><div class="tt"><div aria-live="polite"><h2 id="dt" tabindex="-1"></h2><p id="cj"></p></div></div>
-<div class="heures"><ol class="pas" id="pas"></ol><aside class="bil" id="bil"></aside></div>
-<h3 class="aut">Et aussi</h3><div class="jours">{{JOURS}}<a class="c sur" href="{{S}}un-week-end/"><span class="im">{{I:venelle|}}</span><span class="tx"><span class="h3">Un week-end à la française</span><small>Deux jours et une nuit, en train</small></span></a></div></section>
-
-<section class="s" id="ou"><div class="tt"><div><h2>Où aller</h2><p>Six lieux choisis. Temps de route <span id="dou">depuis le centre de Lyon</span>.</p></div><div class="fil" role="group" aria-label="Trier par envie"><button data-g="" aria-pressed="true">Tout voir</button><button data-g="p" aria-pressed="false">Vieilles pierres</button><button data-g="e" aria-pressed="false">Au bord de l’eau</button><button data-g="m" aria-pressed="false">Marcher, pédaler</button><button data-g="g" aria-pressed="false">À goûter</button></div></div>
+<div class="mot"><p class="pays"><span class="dra" role="img" aria-label="Drapeau français"></span>France, entre Lyon et Genève</p><h1>La Plaine de l’Ain</h1><p>Pérouges et ses environs, à 32 minutes de Lyon en train.</p></div><p class="leg">Rue du Prince, à Pérouges</p></div>
+<section class="s" id="ou"><h2>Où aller</h2><p class="so">Temps en voiture depuis le centre de Lyon.</p>
 <div class="lieux">{{LIEUX}}</div></section>
 
-<section class="s" id="moment"><div class="tt"><h2>En ce moment</h2><a class="lk" href="{{S}}agenda/">Tout l’agenda</a></div>
-<div class="mom"><a class="c sur" href="{{S}}allymes/"><div class="im">{{I:neige|Le château des Allymes sous la neige}}</div><div class="tx"><h3>Les Allymes, l’hiver aussi</h3><p id="ha"></p></div></a><div class="evs" id="evs"></div></div></section>
+<section class="s" id="jours"><h2>Pour une journée ou deux</h2>
+<div class="idees">{{IDEES}}</div></section>
 
-<section class="s" id="venir"><div class="tt"><h2>Venir à Pérouges</h2></div>
-<div class="ven"><div class="bl"><table><thead><tr><th>Je pars de</th><th>En train</th><th>En voiture</th></tr></thead><tbody>
-<tr><td>Lyon <span class="nw">Part-Dieu</span></td><td><b>52 min</b><span>9,60 €</span></td><td><b>37 min</b></td></tr><tr><td>Aéroport de Lyon</td><td><b>1 h 21</b><span>25,60 €</span></td><td><b>31 min</b></td></tr><tr><td>Aéroport de Genève</td><td><b>2 h 18</b><span>28,40 € et 3 CHF</span></td><td><b>1 h 31</b></td></tr></tbody></table>
-<p class="pt">Un aller, jusqu’à la porte de la cité, avec 20 minutes de marche depuis la gare. Prix relevés le 29 décembre 2026. Tous les temps de route sont sans bouchon.</p><a class="bt" href="{{S}}venir/">Calculer mon trajet</a></div>
+<section class="s" id="venir"><h2>Venir à Pérouges</h2>
+<div class="ven"><form class="bl train" id="sejour" aria-label="Les trains pour Pérouges">
+<p class="ch2"><label><span>Je pars de</span><select id="de"><option value="lyo">Lyon</option><option value="gve">Genève</option></select></label><label><span>Le</span><input id="le" type="date"></label></p>
+<div id="tr" aria-live="polite"><p class="lt"><label for="al">Aller</label><select id="al"></select><span id="ala"></span></p><p class="lt"><label for="re">Retour</label><select id="re"></select><span id="rea"></span></p>
+<p class="px"><b id="px"></b><span>aller et retour, par adulte</span></p><a class="bt" id="bi" target="_blank" rel="noopener" href="https://www.ter.sncf.com/auvergne-rhone-alpes">Acheter le billet</a></div><p id="non" hidden></p>
+<p class="pt">La gare est à 20 minutes à pied de la cité. En voiture : 37 min de Lyon, 1 h 31 de l’aéroport de Genève. <a class="lk2" href="{{S}}venir/">Tous les trajets</a></p></form>
 <div class="bl fr">{{FRANCE}}</div></div></section>
 
-<section class="s" id="questions"><div class="qs"><div class="tt"><h2>Questions fréquentes</h2></div><div class="faq">
-<details open><summary>Peut-on venir sans voiture ? {{BAS}}</summary><div>À Pérouges, oui : 32 minutes de train depuis Lyon, puis 20 minutes à pied. Pour aller d’un lieu à l’autre, la voiture est plus simple. Un minibus sur réservation, Touquan, coûte 2,50 € le trajet.</div></details>
+<section class="s" id="moment"><div class="tt"><h2>En ce moment</h2><a class="lk" href="{{S}}agenda/">Tout l’agenda</a></div>
+<div class="mom"><a class="v" href="{{S}}allymes/"><div class="im">{{I:neige|Le château des Allymes sous la neige}}</div><h3>Le château des Allymes</h3><p id="ha"></p></a><div class="evs" id="evs"></div></div></section>
+
+<section class="s" id="questions"><h2>Questions</h2><div class="faq">
+<details><summary>Peut-on venir sans voiture ? {{BAS}}</summary><div>À Pérouges, oui : 32 minutes de train depuis Lyon, puis 20 minutes à pied. Pour les autres lieux, la voiture est plus simple.</div></details>
 <details><summary>Faut-il payer pour entrer à Pérouges ? {{BAS}}</summary><div>Non. On entre dans la cité librement, tous les jours.</div></details>
 <details><summary>Combien de temps faut-il prévoir ? {{BAS}}</summary><div>Une demi-journée pour Pérouges. Deux jours pour ajouter Ambronay, les Allymes et la vallée de l’Albarine.</div></details>
-<details><summary>Quelle est la meilleure saison ? {{BAS}}</summary><div>D’avril à octobre pour les visites avec un guide. En septembre pour le festival de musique baroque d’Ambronay. L’hiver, les rues sont calmes.</div></details>
-<details><summary>Mon téléphone va-t-il passer ? {{BAS}}</summary><div>Presque partout. À Pérouges, les quatre réseaux français sont très bons. <a class="lk" href="{{S}}votre-telephone/">Lieu par lieu</a></div></details>
-<details><summary>Quels papiers pour entrer en France ? {{BAS}}</summary><div><label class="pil"><span>Mon passeport :</span><b></b>{{BAS}}<select id="pays"><option value="">Choisir</option>{{PAYS}}</select></label><div id="regle" aria-live="polite"></div></div></details>
-</div></div></section>
+<details><summary>Quels papiers pour entrer en France ? {{BAS}}</summary><div>Union européenne et Suisse : une carte d’identité ou un passeport valide. Autres pays : la règle dépend du vôtre, elle est sur <a class="lk2" href="https://france-visas.gouv.fr/" target="_blank" rel="noopener">France-Visas</a>.</div></details>
+</div></section>
 </main>
 <footer class="pied"><div><a class="logo" href="#haut">{{OIS}}Visit Plaine</a><p>La Plaine de l’Ain, en France, entre Lyon et Genève. Un guide indépendant.</p></div>
 <div><ul><li><a href="{{S}}perouges/">Pérouges</a></li><li><a href="{{S}}un-week-end/">Un week-end</a></li><li><a href="{{S}}balades/">Balades</a></li><li><a href="{{S}}meximieux-1944/">Meximieux 1944</a></li><li><a href="{{S}}histoire/">Histoire</a></li><li><a href="{{S}}agenda/">Agenda</a></li><li><a href="{{S}}depuis-lyon/">Depuis Lyon</a></li><li><a href="{{S}}depuis-geneve/">Depuis Genève</a></li></ul></div>
 <div><ul><li><a href="{{S}}vivre-ici/">Vivre ici</a></li><li><a href="{{S}}business/">Business</a></li><li><a href="{{S}}agences/">Agences de voyage</a></li></ul></div>
-<div class="src"><span>Photos du domaine public. Trains : SNCF. Météo : MET Norway.</span><a href="mailto:contact@visitplaine.fr">Nous écrire</a><a href="{{S}}mentions-legales/">Mentions légales</a><a href="{{S}}confidentialite/">Confidentialité</a><a href="{{S}}photos-et-licences/">Photos et licences</a></div></footer>
+<div class="src"><span>Photos : Visit Plaine et domaine public. Trains : SNCF.</span><a href="mailto:contact@visitplaine.fr">Nous écrire</a><a href="{{S}}mentions-legales/">Mentions légales</a><a href="{{S}}confidentialite/">Confidentialité</a><a href="{{S}}photos-et-licences/">Photos et licences</a></div></footer>
 <nav class="bas3" aria-label="Les trois parties"><a href="#haut" aria-current="page">Visiter</a><a href="{{S}}vivre-ici/">Vivre ici</a><a href="{{S}}business/">Business</a></nav>
 <script>const TR={{TRAINS}},IMG={{IMGS}},S='{{S}}';
 {{JS}}</script></body></html>
