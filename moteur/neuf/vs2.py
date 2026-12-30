@@ -3,6 +3,7 @@
 # vs/page.html et vs/app.js sont écrits en français ; vs/html.txt (fr|en|zh) et vs/js.txt (blocs) donnent les deux autres langues. Un texte oublié arrête la fabrication.
 import re,json,os
 from fab import im,OIS,dossier
+import utile as UT
 ICI=os.path.dirname(os.path.abspath(__file__));SITE=os.path.dirname(os.path.dirname(ICI));r=lambda f:open(ICI+'/vs/'+f,encoding='utf-8').read()
 ic=lambda p:f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'
 BAS=ic('M6 9.500L12 15.500L18 9.500');DR=ic('M9.500 6L15.500 12L9.500 18')
@@ -11,6 +12,7 @@ L=[('perouges','Pérouges','perouges-lierre','37 min','50% 60%'),('ambronay','Am
 COT=dict(perouges='g',ambronay='g',allymes='d',albarine='g',confluence='d',bugey='d')
 E=[('voir','Vieilles pierres','portail'),('albarine','Au bord de l’eau','pont'),('balades','Marcher, pédaler','leyment-bois'),('perouges','À goûter','galette')]
 JO=[('depuis-lyon','Pérouges','Une demi-journée, en train','place','40% 60%'),('meximieux-1944','Meximieux 1944','Une heure, à pied dans la ville','plaque-merci','50% 50%'),('un-week-end','Un week-end à la française','Deux jours, en train','perouges-soir','50% 60%')]
+JO_FR=[('meximieux-1944','Meximieux 1944','Une heure, à pied dans la ville','plaque-merci','50% 50%'),('balades','Cinq balades','De 1,2 à 9 km','leyment-bois','50% 60%'),('voir','Onze lieux, avec l’utile','Horaires, parking, toilettes','allymes-mur','50% 50%')]
 ob=lambda k,o,sz,alt='':im(k,alt,sz,True,f' style="object-position:{o}"')
 def corps(H,i):
   def lieu(k,n,p,x,o):return f'<a class="v l-{k}" data-k="{k}" href="/fr/{k}/"><div class="im">{ob(p,o,"(max-width:700px) 50vw, 33vw")}</div><h3 lang="fr">{n}</h3><p>{x}</p></a>'
@@ -23,7 +25,7 @@ def corps(H,i):
   FRANCE=f'<svg viewBox="2 0 146 124" role="img" aria-label="La Plaine de l’Ain sur la carte de France, à l’est, entre Lyon et Genève">{pth}<circle class="v" cx="64" cy="29.300" r="1.300"/><text x="60.500" y="31.200" text-anchor="end">Paris</text><circle class="v" cx="84.500" cy="66.500" r="1.300"/><text x="81.500" y="68.600" text-anchor="end">Lyon</text><circle class="v" cx="95.300" cy="61.200" r="1.300"/><text x="98.500" y="60">Genève</text><circle class="nous" cx="89.500" cy="64.300" r="2.900"/><path class="ln" d="M91.300 67.200L97 75.500"/><text x="97.500" y="80.500">Pérouges</text></svg>'
   V=dict(TUILES=''.join(f'<a class="tu" href="/fr/{k}/"><div class="im">{ob(p,o,"200px")}</div><span lang="fr">{n}</span></a>' for k,n,p,x,o in L),
     ENVIES=''.join(f'<a class="tu" href="/fr/{u}/"><div class="im">{im(p,"","240px")}</div><span>{n}</span></a>' for u,n,p in E),
-    LIEUX=c[0]+carte+''.join(c[1:]),IDEES=''.join(f'<a class="v" href="/fr/{u}/"><div class="im">{ob(p,o,"(max-width:700px) 40vw, 33vw")}</div><div><h3>{n}</h3><p>{x}</p></div></a>' for u,n,x,p,o in JO),FRANCE=FRANCE,BAS=BAS,DR=DR,LOUPE=LOUPE,OIS=OIS,S='/fr/')
+    LIEUX=c[0]+carte+''.join(c[1:]),PLANIF='<section class="s pj_" id="journee"><h2>Que faire de votre journée ?</h2>'+UT.bloc_journee(i)[0]+'</section>',JOURS='<section class="s" id="jours"><h2>'+'Et aussi'+'</h2><div class="idees">'+''.join(f'<a class="v" href="/fr/{u}/"><div class="im">{ob(p,o,"(max-width:700px) 40vw, 33vw")}</div><div><h3>{n}</h3><p>{x}</p></div></a>' for u,n,x,p,o in JO_FR)+'</div></section>',FRANCE=FRANCE,BAS=BAS,DR=DR,LOUPE=LOUPE,OIS=OIS,S='/fr/')
   h=r('page.html');h=h[h.index('<body>')+6:h.index('<script>')]
   h=re.sub(r'\{\{I:(\w+)\|([^}]*)\}\}',lambda m:im(m[1],m[2],'max(100vw,140vh)' if m[1]=='ruelle' else '(max-width:900px) 100vw,50vw',m[1]!='ruelle'),h)
   for k,v in V.items():h=h.replace('{{'+k+'}}',v)
@@ -81,6 +83,6 @@ def tout(H,vers,trajets):
       f=vers(i);h=re.sub(r'href="(/fr/[^"]*)"',lambda m:f'href="{f(m[1])}"',traduit(h.replace('@@LG@@','<!--LG-->'),i)).replace('<!--LG-->','@@LG@@')
     h=h.replace('@@LG@@',langues(i));n='visiter'+('' if i==0 else '-'+l)
     open(A+n+'.js','w').write(f"const S='/{l}/';\n"+script(i))
-    O[i,'accueil']=dict(t=T[i],d=D[i],c=h,at='',ph='ruelle',ld=None,css='visiter',sc=('visiter-trains',n))
+    O[i,'accueil']=dict(t=T[i],d=D[i],c=h+UT.bloc_journee(i)[1],at='',ph='ruelle',ld=None,css='visiter',sc=('visiter-trains',n))
   return O
 def css():return r('style.css')

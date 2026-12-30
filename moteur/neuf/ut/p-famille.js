@@ -1,0 +1,2 @@
+const A=lieux($('.fa_'),V.enfance,{genres:[['','Tout'],['creche','Crèches'],['ecole','Écoles'],['college','Collèges'],['lycee','Lycées'],['centre','Centre de loisirs']],max:10,titre:(L)=>MOI?'Les plus proches '+de(MOI):L.length+' adresses'});
+const z=$('.cs_'),s=choix('csc','Choisir ma commune',()=>{va();document.dispatchEvent(new Event('commune'))});$('.cs0').append(s);function va(){z.textContent=MOI?V.secteur[MOI]:'Choisissez votre commune.';s.value=MOI||''}document.addEventListener('commune',va);va();

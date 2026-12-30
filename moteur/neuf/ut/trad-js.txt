@@ -1,0 +1,77 @@
+toLocaleDateString('fr-FR',o).replace(/(^| )1 (?=[a-zé])/,'$11er ')
+---
+toLocaleDateString('en-GB',o)
+---
+toLocaleDateString('zh-CN',o)
+===
+hh=x=>x==24||x==0?'minuit':Math.floor(x)+NB+'h'+(x%1?NB+Z2(Math.round(x%1*60)):''),pg=x=>x[0]==0&&x[1]==24?'jour et nuit':hh(x[0])+' à '+hh(x[1])
+---
+hh=x=>Math.floor(x)+':'+Z2(Math.round(x%1*60)),pg=x=>x[0]==0&&x[1]==24?'day and night':hh(x[0])+' to '+hh(x[1])
+---
+hh=x=>Math.floor(x)+':'+Z2(Math.round(x%1*60)),pg=x=>x[0]==0&&x[1]==24?'全天':hh(x[0])+' 至 '+hh(x[1])
+===
+x.toFixed(2).replace('.',',').replace(',00','')+NB+'€'
+---
+'€'+x.toFixed(2).replace('.00','')
+---
+x.toFixed(2).replace('.00','')+NB+'欧元'
+===
+(j.k?'Samedi '+dt(D_,{day:'numeric',month:'long'})+' et dimanche '+dt(plus(new Date(D_+'T12:00'),1),{day:'numeric',month:'long'}):Maj(dt(s,{weekday:'long',day:'numeric',month:'long'})))+'. '+(m=='train'?eu_(eu)+(eu>19.3?' avec le train et le musée':' de train, aller et retour')+', '+String((w/1000).toFixed(1)).replace('.',',')+NB+'km à pied.':(eu?eu_(eu)+' d’entrée par adulte. ':'Entrées gratuites. ')+'Essence, péage et parking en plus.')
+---
+(j.k?'Saturday '+dt(D_,{day:'numeric',month:'long'})+' and Sunday '+dt(plus(new Date(D_+'T12:00'),1),{day:'numeric',month:'long'}):Maj(dt(s,{weekday:'long',day:'numeric',month:'long'})))+'. '+(m=='train'?eu_(eu)+(eu>19.3?' for the train and the museum':' for the return train')+', '+(w/1000).toFixed(1)+NB+'km on foot.':(eu?eu_(eu)+' entry per adult. ':'Free entry. ')+'Fuel, tolls and parking are extra.')
+---
+(j.k?dt(D_,{day:'numeric',month:'long'})+'（周六）至 '+dt(plus(new Date(D_+'T12:00'),1),{day:'numeric',month:'long'})+'（周日）':dt(s,{weekday:'long',day:'numeric',month:'long'}))+'。'+(m=='train'?(eu>19.3?'火车与博物馆共 ':'往返火车票 ')+eu_(eu)+'，步行 '+(w/1000).toFixed(1)+NB+'公里。':(eu?'门票每位成人 '+eu_(eu)+'。':'景点免费。')+'油费、过路费与停车费另计。')
+===
+'Arrivée à Meximieux-Pérouges à '+f(mn(y.deb[1]))+'.'
+---
+'Arrives at Meximieux-Pérouges at '+f(mn(y.deb[1]))+'.'
+---
+f(mn(y.deb[1]))+' 到达 Meximieux-Pérouges。'
+===
+'Départ de Lyon à '+f(typeof (j.part||j.k[0][2])=='number'?(j.part||j.k[0][2]):0)
+---
+'Leave Lyon at '+f(typeof (j.part||j.k[0][2])=='number'?(j.part||j.k[0][2]):0)
+---
+f(typeof (j.part||j.k[0][2])=='number'?(j.part||j.k[0][2]):0)+' 从里昂出发'
+===
+'Quittez les lieux à '+f(y.quit)+'. Arrivée à '+f(mn(y.ret[1]))+'. Dernier train : '+f(mn(y.der[0]))+'.'
+---
+'Start walking back at '+f(y.quit)+'. Arrives at '+f(mn(y.ret[1]))+'. Last train: '+f(mn(y.der[0]))+'.'
+---
+'请于 '+f(y.quit)+' 动身。'+f(mn(y.ret[1]))+' 到达。末班车：'+f(mn(y.der[0]))+'。'
+===
+'Retour à Lyon vers '+f(Math.round(y.lyon/10)*10)
+---
+'Back in Lyon around '+f(Math.round(y.lyon/10)*10)
+---
+'约 '+f(Math.round(y.lyon/10)*10)+' 回到里昂'
+===
+(o.g[0]=='p'?o.g[1]+NB+'min à pied. ':'Environ '+Math.ceil(o.g[1]/5)*5+NB+'min en voiture. ')
+---
+(o.g[0]=='p'?o.g[1]+NB+'min on foot. ':'About '+Math.ceil(o.g[1]/5)*5+NB+'min by car. ')
+---
+(o.g[0]=='p'?'步行 '+o.g[1]+NB+'分钟。':'驾车约 '+Math.ceil(o.g[1]/5)*5+NB+'分钟。')
+===
+o.g[0]=='p'?o.g[1]+NB+'min à pied':'Environ '+Math.ceil(o.g[1]/5)*5+NB+'min en voiture'
+---
+o.g[0]=='p'?o.g[1]+NB+'min on foot':'About '+Math.ceil(o.g[1]/5)*5+NB+'min by car'
+---
+o.g[0]=='p'?'步行 '+o.g[1]+NB+'分钟':'驾车约 '+Math.ceil(o.g[1]/5)*5+NB+'分钟'
+===
+sous:x=>x.s+'. '+x.c
+---
+sous:x=>x.s+'. '+x.c
+---
+sous:x=>x.s+'。'+x.c
+===
+tel=t=>'tel:'+t.replace(/[^\d+]/g,'')
+---
+tel=t=>'tel:'+t.replace(/[^\d+]/g,'').replace(/^0/,'+33')
+---
+tel=t=>'tel:'+t.replace(/[^\d+]/g,'').replace(/^0/,'+33')
+===
+'tel:'+tl.replace(/[^\d+]/g,'')
+---
+'tel:'+tl.replace(/[^\d+]/g,'').replace(/^0/,'+33')
+---
+'tel:'+tl.replace(/[^\d+]/g,'').replace(/^0/,'+33')

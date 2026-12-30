@@ -26,7 +26,7 @@ X=dict(
  taxi=('Taxi jusqu’à l’arrivée','Taxi to the door','乘出租车抵达'),
  taxin=('Réservez-le avant de partir et demandez le prix.','Book it before you leave, and ask for the price.','请提前预约并询问价格。'),
  la=('Vous y êtes','You are there','到达'),lan=('La gare est dans le village, au milieu des étangs.','The station is in the village, among the ponds.','车站就在镇上，四周是池塘。'),
- soir=('Pour rentrer le soir à {}, prenez le train de {} au plus tard.','To get back to {} in the evening, take the {} train at the latest.','当晚返回{}，最晚请乘 {} 的火车。'),
+ soir=('Le soir, le dernier train utile pour {} part en général à {}. Certains jours, il est plus tôt.','In the evening, the last useful train to {} usually leaves at {}. On some days it is earlier.','晚上返回{}的末班车通常为 {}，部分日期会更早。'),
  buy=('Billet sur {}','Ticket on {}','在 {} 购票'),
  carp=('Sans trafic. Le prix de la location dépend du loueur et de la date.','Without traffic. Rental prices depend on the company and the date.','按不堵车计算。租车价格因公司和日期而异。'),carl=('Sans trafic.','Without traffic.','按不堵车计算。'),
  iti=('Ouvrir l’itinéraire','Open the route','打开导航'),loc=('Louer à l’aéroport','Rent at the airport','在机场租车'),

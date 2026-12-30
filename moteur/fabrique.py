@@ -26,7 +26,8 @@ NEUVES='--neuves' in sys.argv
 if NEUVES:
   import semaine as SEM;SLUG['weekend']=('un-week-end','french-weekend','french-weekend');NOM['weekend']=SEM.WN;SLUG['phone']=('votre-telephone','your-phone','your-phone');NOM['phone']=SEM.PN
   import balades as BAL;SLUG['balades']=('balades','walks','walks');NOM['balades']=BAL.N
-  import vi2 as VI2,vs2 as VS2,bu2 as BU2,cad2 as CAD2
+  import vi2 as VI2,vs2 as VS2,bu2 as BU2,cad2 as CAD2,utile as UT
+  for _k,_n in(('dechets','Bacs et déchèteries'),('loisirs','Piscine, cinéma, livres'),('famille','Crèches et écoles'),('transports','Sans voiture'),('seminaires','Séminaires')):FR[_k]=('business/seminaires' if _k=='seminaires' else 'vivre-ici/'+_k,_n);SLUG[_k]=(FR[_k][0],)*3;NOM[_k]=(_n,)*3
   for _n in VI2.NOMS:FR['c:'+VI2.slug(_n)]=('vivre-ici/communes/'+VI2.slug(_n),_n);SLUG['c:'+VI2.slug(_n)]=('vivre-ici/communes/'+VI2.slug(_n),)*3;NOM['c:'+VI2.slug(_n)]=(_n,)*3
 ENTIER={}  # pages au dessin complet : elles apportent leur en-tête et leur pied
 R=os.path.dirname(ICI);URL='https://visitplaine.fr';PUBLIC='--public' in sys.argv;OUVERT=True  # Google peut afficher le site depuis le 29/12/2026
@@ -121,14 +122,14 @@ def monde(i,k):
   if i:return 'v'
   if NEUVES and k=='tournages':return 'b'
   if NEUVES and k=='agenda':return 'v'  # l'agenda est le même pour tous : il reste dans Visiter, comme en anglais et en chinois
-  if k in('agenda','vivre','marches','commune','sante','demarches') or k[:2]=='c:':return 'i'
-  if k in('business','parc','actus','entreprises','installer','rencontres') or k[:2]=='e:':return 'b'
+  if k in('agenda','vivre','marches','commune','sante','demarches','dechets','loisirs','famille','transports') or k[:2]=='c:':return 'i'
+  if k in('business','seminaires','parc','actus','entreprises','installer','rencontres') or k[:2]=='e:':return 'b'
   return 'v'
 _o=lambda t,x,u,n:f'<div class="ouv"><dt>{t}</dt><dd>{x} <a href="{u}" target="_blank" rel="noopener">{n}</a></dd></div>'
 # horaires lus sur allymes.net et ambronay.org le 30 décembre 2026
 OUV=dict(allymes=(_o('Ouvert','L’après-midi dès 13 h 30, pas tous les jours l’hiver. 7 €.','https://allymes.net/a-visiter/horaires/','Voir les jours'),_o('Open','Afternoons from 1:30 pm, not every day in winter. €7.','https://allymes.net/a-visiter/horaires/','See the days (in French)'),_o('开放时间','下午 13:30 起开放，冬季并非每天开放。7 欧元。','https://allymes.net/a-visiter/horaires/','查看开放日（法语）')),
  ambronay=(_o('Ouvert','De 9 h à 16 h l’hiver, de 9 h à 18 h l’été. Gratuit.','https://www.ambronay.org/','Vérifier'),_o('Open','9 am to 4 pm in winter, 9 am to 6 pm in summer. Free.','https://www.ambronay.org/','Check first (in French)'),_o('开放时间','冬季 9:00 至 16:00，夏季 9:00 至 18:00。免费。','https://www.ambronay.org/','行前确认（法语）')))
-ouv=lambda i,k:OUV[k][i] if NEUVES and k in OUV else ''
+ouv=lambda i,k:OUV[k][i] if k in OUV and not NEUVES else ''
 def lien(i,k):
   if NEUVES and k=='commune':return '/fr/vivre-ici/#commune'
   if k=='accueil' or (i and k in FR):return f'/{L[i]}/'
@@ -174,6 +175,7 @@ def dater(ch,x):
   # la date donnée à Google ne bouge que si le texte de la page a changé
   e=hashlib.md5(re.sub(r'\s+',' ',x).encode()).hexdigest()[:10]
   if DATES.get(ch,[''])[0]!=e:DATES[ch]=[e,D.date.today().isoformat()]
+if NEUVES:UT.TD.VERS=vers;UT.TD.PROPRE=set(VI2.NOMS)|{'Pérouges','Montagnieu, Saint-Sorlin'};UT.B53=UT.base53(json.loads((lambda x:x[x.index('=')+1:].rstrip().rstrip(';'))(open(R+'/accueil/vivre-data.js').read())))
 if NEUVES:
   ENTIER.update(VS2.tout([ACC[0]['c'],accueil(1)['c'],accueil(2)['c']],vers,json.load(open(R+'/accueil/trains.json'))));open(R+'/accueil/visiter.css','w').write(POL+VS2.css())
   ENTIER.update(BU2.tout(ACC[2]['c'],json.loads(ACC[2]['data'].replace('<\\/','</')),json.load(open(R+'/accueil/trains.json'))));open(R+'/accueil/business.css','w').write(POL+BU2.css())
@@ -186,7 +188,7 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   T_,P_=habille(i,k,mo,not neuf);TITRES.append((i,k,brut(titre).split(' | ')[0],ch,brut(desc)))
   ent=ENTIER.get((i,k)) or (ENTIER.get(k) if i==0 else None)
   if ent:titre,desc,corps,photo,ld=ent['t'],ent['d'],ent['c'],ent['ph'] if os.path.exists(f"{R}/medias/partage-{ent['ph']}.jpg") else photo,ent['ld'] or ld;TITRES[-1]=(i,k,titre,ch,desc)
-  sur=corps.lstrip().startswith('<section class="film')
+  sur=corps.lstrip().startswith('<section class="film') or 'class="tetiere"' in corps
   SC_=f'<script>const D={neuf["data"]};</script><script src="/accueil/c.js?v={VER}"></script><script src="/accueil/{neuf["js"][:-3]}.js?v={VER}"></script>' if neuf else f'<script src="/accueil/cadre.js?v={VER}"></script>'
   J=[{'@context':'https://schema.org','@type':'WebSite','name':'Visit Plaine','url':URL+'/','inLanguage':list(L)}]+(ld if isinstance(ld,list) else [ld] if ld else [])
   if k!='accueil':
@@ -227,6 +229,7 @@ def parcours(i):
     o+=f'<h2 class="tit p">{x}</h2>'+mos(q,'min(44vw,580px)')
   return o
 SUITE=dict(perouges=('porte','venelle','place','perouges-aubepin','jardin','perouges-noel','toits'),ambronay=('abbatiale','archives','portail','escalier','archives2'),allymes=('allymes-vue','tour','cour','neige','puits'),albarine=('brume','eau','pont','rambert','fromagerie','vallee','abbaye'),confluence=('fresque','bois','choeur'),bugey=('villebois-plage','sault-rhone','serrieres-rhone'),chazey=('chazey-riviere','mollon-eau'),dombes=())
+COURT=dict(perouges=('venelle','jardin','perouges-noel'),ambronay=('abbatiale','portail','escalier'),allymes=('allymes-vue','tour','neige'),albarine=('brume','pont','fromagerie')) if NEUVES else {}
 DUO=dict(ambronay=('galerie','nef'),chazey=('chazey-etang','chazey-chateau'),allymes=('allymes-montee','allymes-mur'),bugey=('cerdon','vignes'),albarine=('charabotte','passerelle'),confluence=('fleurs','clocher'),dombes=('etangd','ciel-etangs'))
 VOIX={k:(ph_,s,u) for k,_,ph_,s,u in SORT.AUD}
 def fin(i,h,a):return f'<section class="fin"><h2>{h}</h2>{a}</section>'
@@ -245,19 +248,23 @@ for i in range(3):
   page(i,'accueil','Visit Plaine, '+q3('le guide de la Plaine de l’Ain','a guide to the Plaine de l’Ain, France','法国安省平原指南'),m('desc'),c,'perouges',ld={'@context':'https://schema.org','@type':'TouristDestination','name':'Plaine de l’Ain','description':m('dit'),'url':URL+lien(i,'accueil'),'includesAttraction':[{'@type':'TouristAttraction','name':LIEUX[q]['nom'],'url':URL+lien(i,q)} for q in K]})
   c=film('riviere',n('voir'),m('dit'),True).replace('class="film"','class="film court"',1)+mos(lieu(i,'perouges','P',(7,1),n='toits')+lieu(i,'ambronay','',(5,1))+lieu(i,'allymes','',(5,1),n='cour')+lieu(i,'albarine','P',(7,1),n='eau')+lieu(i,'chazey','P',(12,1))+lieu(i,'bugey','',(4,1),n='vignes')+lieu(i,'confluence','',(4,1),n='choeur')+lieu(i,'dombes','P',(4,1)))
   c+=mos(t(i,'portail',HT['t'][i],q3('Douze siècles, en onze récits.','Twelve centuries, in eleven stories.','十二个世纪，十一个故事。'),lien(i,'histoire'),'P',(6,1))+t(i,'fresque',SORT.X['aud'][i],SORT.X['audp'][i],lien(i,'agenda'),'P',(6,1)))+(VS2.carte([ACC[0]['c']],i,vers(i)) if NEUVES else '')+('' if NEUVES else ciel(ITI['fait'][i]+('' if i==2 else '.'),dict(ambronay='Ambronay',perouges='Pérouges',chazey='Chazey-sur-Ain',allymes='Les Allymes',confluence='La confluence',bugey='Le Bugey'),lien,i))
-  page(i,'voir',q3('Que voir dans la Plaine de l’Ain','What to see in the Plaine de l’Ain','法国安省平原景点'),m('dit'),c,'cloitre')
+  if NEUVES:page(i,'voir',q3('Où aller dans la Plaine de l’Ain : onze lieux, avec l’utile','Where to go in the Plaine de l’Ain, near Lyon: eleven places','法国安省平原去哪里：十一处景点与实用信息'),q3('Pérouges, Ambronay, les Allymes, l’Albarine et sept autres lieux : horaires, prix, parking, toilettes, avec ou sans voiture.','Pérouges, Ambronay, Les Allymes, the Albarine and seven more places: opening times, prices, parking, toilets, with or without a car.','佩鲁日、Ambronay、Les Allymes、Albarine 河谷等十一处景点：开放时间、价格、停车、卫生间，自驾或不开车。'),UT.voir(i),'perouges')
+  else:page(i,'voir',q3('Que voir dans la Plaine de l’Ain','What to see in the Plaine de l’Ain','法国安省平原景点'),m('dit'),c,'cloitre')
   page(i,'histoire',HT['titre'][i],HT['p'][i],haut(i,'abbatiale',HT['t'][i],q3('Douze siècles, de l’abbaye d’Ambronay à la bataille de Meximieux.','Twelve centuries, from Ambronay abbey to the battle of Meximieux.','十二个世纪，从昂布罗奈修道院到梅克西米约之战。'))+recits(i,img,lien,LIEUX),'abbatiale')
   page(i,'m44',M44.TITRE[i],M44.DESC[i],M44.page(i,SOURCES),'meximieux-ville')
   if NEUVES:page(i,'weekend',SEM.WT[i],SEM.WD[i],SEM.weekend(i,boite,lien(i,'venir')),'perouges-soir');page(i,'phone',SEM.PT[i],SEM.PD[i],SEM.phone(i),'pont');page(i,'balades',BAL.T[i],BAL.D[i],BAL.page(i,lien),'blyes-pont')
-  page(i,'itineraires',q3('Itinéraires d’un à trois jours dans la Plaine de l’Ain','One to three days in the Plaine de l’Ain, near Lyon','法国安省平原一至三日行程'),ITI['p'][i],haut(i,'abbaye' if NEUVES else 'route2',ITI['t'][i],q3('Des trajets courts. Suivez-les, ou coupez dedans.','Short drives. Follow them, or cut them down.','短途路线，可照走，也可删减。'))+parcours(i)+fin(i,TRAJ.X['t'][i],boite(lien(i,'venir'),n('venir'))),'route2')
-  page(i,'agenda',q3('Sorties dans la Plaine de l’Ain','What’s on in the Plaine de l’Ain','法国安省平原活动'),q3('Fêtes, expositions, visites et sorties dans la Plaine de l’Ain.','Events, exhibitions, visits and days out in the Plaine de l’Ain.','法国安省平原的节庆、展览与活动。'),(haut(i,'galerie',q3('Agenda','What’s on','近期活动'),q3('Fêtes, expositions, visites, commune par commune.','Events, exhibitions and visits, town by town.','节庆、展览与参观。')) if NEUVES else f'<h1 class="tit" style="padding-top:clamp(36px,4vw,60px)">{q3("Agenda","What’s on","近期活动")}</h1>')+SORT.tuiles(i,date)+SORT.ecoute(i)+f'<p class="src" style="padding:24px var(--m) 48px">{SORT.X["src"][i]}</p>','galerie',ld=SORT.schema(i,URL))
+  if NEUVES:page(i,'itineraires',q3('Que faire en une journée à Pérouges et dans la Plaine de l’Ain','A day trip to Pérouges from Lyon: half a day, a day or a weekend','佩鲁日与法国安省平原：半日、一日与周末行程'),q3('Une demi-journée, une journée ou un week-end, en train ou en voiture : les heures, les adresses, le plan et le train du retour.','Half a day, a day or a weekend, by train or by car: the times, the addresses, the map and the train back.','半天、一天或周末，乘火车或自驾：时刻、地址、地图与回程火车。'),UT.itineraires(i),'colline')
+  else:page(i,'itineraires',q3('Itinéraires d’un à trois jours dans la Plaine de l’Ain','One to three days in the Plaine de l’Ain, near Lyon','法国安省平原一至三日行程'),ITI['p'][i],haut(i,'abbaye' if NEUVES else 'route2',ITI['t'][i],q3('Des trajets courts. Suivez-les, ou coupez dedans.','Short drives. Follow them, or cut them down.','短途路线，可照走，也可删减。'))+parcours(i)+fin(i,TRAJ.X['t'][i],boite(lien(i,'venir'),n('venir'))),'route2')
+  if NEUVES:page(i,'agenda',q3('Agenda de la Plaine de l’Ain : sorties, concerts, fêtes, brocantes','What’s on in the Plaine de l’Ain: concerts, festivals, markets','法国安省平原活动：音乐会、节庆与集市'),q3('Que faire aujourd’hui, ce week-end ou cet été dans la Plaine de l’Ain : plus de 150 dates, commune par commune, avec l’heure, le lieu et le prix.','What to do today, this weekend or this summer in the Plaine de l’Ain: over 150 dates, town by town, with the time, the place and the price.','今天、本周末或今年夏天在安省平原做什么：150 多个活动，附时间、地点与价格。'),UT.agenda(i),'galerie')
+  else:page(i,'agenda',q3('Sorties dans la Plaine de l’Ain','What’s on in the Plaine de l’Ain','法国安省平原活动'),q3('Fêtes, expositions, visites et sorties dans la Plaine de l’Ain.','Events, exhibitions, visits and days out in the Plaine de l’Ain.','法国安省平原的节庆、展览与活动。'),(haut(i,'galerie',q3('Agenda','What’s on','近期活动'),q3('Fêtes, expositions, visites, commune par commune.','Events, exhibitions and visits, town by town.','节庆、展览与参观。')) if NEUVES else f'<h1 class="tit" style="padding-top:clamp(36px,4vw,60px)">{q3("Agenda","What’s on","近期活动")}</h1>')+SORT.tuiles(i,date)+SORT.ecoute(i)+f'<p class="src" style="padding:24px var(--m) 48px">{SORT.X["src"][i]}</p>','galerie',ld=SORT.schema(i,URL))
   for k,x,f_,a in(('manger','table','tarte','table'),('dormir','nuit','ruelle3','nuit')):
     page(i,k,(q3('Où manger dans la Plaine de l’Ain','Where to eat in the Plaine de l’Ain','法国安省平原美食'),q3('Où dormir dans la Plaine de l’Ain','Where to stay in the Plaine de l’Ain','法国安省平原住宿'))[k=='dormir'],AT[a],haut(i,f_,m(a),AT[a])+f'<section class="sec">{adresses(i,x)}<p style="margin-top:20px"><a class="plus" href="{lien(i,"selection")}">{m("comment")}</a></p></section>',f_)
   v=VENIR;page(i,'venir',q3('Venir dans la Plaine de l’Ain depuis Lyon et Genève','Getting to the Plaine de l’Ain from Lyon and Geneva','从里昂和日内瓦前往法国安省平原'),v['p'][i],haut(i,'toits' if NEUVES else 'route',v['t'][i],q3('À une demi-heure de Lyon, à une heure et demie de Genève.','Half an hour from Lyon, an hour and a half from Geneva.','距里昂半小时，距日内瓦一个半小时。'))+TRAJ.outil(i,LIEUX,img,duree,open(ICI+'/trajet.js').read())+f'<section class="sec pale deux"><div><h2>{v["route"][i][0]}</h2><p class="src">{v["route"][i][1]}</p></div><div><table><thead><tr><th>{v["h"][i]}</th><th>{v["x"][i]}</th><th>{v["y"][i]}</th></tr></thead><tbody>'+''.join(f'<tr><td><a href="{lien(i,q)}" lang="fr">{LIEUX[q]["nom"]}</a></td>'+''.join(f'<td>{duree(i)(x)}</td>' for x in LIEUX[q]['route'])+'</tr>' for q in K)+'</tbody></table></div></section>'+mos(t(i,'colline',n('lyon'),q3('Une journée en train.','A day out by train.','火车一日游。'),lien(i,'lyon'),'P',(6,1))+t(i,'archives2',n('geneve'),q3('En voiture, avec une étape.','By car, with a stop.','驾车，中途停留。'),lien(i,'geneve'),'P',(6,1)),'min(40vw,480px)'),'route')
-  page(i,'entreprises',PORTES.E_['titre'][i],PORTES.E_['p'][i],PORTES.entreprises(i,lien),'ciel-parc')
+  if NEUVES and i==0:page(0,'entreprises','Les entreprises de la Plaine de l’Ain, commune par commune','Qui fabrique, construit, transporte : les entreprises de dix salariés et plus de la Plaine de l’Ain, sur une carte.',UT.boites(),'ciel-lagnieu')
+  else:page(i,'entreprises',PORTES.E_['titre'][i],PORTES.E_['p'][i],PORTES.entreprises(i,lien),'ciel-parc')
   for q,f in PORTES.F.items():page(i,'e:'+q,('AIA d’Ambérieu-en-Bugey : avions militaires','AIA Ambérieu, France: military aircraft repair','AIA Ambérieu-en-Bugey：军用航空维修')[i] if q=='aia' else (f"{f['nom']} à {f['ville']} : {f['metier'][0][0].lower()+f['metier'][0][1:]}",f"{f['nom']}, {f['ville']}, France: {f['metier'][1][0].lower()+f['metier'][1][1:]}",f"{f['nom']}，{f['ville']}：{f['metier'][2]}")[i],f['phrase'][i]+('' if i==2 else ' ')+f['t'][1][i],PORTES.fiche(i,q,lien),PORTES.vue(q))
   page(i,'agences',q3('Agences de voyage : la Plaine de l’Ain','For travel agencies: the Plaine de l’Ain, France','旅行社合作：法国安省平原'),m('agP'),haut(i,'glycine',m('agT'),m('agP'))+f'<section class="duo">{img("jardin","(max-width:900px) 100vw,50vw",False,leg("jardin",i))}<div><h2>{m("f4")}</h2><p class="src"><a href="mailto:{W}">{W}</a></p><div style="margin-top:22px">{form(i)}</div></div></section>'+mos(lieu(i,'perouges','P',(6,1),n='place')+lieu(i,'ambronay','P',(6,1),n='cloitre2')+lieu(i,'albarine','',(4,1),n='pont')+lieu(i,'allymes','',(4,1))+t(i,'galette',m('table'),q3('La galette de Pérouges, faite ici depuis 1912.','The Pérouges galette, made here since 1912.','佩鲁日糖饼，自 1912 年起制作。'),lien(i,'perouges'),'P',(4,1)),'min(40vw,540px)'),'glycine')
-  page(i,'tournages',TOURN.X['titre'][i],TOURN.X['desc'][i],TOURN.tournages(i,lien,LIEUX,FILMS),'cour' if NEUVES else 'ruelle')
+  page(i,'tournages',TOURN.X['titre'][i],TOURN.X['desc'][i],(lambda x:x if not NEUVES else x[:x.index('<h2 class="tit">')]+UT.decors(i)+x[x.index('<section class="sec"><h2',x.index('<h2 class="tit">')):])(TOURN.tournages(i,lien,LIEUX,FILMS)),'cour' if NEUVES else 'ruelle')
   for q in('lyon','geneve'):
     t_,d_,_,_=DEP.textes(i,q,LIEUX,duree);page(i,q,t_,d_,DEP.depuis(i,q,LIEUX,duree,lien),'colline')
   s=SEL;page(i,'selection',q3('Comment on choisit nos adresses','How we choose our addresses','我们如何挑选推荐'),s['p'][i],haut(i,'fromagerie',s['t'][i],s['p'][i])+'<section class="sec"><div class="liste regles">'+''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in s['r'][i])+'</div></section>'+fin(i,s['e'][i],boite('mailto:'+W,m('f4'))),'fromagerie')
@@ -277,13 +284,14 @@ for i in range(3):
     d=LIEUX[k];A=DUO.get(k)
     ld=lambda de:{'@context':'https://schema.org','@type':'TouristAttraction','name':d['nom'],'description':brut(de),'url':URL+lien(i,k),'image':f'{URL}/medias/{d["ph"]}-1920.webp','geo':{'@type':'GeoCoordinates','latitude':PTS[k][1],'longitude':PTS[k][0]},'address':{'@type':'PostalAddress','addressLocality':COM_[k],'addressRegion':'Ain','addressCountry':'FR'}}
     if k=='perouges':
-      p=VIEUX.PER[L[i]];c=haut(i,'perouges',q3('Pérouges','Pérouges','佩鲁日 Pérouges'),p['sous'],' lang="fr"' if i<2 else '')+duo(i,'tilleul',p['a'],p['ap'])+f'<section class="duo inv">{img("perouges-detour","(max-width:900px) 100vw,50vw",False,leg("perouges-detour",i))}<div><h2>{p["s"]}</h2><p>{p["sp"]}</p></div></section>'+duo(i,'galette',p['g'],p['gp'])+galerie(i,SUITE[k])+f'<section class="noms s"><h2>{p["f"]}</h2>'+''.join(f'<div><b lang="fr">{a}</b><span>{b}</span></div>' for a,b in FILMS)+f'<p style="margin-top:24px;color:var(--g)"><a class="plus" style="color:var(--n)" href="{lien(i,"tournages")}">{n("tournages")}</a></p></section>';x_,de=p['titre'],p['desc']
+      p=VIEUX.PER[L[i]];c=haut(i,'perouges',q3('Pérouges','Pérouges','佩鲁日 Pérouges'),p['sous'],' lang="fr"' if i<2 else '')+duo(i,'tilleul',p['a'],p['ap'])+f'<section class="duo inv">{img("perouges-detour","(max-width:900px) 100vw,50vw",False,leg("perouges-detour",i))}<div><h2>{p["s"]}</h2><p>{p["sp"]}</p></div></section>'+duo(i,'galette',p['g'],p['gp'])+galerie(i,COURT.get(k,SUITE[k]))+f'<section class="noms s"><h2>{p["f"]}</h2>'+''.join(f'<div><b lang="fr">{a}</b><span>{b}</span></div>' for a,b in FILMS)+f'<p style="margin-top:24px;color:var(--g)"><a class="plus" style="color:var(--n)" href="{lien(i,"tournages")}">{n("tournages")}</a></p></section>';x_,de=p['titre'],p['desc']
     else:
       c=haut(i,d['ph'],'昂布罗奈 Ambronay' if (i,k)==(2,'ambronay') else d['nom'],d['phrase'][i],' lang="fr"' if (i,k)!=(2,'ambronay') else '')
       if A[0]:c+=duo(i,A[0],*d['a'][i])+duo(i,A[1],*d['b'][i],True)
       else:c+=bleu2(i,(d['a'][i],d['b'][i]))
-      if SUITE[k]:c+=galerie(i,SUITE[k])
+      if SUITE[k]:c+=galerie(i,COURT.get(k,SUITE[k]))
       x_=d['nom']+', '+(d['sous'][i][0].lower()+d['sous'][i][1:] if i<2 else d['sous'][i]);de=d['phrase'][i]+('' if i==2 else ' ')+d['b' if k in('ambronay','bugey') else 'a'][i][1]
+    if NEUVES:c=c.replace('</section>','</section>'+UT.pratique(k,i),1)
     vx=dict(confluence='gourdans',bugey='sorlin').get(k,k)
     if vx in VOIX:c+=fin(i,q3('La visite audio','Audio tour','语音导览'),f'<p>{VOIX[vx][1][i]} {q3("L’écoute est gratuite.","The audio tour is free.","语音导览免费。")}</p>'+boite(SORT.B+VOIX[vx][2],q3('Écouter','Listen','收听')))
     c+=f'<section class="sec"><h2 style="margin-bottom:20px">{HT["t"][i]}</h2>{recits(i,img,lien,LIEUX,k)}</section>'
@@ -294,14 +302,21 @@ for i in range(3):
 z=lambda k,titre,desc,c,ph_:page(0,k,titre,desc,c,ph_)
 z('vivre','Vivre dans la Plaine de l’Ain : marchés, déchèteries, sorties','Ce qui est ouvert aujourd’hui dans la Plaine de l’Ain : marchés, déchèteries, mairies, sorties et dates utiles.',VIVRE.accueil(lien,date),'pont')
 for k in [x for x in ENTIER if isinstance(x,str) and x[:2]=='c:']:z(k,'','','',ENTIER[k]['ph'])
-z('marches','Les marchés de la Plaine de l’Ain, jour par jour','Tous les marchés de la semaine : Ambérieu, Lagnieu, Meximieux, Loyettes, Saint-Rambert et les autres, avec les horaires.',VIVRE.marches(lien),'rambert')
+z('marches','Les marchés de la Plaine de l’Ain, jour par jour','Quel marché aujourd’hui, à quelle heure, sur quelle place : les marchés de la Plaine de l’Ain, du plus proche au plus loin.',UT.marches() if NEUVES else VIVRE.marches(lien),'rambert')
+if NEUVES:
+  z('dechets','Poubelles et déchèteries, Plaine de l’Ain : jours et horaires 2027','Le jour de collecte des 53 communes, les horaires des sept déchèteries, où jeter quoi et comment inscrire sa plaque.',UT.dechets(),'place')
+  z('loisirs','Piscines, cinémas et bibliothèques de la Plaine de l’Ain','Ouvert ou fermé, prix et adresses : les piscines, les cinémas et les bibliothèques de la Plaine de l’Ain.',UT.loisirs(),'biblio')
+  z('famille','Crèches, écoles, collèges et lycées de la Plaine de l’Ain','Les écoles des 53 communes, les crèches, et votre collège de secteur.',UT.famille(),'leyment-bois')
+  z('transports','Trains, cars et minibus de la Plaine de l’Ain : les horaires','Les cars qui passent dans votre commune, les trains vers Lyon et le minibus Touquan, avec les prix.',UT.transports(),'argis')
 if not NEUVES:z('commune','Votre mairie : horaires et téléphone des 53 communes','Horaires, téléphone et vue du ciel de chacune des 53 communes de la Plaine de l’Ain.',VIVRE.communes(lien),'ciel-lagnieu')
-z('sante','Se soigner dans la Plaine de l’Ain : urgences et garde','Urgences d’Ambérieu, pharmacie de garde et numéros utiles dans la Plaine de l’Ain.',VIVRE.sante(lien),'passerelle')
-z('demarches','France Services dans la Plaine de l’Ain : adresses et horaires','Impôts, CAF, retraite, carte grise : où trouver une aide gratuite à Ambérieu, Meximieux, Saint-Rambert, Briord et Sault-Brénaz.',VIVRE.demarches(lien),'mairie')
+z('sante','Se soigner dans la Plaine de l’Ain : pharmacies, garde, urgences','Les pharmacies les plus proches, les maisons de santé, les laboratoires et la garde du soir dans la Plaine de l’Ain.',UT.sante() if NEUVES else VIVRE.sante(lien),'passerelle')
+z('demarches','Carte d’identité, passeport, carte grise : les démarches pas à pas','Les pièces à emporter, le prix, le délai et la mairie la plus proche, pour dix démarches dans la Plaine de l’Ain.',UT.demarches() if NEUVES else VIVRE.demarches(lien),'mairie')
 z('business','Business dans la Plaine de l’Ain','Les entreprises, les projets et les gens qui font travailler la Plaine de l’Ain.',AFF.accueil(lien),'ciel-parc')
-z('parc','Parc industriel de la Plaine de l’Ain : la carte des entreprises','Toutes les entreprises du parc industriel de Saint-Vulbas et Blyes sur une carte : métier, taille, année d’ouverture.',PARC.page(lien),'ciel-parc')
+ENTIER.pop('parc',None) if NEUVES else None
+z('parc','Parc industriel de la Plaine de l’Ain : la carte des entreprises','Le PIPA bâtiment par bâtiment : 244 établissements à Saint-Vulbas, Blyes et Sainte-Julie, leur métier, leur taille, leur adresse.',UT.parc() if NEUVES else PARC.page(lien),'ciel-parc')
 z('actus','Actualités des entreprises de la Plaine de l’Ain','Safran, EDF, Transpolis, Ligne Roset : ce qui se prépare dans les entreprises de la Plaine de l’Ain.',AFF.actus(lien),'ciel-parc')
-z('installer','S’installer ou travailler dans la Plaine de l’Ain','Trouver un terrain, une équipe ou une maison dans la Plaine de l’Ain.',AFF.installer(lien),'ciel-vulbas')
+z('installer','S’installer dans la Plaine de l’Ain : locaux, terrains, prix, impôts','Bureaux, ateliers, entrepôts et terrains avec leur prix, les impôts des 53 communes, les aides et les étapes.',UT.installer() if NEUVES else AFF.installer(lien),'ciel-vulbas')
+if NEUVES:z('seminaires','Séminaire près de Lyon : les salles de la Plaine de l’Ain','Abbayes, châteaux et salles pour réunir de 6 à 1 200 personnes dans la Plaine de l’Ain, avec les prix publiés.',UT.seminaires(),'cloitre')
 z('rencontres','Rencontres entre entreprises de la Plaine de l’Ain','Rencontrer un voisin de zone, un fournisseur ou une école dans la Plaine de l’Ain.',AFF.rencontres(lien),'place')
 # Racine : choisit la langue du visiteur ; adresses courtes /china, /france, /english
 def saut(vers,js='',racine=False):return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Visit Plaine</title>{"" if OUVERT and PUBLIC else "<meta name=robots content=noindex>"}<link rel="canonical" href="{URL}{vers}"><link rel="icon" href="/icone.svg">{js}<noscript><meta http-equiv="refresh" content="0;url={vers}"></noscript></head><body style="font:18px/2 sans-serif;padding:40px"><a href="/en/">English</a><br><a href="/zh/">中文</a><br><a href="/fr/">Français</a></body></html>'
@@ -322,6 +337,9 @@ for i,l in enumerate(L):
     # les entrées de l'accueil Visiter, et celles de « Il me faut », servent à toutes les pages
     import ast
     j=open(f"{R}/accueil/visiter{('','-en','-zh')[i]}.js").read();a_=j.index('IX=[[')+3;Y=[[t_,(f'/{l}/'+u) if u[0]!='/' else u,w_,g_] for t_,u,g_,w_ in ast.literal_eval(j[a_:j.index(']]',a_)+2])];X=Y+X
+  if NEUVES and i==0:
+    X=[x for x in X if '/fr/business/?q=' not in x[1]];qu=__import__('urllib.parse').parse.quote
+    X+=[[e[0],'/fr/business/parc-industriel/?q='+qu(e[0]),e[2]+' entreprise parc','Business'] for e in json.load(open(ICI+'/neuf/parc2.json'))['e']]+[[x['n'],'/fr/entreprises/?q='+qu(x['n']),x['m']+' entreprise '+x['c'],'Business'] for x in UT.PRO['boites']]+[[x['n'],'/fr/business/seminaires/','salle séminaire réunion '+x['c'],'Business'] for x in UT.PRO['salles']]
   X+=[[t_,u,d_,('Page','Page','页面')[i]] for j,k,t_,u,d_ in TITRES if j==i and k not in CACHE]
   if NEUVES:X=[[z.replace('/fr/vivre-ici/ma-commune/','/fr/vivre-ici/#commune') if isinstance(z,str) else z for z in x] for x in X]
   json.dump(X,open(f'{R}/accueil/recherche-{l}.json','w'),ensure_ascii=False,separators=(',',':'))

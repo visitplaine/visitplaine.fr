@@ -1,0 +1,12 @@
+const DM=V.dem,G=$('.gr_'),Z=$('.dm_');let d=0;const id=()=>decodeURIComponent(location.hash.slice(1)),sl=s=>nu(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const sel=choix('dmc','Choisir ma commune',()=>{va();document.dispatchEvent(new Event('commune'))});
+DM.forEach((x,i)=>G.append(h('button',{onclick:()=>{d=i;history.replaceState(null,'','#'+sl(x.n));va();innerWidth<900&&Z.scrollIntoView({behavior:'smooth',block:'start'})}},x.n)));
+function va(){$$('button',G).forEach((b,i)=>b.setAttribute('aria-pressed',i==d));const x=DM[d],M=MOI&&P53.com[MOI];Z.textContent='';let ou;
+if(d<2){const L=V.eq.map(e=>[MOI?km(M,P53.com[e.c]):0,e]).sort((a,b)=>a[0]-b[0]);ou=[h('p.pti',0,'Quatre mairies de la Plaine font ces papiers, pour tout le monde.'),h('div.lignes',0,L.map(([k,e])=>h(e.t?'a':'div',e.t?{href:tel(e.t)}:0,h('b',0,e.c+(MOI?', '+(e.c==MOI?'chez vous':K(k)):'')),h('i',0,e.t||''),h('span',0,(e.a?e.a+'. ':'')+e.r))))]}
+else if(d==5)ou=[h('p',0,'En ligne seulement. Pour une aide gratuite, allez à France Services, plus bas.')];
+else if(d==2)ou=[h('p',0,'À la mairie de la commune où la personne est née.')];
+else ou=MOI?[h('p',0,'Mairie '+de(MOI)+', '+M[3]+'.'),h('div.bs',0,lienb('Appeler '+M[2],tel(M[2]),'nr'),lienb('Ses horaires',PAGE(MOI)))]:[h('p',0,'À la mairie de votre commune. Choisissez-la : on vous donne son numéro.')];
+if(x.sans.length&&MOI)ou.push(h('p.pti',{style:'margin-top:12px'},x.sans.includes(MOI)?'Le dépôt en ligne n’est pas ouvert '+a_(MOI)+' : passez par la mairie.':'Le dépôt en ligne est ouvert '+a_(MOI)+'.'));
+Z.append(h('div.carte_',0,h('h2',0,x.n),h('dl.f_',0,x.pr?h('div',0,h('dt',0,'Prix'),h('dd',0,x.pr+(/[.]$/.test(x.pr)?'':'.'))):null,x.du?h('div',0,h('dt',0,'Délai'),h('dd',0,x.du+(/[.]$/.test(x.du)?'':'.'))):null),h('h3',{style:'margin:20px 0 4px'},'Comment faire'),h('ol.et_',0,x.e.map(t=>h('li',0,h('span',0,t))))),h('div',{style:'display:grid;gap:14px'},x.p.length?h('div.carte_',0,h('h3',{style:'margin-bottom:8px'},'À emporter'),h('div.cc',0,x.p.map(t=>h('label',0,h('input',{type:'checkbox'}),h('span',0,Maj(t)))))):null,h('div.carte_',0,h('h3',{style:'margin-bottom:8px'},'Où aller'),h('div.fl',{style:'margin-bottom:12px'},sel),ou),h('p.pti',0,'Vérifié sur ',h('a.plus',{href:x.u,target:'_blank',rel:'noopener'},new URL(x.u).hostname.replace('www.','')),' le 30 décembre 2026.')))}
+const k=DM.findIndex(x=>sl(x.n)==id());if(k>=0)d=k;va();
+lieux($('.fs_'),V.fs,{sel:false,nom:x=>x.c,titre:()=>'Un conseiller, gratuitement. Appelez avant de venir.',conf:'Appelez avant de venir.'});

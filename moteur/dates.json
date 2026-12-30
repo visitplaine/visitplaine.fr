@@ -1,6 +1,6 @@
 {
 "/en/": [
-"58b80c8ad9",
+"5c016592de",
 "2026-12-30"
 ],
 "/en/agencies/": [
@@ -8,19 +8,19 @@
 "2026-12-30"
 ],
 "/en/albarine/": [
-"2229344ef4",
+"53fdaed3f7",
 "2026-12-30"
 ],
 "/en/allymes/": [
-"9aed074532",
+"86d54e59d8",
 "2026-12-30"
 ],
 "/en/ambronay/": [
-"83e6dce6bf",
+"0b033ecc5e",
 "2026-12-30"
 ],
 "/en/bugey/": [
-"534b4b4460",
+"16ebd57fb4",
 "2026-12-30"
 ],
 "/en/business/": [
@@ -68,11 +68,11 @@
 "2026-12-30"
 ],
 "/en/chazey/": [
-"c684f0aa07",
+"3df981c19f",
 "2026-12-30"
 ],
 "/en/confluence/": [
-"a7b1e42791",
+"133d122127",
 "2026-12-30"
 ],
 "/en/day-trip-from-geneva/": [
@@ -92,7 +92,7 @@
 "2026-12-30"
 ],
 "/en/film-shoots/": [
-"b66708f1ce",
+"fac00a92a9",
 "2026-12-30"
 ],
 "/en/french-weekend/": [
@@ -100,7 +100,7 @@
 "2026-12-30"
 ],
 "/en/getting-here/": [
-"c37db151d3",
+"963b771266",
 "2026-12-30"
 ],
 "/en/history/": [
@@ -112,7 +112,7 @@
 "2026-12-30"
 ],
 "/en/itineraries/": [
-"737005a450",
+"a3be1efce3",
 "2026-12-30"
 ],
 "/en/legal-notice/": [
@@ -124,7 +124,7 @@
 "2026-12-30"
 ],
 "/en/perouges/": [
-"b85dea1559",
+"76c07de15a",
 "2026-12-30"
 ],
 "/en/photo-credits/": [
@@ -136,7 +136,7 @@
 "2026-12-30"
 ],
 "/en/see/": [
-"3f86076505",
+"9000d3ebef",
 "2026-12-30"
 ],
 "/en/site-map/": [
@@ -152,7 +152,7 @@
 "2026-12-30"
 ],
 "/en/whats-on/": [
-"8fe28885f0",
+"3fd69abec8",
 "2026-12-30"
 ],
 "/en/your-phone/": [
@@ -160,7 +160,7 @@
 "2026-12-30"
 ],
 "/fr/": [
-"061e9b42c6",
+"17d9512325",
 "2026-12-30"
 ],
 "/fr/agences/": [
@@ -168,19 +168,19 @@
 "2026-12-30"
 ],
 "/fr/agenda/": [
-"668c128423",
+"368026af98",
 "2026-12-30"
 ],
 "/fr/albarine/": [
-"d39514baed",
+"276e8b46d0",
 "2026-12-30"
 ],
 "/fr/allymes/": [
-"b262fb8137",
+"e6cafd278a",
 "2026-12-30"
 ],
 "/fr/ambronay/": [
-"456f12279b",
+"b7caf66b8a",
 "2026-12-30"
 ],
 "/fr/balades/": [
@@ -188,19 +188,19 @@
 "2026-12-30"
 ],
 "/fr/bugey/": [
-"c78b60ea6e",
+"396dba254b",
 "2026-12-30"
 ],
 "/fr/business/": [
-"8b6662d0c2",
+"9b56a96357",
 "2026-12-30"
 ],
 "/fr/business/actualites/": [
-"9bc2a151f6",
+"8fd5913029",
 "2026-12-30"
 ],
 "/fr/business/parc-industriel/": [
-"148ec7f5da",
+"760f339714",
 "2026-12-30"
 ],
 "/fr/business/rencontres/": [
@@ -208,11 +208,15 @@
 "2026-12-30"
 ],
 "/fr/business/s-installer/": [
-"aa924bf884",
+"aacf89a104",
+"2026-12-30"
+],
+"/fr/business/seminaires/": [
+"75dcc3fc14",
 "2026-12-30"
 ],
 "/fr/chazey/": [
-"2804368592",
+"87727ffd0e",
 "2026-12-30"
 ],
 "/fr/confidentialite/": [
@@ -220,7 +224,7 @@
 "2026-12-30"
 ],
 "/fr/confluence/": [
-"407cb65c6f",
+"9d67033f0b",
 "2026-12-30"
 ],
 "/fr/depuis-geneve/": [
@@ -240,7 +244,7 @@
 "2026-12-30"
 ],
 "/fr/entreprises/": [
-"3c64f3070c",
+"9fe411196f",
 "2026-12-30"
 ],
 "/fr/entreprises/aia/": [
@@ -288,7 +292,7 @@
 "2026-12-30"
 ],
 "/fr/itineraires/": [
-"2d5fbcf015",
+"91369e4032",
 "2026-12-30"
 ],
 "/fr/manger/": [
@@ -308,7 +312,7 @@
 "2026-12-30"
 ],
 "/fr/perouges/": [
-"514cd69da1",
+"1d46606fc0",
 "2026-12-30"
 ],
 "/fr/photos-et-licences/": [
@@ -316,11 +320,11 @@
 "2026-12-30"
 ],
 "/fr/plan-du-site/": [
-"595d57d2a4",
+"0350d8088b",
 "2026-12-30"
 ],
 "/fr/tournages/": [
-"7cf56f1db1",
+"446a567628",
 "2026-12-30"
 ],
 "/fr/un-week-end/": [
@@ -328,11 +332,11 @@
 "2026-12-30"
 ],
 "/fr/venir/": [
-"a6bca0bd0e",
+"28ae5556cf",
 "2026-12-30"
 ],
 "/fr/vivre-ici/": [
-"d13d917f55",
+"0687745b68",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/amberieu-en-bugey/": [
@@ -348,7 +352,7 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/arandas/": [
-"b8bbe8e0ea",
+"61301ca589",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/argis/": [
@@ -356,7 +360,7 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/benonces/": [
-"d43634e291",
+"40e3de6643",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/bettant/": [
@@ -368,7 +372,7 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/bourg-saint-christophe/": [
-"ec87a9e588",
+"2295804e79",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/briord/": [
@@ -396,7 +400,7 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/conand/": [
-"4c3ba61c01",
+"d60a940ea2",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/douvres/": [
@@ -420,7 +424,7 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/lagnieu/": [
-"7d2f4934dc",
+"3db8979057",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/le-montellier/": [
@@ -428,7 +432,7 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/leyment/": [
-"fe2be4644e",
+"b438acdde7",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/lhuis/": [
@@ -448,11 +452,11 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/meximieux/": [
-"0e2d4eadaa",
+"7e64ac98b5",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/montagnieu/": [
-"7e96355af5",
+"b56e207db7",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/nivollet-montgriffon/": [
@@ -464,11 +468,11 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/ordonnaz/": [
-"370dd64412",
+"96340cb4dc",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/perouges/": [
-"cc895caaad",
+"b4430078da",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/rignieux-le-franc/": [
@@ -496,11 +500,11 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/saint-rambert-en-bugey/": [
-"cf41e86f75",
+"4bab01a28d",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/saint-sorlin-en-bugey/": [
-"4a44821430",
+"23fa4a5a04",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/saint-vulbas/": [
@@ -512,19 +516,19 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/sault-brenaz/": [
-"356a1a457f",
+"2122f83994",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/seillonnaz/": [
-"da53939311",
+"3bb9e441d5",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/serrieres-de-briord/": [
-"7dbf94d185",
+"1a57d45fca",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/souclin/": [
-"1c349134cb",
+"cccc97b7cb",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/tenay/": [
@@ -532,23 +536,35 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/torcieu/": [
-"0b4f40dd66",
+"a31d71ad6d",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/vaux-en-bugey/": [
-"b0ad069a1f",
+"6cfbddbaeb",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/villebois/": [
-"ef9cd1b519",
+"5e24a716d3",
 "2026-12-30"
 ],
 "/fr/vivre-ici/communes/villieu-loyes-mollon/": [
 "4c25b47d71",
 "2026-12-30"
 ],
+"/fr/vivre-ici/dechets/": [
+"4d7be0b1bf",
+"2026-12-30"
+],
 "/fr/vivre-ici/demarches/": [
-"1b16a0f3fd",
+"8bb024feb2",
+"2026-12-30"
+],
+"/fr/vivre-ici/famille/": [
+"6e6ee1d31e",
+"2026-12-30"
+],
+"/fr/vivre-ici/loisirs/": [
+"d95fd1eca2",
 "2026-12-30"
 ],
 "/fr/vivre-ici/ma-commune/": [
@@ -556,15 +572,19 @@
 "2026-12-30"
 ],
 "/fr/vivre-ici/marches/": [
-"2fb2899298",
+"5ff2950935",
 "2026-12-30"
 ],
 "/fr/vivre-ici/sante/": [
-"b1d0b04f9e",
+"1b9e158205",
+"2026-12-30"
+],
+"/fr/vivre-ici/transports/": [
+"6c2baa208f",
 "2026-12-30"
 ],
 "/fr/voir/": [
-"7bf93ce411",
+"051ea894fc",
 "2026-12-30"
 ],
 "/fr/votre-telephone/": [
@@ -572,7 +592,7 @@
 "2026-12-30"
 ],
 "/zh/": [
-"b5b727b257",
+"7f2356e0ad",
 "2026-12-30"
 ],
 "/zh/agencies/": [
@@ -580,19 +600,19 @@
 "2026-12-30"
 ],
 "/zh/albarine/": [
-"79a1dc3960",
+"652ecc1858",
 "2026-12-30"
 ],
 "/zh/allymes/": [
-"4738fd068b",
+"e1faa73b76",
 "2026-12-30"
 ],
 "/zh/ambronay/": [
-"65a84e302c",
+"77a3023bfb",
 "2026-12-30"
 ],
 "/zh/bugey/": [
-"ef2d5f2a61",
+"0b157fca2e",
 "2026-12-30"
 ],
 "/zh/business/": [
@@ -640,11 +660,11 @@
 "2026-12-30"
 ],
 "/zh/chazey/": [
-"6773569903",
+"2cd737bbb6",
 "2026-12-30"
 ],
 "/zh/confluence/": [
-"32c9a12ea4",
+"2fdab2fb9b",
 "2026-12-30"
 ],
 "/zh/day-trip-from-geneva/": [
@@ -664,7 +684,7 @@
 "2026-12-30"
 ],
 "/zh/film-shoots/": [
-"bf61c19cf9",
+"d0d52f8ed9",
 "2026-12-30"
 ],
 "/zh/french-weekend/": [
@@ -672,7 +692,7 @@
 "2026-12-30"
 ],
 "/zh/getting-here/": [
-"773eed1060",
+"1c7bd59900",
 "2026-12-30"
 ],
 "/zh/history/": [
@@ -684,7 +704,7 @@
 "2026-12-30"
 ],
 "/zh/itineraries/": [
-"928aa2aa46",
+"4d0545dbe2",
 "2026-12-30"
 ],
 "/zh/legal-notice/": [
@@ -696,7 +716,7 @@
 "2026-12-30"
 ],
 "/zh/perouges/": [
-"26b5af0e86",
+"df9f66f510",
 "2026-12-30"
 ],
 "/zh/photo-credits/": [
@@ -708,7 +728,7 @@
 "2026-12-30"
 ],
 "/zh/see/": [
-"d2b7896618",
+"c079e0c66e",
 "2026-12-30"
 ],
 "/zh/site-map/": [
@@ -724,7 +744,7 @@
 "2026-12-30"
 ],
 "/zh/whats-on/": [
-"d77a756794",
+"a82688c57d",
 "2026-12-30"
 ],
 "/zh/your-phone/": [

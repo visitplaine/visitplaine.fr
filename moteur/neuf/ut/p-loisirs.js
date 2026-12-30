@@ -1,0 +1,1 @@
+lieux($('.lo_'),V.loisirs,{genres:[['','Tout'],['piscine','Piscines'],['cinema','Cinémas'],['biblio','Bibliothèques']],ouvert:1,max:10,titre:(L)=>MOI?'Les plus proches '+de(MOI):'',conf:'Horaires à confirmer avant de venir.'});
