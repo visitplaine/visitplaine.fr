@@ -1,0 +1,9 @@
+.sur header.tete:before{background:linear-gradient(rgba(26,21,16,.55),rgba(26,21,16,0))!important}
+.film:before{background:none!important}
+.haut>.im:after,.film:after{background:linear-gradient(rgba(26,21,16,.55),rgba(26,21,16,0) 110px),linear-gradient(0deg,rgba(26,21,16,.74) 0,rgba(26,21,16,.6) 130px,rgba(26,21,16,.22) 215px,rgba(26,21,16,0) 290px)!important}
+.film:after{inset:0!important;height:auto!important}
+.tetiere:after{background:linear-gradient(rgba(26,21,16,.5),rgba(26,21,16,0) 100px),linear-gradient(0deg,rgba(26,21,16,.6) 60px,rgba(26,21,16,.42) 110px,rgba(26,21,16,0) 200px)!important}
+@media(min-width:900px){.sur header.tete:before{background:none!important}
+.haut>.im:after,.film:after{background:linear-gradient(rgba(26,21,16,.72),rgba(26,21,16,.6) 95px,rgba(26,21,16,0) 210px),radial-gradient(ellipse 280px 100px at 93% 100%,rgba(26,21,16,.72),rgba(26,21,16,0)),radial-gradient(ellipse 62% 78% at 12% 100%,rgba(26,21,16,.8),rgba(26,21,16,.62) 45%,rgba(26,21,16,0) 100%)!important}
+.tetiere:after{background:linear-gradient(rgba(26,21,16,.72),rgba(26,21,16,.6) 95px,rgba(26,21,16,0) 210px),radial-gradient(ellipse 62% 110% at 8% 100%,rgba(26,21,16,.78),rgba(26,21,16,.5) 50%,rgba(26,21,16,0) 100%)!important}}
+.haut .mot *,.film h1,.film p,.tetiere h1{text-shadow:0 0 14px rgba(26,21,16,.45)}
