@@ -34,7 +34,7 @@ trois jours|three days|三天
 À|Travellers|人数
 Voir mon programme|See my plan|查看行程
 Où aller|Where to go|去哪里
-Huit lieux, tous à moins d’une heure de Lyon en voiture.|Eight places, all less than an hour from Lyon by car.|八处景点，从里昂驾车均不到一小时。
+Huit lieux, entre une demi-heure et une heure de Lyon en voiture.|Eight places, half an hour to an hour from Lyon by car.|八处景点，从里昂驾车约半小时至一小时。
 Les lieux|The places|景点
 Carte de la Plaine de l’Ain et de ses 53 communes|Map of the Plaine de l’Ain and its 53 towns and villages|安省平原及其 53 个市镇地图
 Les 53 communes de la Plaine de l’Ain. Touchez un nom.|The 53 towns and villages of the Plaine de l’Ain. Tap a name.|安省平原的 53 个市镇。请点选地名。
@@ -140,7 +140,7 @@ Une demi-journée pour Pérouges. Deux jours pour ajouter Ambronay, les Allymes 
 Quelle est la meilleure saison ?|When is the best time to come?|什么季节最好？
 D’avril à octobre pour les visites avec un guide, à Pérouges. En septembre pour le festival de musique baroque d’Ambronay. L’hiver, les rues sont calmes.|April to October for guided tours of Pérouges. September for the baroque music festival in Ambronay. In winter, the lanes are quiet.|四月至十月，佩鲁日有导游讲解。九月，Ambronay 有巴洛克音乐节。冬天，小巷格外宁静。
 Que goûter absolument ?|What should I taste?|一定要尝什么？
-La galette de Pérouges, une pâte fine au beurre et au sucre, encore tiède. Et le cerdon, un rosé à bulles du Bugey.|The Pérouges galette, thin pastry with butter and sugar, still warm. And cerdon, a sparkling rosé from the Bugey.|佩鲁日糖饼：薄薄的面饼，黄油与糖，趁热吃。还有 Cerdon，Bugey 的桃红起泡酒。
+La galette de Pérouges, une pâte levée étalée très fine, du beurre et du sucre, encore tiède. Et le cerdon, un rosé à bulles du Bugey.|The Pérouges galette, raised dough rolled very thin, with butter and sugar, still warm. And cerdon, a sparkling rosé from the Bugey.|佩鲁日糖饼：发酵面团擀得很薄，加黄油与糖，趁热吃。还有 Cerdon，Bugey 的桃红起泡酒。
 La place du Tilleul, à Pérouges|The lime tree square, in Pérouges|佩鲁日的椴树广场
 Tourner un film|Film here|来此拍摄
 Les décors, et ce qu’on peut y faire|The locations, and what you can do there|取景地与拍摄须知
@@ -162,7 +162,7 @@ Parc libre|Park free|园林免费
 Des vignes en coteau, des chemins, et le cerdon, un rosé à bulles.|Hillside vineyards, footpaths, and cerdon, a sparkling rosé.|山坡葡萄园、小径，还有桃红起泡酒 Cerdon。
 Un millier d’étangs, juste à côté. À 35 minutes de Lyon en train, gare de Villars.|A thousand ponds, right next door. 35 minutes from Lyon by train, Villars station.|近旁的上千个池塘。从里昂乘火车 35 分钟，Villars 站下车。
 Crèches des cinq continents|Nativity scenes from five continents|五大洲耶稣诞生像展
-Église Saint-Symphorien, 15 h à 18 h|Saint-Symphorien church, 3 pm to 6 pm|Saint-Symphorien 教堂，15:00 至 18:00
+Église Saint-Symphorien, 15 h à 18 h, et 10 h à 12 h sauf dimanche|Saint-Symphorien church, 3 pm to 6 pm, also 10 am to noon except Sunday|Saint-Symphorien 教堂，15:00 至 18:00，周日除外上午 10:00 至 12:00 亦开放
 Expo de Noël à la poterie|Christmas show at the pottery|陶艺工坊圣诞展
 De 14 h à 18 h|2 pm to 6 pm|14:00 至 18:00
 Escape game à l’abbaye|Escape game at the abbey|修道院密室逃脱

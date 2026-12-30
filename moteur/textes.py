@@ -15,7 +15,7 @@ nuitp=('Peu d’adresses, choisies avec le même soin que les tables.','Few plac
 comment=('Comment on choisit','How we choose','我们如何挑选'),bientot=('Les premières adresses arrivent. On préfère en montrer peu et les connaître.','The first addresses are on their way. We would rather show few, and know them well.','首批推荐即将上线。我们宁愿少而熟悉。'),
 carte=('Ouvrir la carte','Open the map','打开地图'),
 afT=('On y travaille aussi.','Work here, too.','也是兴业之地。'),afP=('Le plus grand parc industriel d’Auvergne-Rhône-Alpes est ici, à Saint-Vulbas : environ 190 entreprises et 8 000 emplois.','The largest industrial park in Auvergne-Rhône-Alpes is here, at Saint-Vulbas: about 190 companies and 8,000 jobs.','奥弗涅-罗讷-阿尔卑斯大区最大的工业园就在这里的圣维尔巴：约 190 家企业，8000 个就业岗位。'),afS=('Chiffres :','Figures from','数据来源：'),
-agT=('Amenez-nous du monde.','Bring your guests.','欢迎带客人来。'),agP=('On vit ici. On connaît les tables, les lieux et les gens. Un groupe à accueillir, un tournage à préparer ? Vous avez quelqu’un de confiance sur place.','We live here. We know the tables, the places and the people. Bringing a group, or a film crew? You have someone you can trust here.','我们就住在这里，熟悉当地的餐馆、景点和人。无论是接待团队还是影视拍摄，您在这里都有可靠的联系人。'),
+agT=('Amenez-nous du monde.','Bring your guests.','欢迎带客人来。'),agP=('On vit ici et on connaît les lieux. Un groupe à accueillir, un tournage à préparer ? Écrivez-nous.','We live here and know the area. Bringing a group, or a film crew? Write to us.','我们就住在这里，熟悉当地。有团队要来，或准备拍摄？请写信给我们。'),
 f1=('Votre agence','Your agency','旅行社名称'),f2=('Pays','Country','国家'),f3=('E-mail','Email','电子邮箱'),f4=('Nous écrire','Write to us','联系我们'),ok=('Votre mail est prêt, il reste à l’envoyer.','Your email is ready. Just press send.','邮件已准备好，请点击发送。'),ko=('Remplissez les trois lignes.','Please fill in the three lines.','请填写三行信息。'),
 aussi=('À voir aussi','See also','更多景点'),venirici=('Venir ici','Getting here','如何抵达'),
 ind=('Guide indépendant de la Plaine de l’Ain. Ce n’est pas l’office de tourisme officiel.','An independent guide to the Plaine de l’Ain. Not the official tourist office.','法国安省平原的独立指南，并非官方旅游局。'),
@@ -84,17 +84,17 @@ PTS=dict(perouges=(5.1785,45.9031,'h'),ambronay=(5.3611,46.0078,'h'),chazey=(5.2
 VILLES=(('Lyon',4.8357,45.764,('Lyon','Lyon','里昂')),('LYS',5.0810,45.7213,('Aéroport de Lyon','Lyon airport','里昂机场')))
 ITI=dict(t=('Un, deux ou trois jours.','One, two or three days.','一日、两日或三日。'),p=('Des trajets courts, avec les temps de route. Prenez-les tels quels, ou coupez dedans.','Short routes with driving times. Follow them as they are, or cut them down.','短途路线，附驾车时间。可照走，也可自行删减。'),fait=('Où tout se trouve','Where everything is','地图'),
 j=((('Sans voiture',(('perouges',None,'De Lyon, 32 minutes de train jusqu’à Meximieux-Pérouges, puis 20 minutes à pied. Faites le tour des ruelles, prenez une part de galette, rentrez le soir.'),)),
- ('Une journée',(('perouges',None,'Le matin, faites le tour des ruelles, puis prenez une part de galette.'),('chazey',11,'Une promenade dans le parc du château.'),('confluence',14,'Finissez au bord de l’eau, par le sentier du Castor ou celui du Frêne.'))),
- ('Le deuxième jour',(('ambronay',None,'Commencez par le cloître de l’abbaye.'),('allymes',22,'Montez à la forteresse. Les dix dernières minutes se font à pied.'),('albarine',26,'Remontez la vallée jusqu’à la cascade de la Charabotte.'))),
- ('Le troisième jour',(('dombes',None,'Le matin, au bord des étangs.'),('bugey',37,'L’après-midi, les vignes, et un verre de cerdon pour ceux qui ne conduisent pas.')))),
+ ('Une journée',(('perouges',None,'Le matin, faites le tour des ruelles, puis prenez une part de galette.'),('chazey',15,'Une promenade dans le parc du château.'),('confluence',25,'Finissez au bord de l’eau, par le sentier du Castor ou celui du Frêne.'))),
+ ('Le deuxième jour',(('ambronay',None,'Commencez par le cloître de l’abbaye.'),('allymes',25,'Montez à la forteresse. Les dix dernières minutes se font à pied. L’hiver, elle n’ouvre pas tous les jours : vérifiez avant de monter.'),('albarine',40,'Remontez la vallée jusqu’à la cascade de la Charabotte.'))),
+ ('Le troisième jour',(('dombes',None,'Le matin, au bord des étangs.'),('bugey',45,'L’après-midi, les vignes, et un verre de cerdon pour ceux qui ne conduisent pas.')))),
 (('Without a car',(('perouges',None,'From Lyon, 32 minutes by train to Meximieux-Pérouges, then a 20-minute walk. Wander the lanes, have a slice of galette, go back in the evening.'),)),
- ('One day',(('perouges',None,'Spend the morning in the lanes, then have a slice of galette.'),('chazey',11,'A walk in the castle park.'),('confluence',14,'End by the water, on the Beaver trail or the Ash trail.'))),
- ('Day two',(('ambronay',None,'Start with the abbey cloister.'),('allymes',22,'Go up to the fortress. The last ten minutes are on foot.'),('albarine',26,'Follow the valley up to the Charabotte waterfall.'))),
- ('Day three',(('dombes',None,'A morning by the ponds.'),('bugey',37,'An afternoon in the vineyards, with a glass of Cerdon for anyone not driving.')))),
+ ('One day',(('perouges',None,'Spend the morning in the lanes, then have a slice of galette.'),('chazey',15,'A walk in the castle park.'),('confluence',25,'End by the water, on the Beaver trail or the Ash trail.'))),
+ ('Day two',(('ambronay',None,'Start with the abbey cloister.'),('allymes',25,'Go up to the fortress. The last ten minutes are on foot. In winter it is not open every day, so check first.'),('albarine',40,'Follow the valley up to the Charabotte waterfall.'))),
+ ('Day three',(('dombes',None,'A morning by the ponds.'),('bugey',45,'An afternoon in the vineyards, with a glass of Cerdon for anyone not driving.')))),
 (('不开车',(('perouges',None,'从里昂乘火车 32 分钟到 Meximieux-Pérouges，再步行 20 分钟。漫步小巷，尝一块糖饼，傍晚返回。'),)),
- ('一日',(('perouges',None,'上午漫步小巷，然后尝一块糖饼。'),('chazey',11,'在城堡公园散步。'),('confluence',14,'最后来到水边，走河狸步道或白蜡树步道。'))),
- ('第二日',(('ambronay',None,'从修道院回廊开始。'),('allymes',22,'登上要塞，最后十分钟步行。'),('albarine',26,'沿河谷而上，直到 Charabotte 瀑布。'))),
- ('第三日',(('dombes',None,'上午在池塘边度过。'),('bugey',37,'下午游览葡萄园，不开车的人可以喝一杯 Cerdon。'))))))
+ ('一日',(('perouges',None,'上午漫步小巷，然后尝一块糖饼。'),('chazey',15,'在城堡公园散步。'),('confluence',25,'最后来到水边，走河狸步道或白蜡树步道。'))),
+ ('第二日',(('ambronay',None,'从修道院回廊开始。'),('allymes',25,'登上要塞，最后十分钟步行。冬季并非每天开放，请先确认。'),('albarine',40,'沿河谷而上，直到 Charabotte 瀑布。'))),
+ ('第三日',(('dombes',None,'上午在池塘边度过。'),('bugey',45,'下午游览葡萄园，不开车的人可以喝一杯 Cerdon。'))))))
 
 M['videagenda']=('Les prochaines dates arrivent.','New dates are on their way.','新的活动日期即将公布。')
 

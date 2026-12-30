@@ -72,7 +72,22 @@ JS={x:open(f'{ICI}/neuf/{x}.js').read() for x in 'cvib'};JS['v-en'],JS['v-zh']=(
 open(R+'/accueil/style.css','w').write(POL+NCSS)
 for x in JS:open(f'{R}/accueil/{x}.js','w').write(JS[x])
 open(R+'/accueil/cadre.js','w').write('(()=>{const D={};'+JS['c']+'})()')
-open(R+'/accueil/trains.json','w').write(open(ICI+'/neuf/trains.json').read())
+# Genève et Meximieux : la correspondance d'Ambérieu, calculée avec les trains relevés (5 min au moins, 75 au plus)
+def geneve(T):
+  m=lambda t:int(t[:2])*60+int(t[3:]);h=lambda n:f'{n//60:02d}:{n%60:02d}';T['gve-mex'],T['mex-gve']={},{}
+  for d in T['lyo-mex']:
+    g=lambda k:T[k].get(d,[]);A=[];R=[]
+    va=sorted((x[0],h(m(z[0])-1)) for x in g('amb-lyo') for z in g('mex-lyo') if x[1]==z[1] and 5<m(z[0])-m(x[0])<15)
+    re_=sorted((h(m(z[1])+1),x[1]) for x in g('lyo-amb') for z in g('lyo-mex') if x[0]==z[0] and 5<m(x[1])-m(z[1])<15)
+    for a in g('gve-amb'):
+      c=next((v for v in va if 5<=m(v[0])-m(a[1])<=75),None)
+      if c:A.append([a[0],c[1],a[1],c[0]])
+    for b in g('amb-gve'):
+      c=[v for v in re_ if 5<=m(b[0])-m(v[1])<=75]
+      if c and (not R or R[-1][0]!=c[-1][0]):R.append([c[-1][0],b[1],c[-1][1],b[0]])
+    T['gve-mex'][d],T['mex-gve'][d]=A,R
+  return T
+open(R+'/accueil/trains.json','w').write(json.dumps(geneve(json.load(open(ICI+'/neuf/trains.json'))),separators=(',',':')))
 VER=hashlib.md5((CSS+NCSS+''.join(JS.values())).encode()).hexdigest()[:8]
 ACC=NEUF.tout()
 brut=lambda s:re.sub('<[^>]+>','',s)
@@ -122,6 +137,14 @@ def habille(i,k,mo,interieur):
   acc=f'/{L[i]}/';w=1 if k in('business','entreprises') or k[:2]=='e:' else 2 if k=='tournages' else 0
   bas=(('','Public domain photos, aerial views by IGN. Trains: SNCF open data.','图片属公有领域；俯瞰图：IGN；火车数据：SNCF。')[i],[(('','Write to us','联系我们')[i],'mailto:'+W)]+Q('mentions','confidentialite','photos','plan'))
   return NEUF.tete(i,w,M_,(('','Plan my visit','规划行程')[i],(acc if interieur else '')+'#sejour'),ex,alt,acc if interieur else ''),NEUF.pied(i,w,COL,bas,interieur)
+def bref(d,n=158):
+  # Google coupe vers 160 signes : on s'arrête à la fin d'une phrase, jamais au milieu
+  if len(d)<=n:return d
+  P=re.split(r'(?<=[.?!])\s+',d);o=P[0]
+  for p in P[1:]:
+    if len(o)+1+len(p)>n:break
+    o+=' '+p
+  return o
 def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   l=L[i];n=lambda q:NOM[q][i];ch=lien(i,k);mo=monde(i,k);seul=k in FR
   neuf=ACC.get({'accueil':0,'vivre':1,'business':2}.get(k,9)) if i==0 else accueil(i) if k=='accueil' else None
@@ -131,7 +154,8 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   SC_=f'<script>const D={neuf["data"]};</script><script src="/accueil/c.js?v={VER}"></script><script src="/accueil/{neuf["js"][:-3]}.js?v={VER}"></script>' if neuf else f'<script src="/accueil/cadre.js?v={VER}"></script>'
   J=[{'@context':'https://schema.org','@type':'WebSite','name':'Visit Plaine','url':URL+'/','inLanguage':list(L)}]+([ld] if ld else [])
   if k!='accueil':J.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Visit Plaine','item':URL+lien(i,'accueil')},{'@type':'ListItem','position':2,'name':brut(titre).split(' | ')[0],'item':URL+ch}]})
-  T=brut(titre)+('' if 'Visit Plaine' in titre else ' | Visit Plaine')
+  T=brut(titre)+('' if 'Visit Plaine' in titre or len(brut(titre))>50 else ' | Visit Plaine')
+  desc=bref(brut(desc))
   alt='' if seul else ''.join(f'<link rel="alternate" hreflang="{"zh-Hans" if a=="zh" else a}" href="{URL}{lien(j,k)}">' for j,a in enumerate(L))+f'<link rel="alternate" hreflang="x-default" href="{URL}{lien(1,k)}">'
   h=f"""<!doctype html><html lang="{'zh-Hans' if l=='zh' else l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{'<meta name="robots" content="max-image-preview:large">' if OUVERT and PUBLIC and k not in CACHE else '<meta name="robots" content="noindex,follow">'}<title>{T}</title><meta name="description" content="{html.escape(brut(desc))}"><link rel="canonical" href="{URL}{ch}">{alt}<meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="Visit Plaine"><meta property="og:title" content="{html.escape(T)}"><meta property="og:description" content="{html.escape(brut(desc))}"><meta property="og:url" content="{URL}{ch}"><meta property="og:image" content="{URL}/medias/partage-{photo}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{('fr_FR','en_GB','zh_CN')[i]}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icone.svg"><link rel="preload" href="/fonts/philosopher-latin-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{'/accueil' if neuf else ''}/style.css?v={VER}"><script type="application/ld+json">{json.dumps(J,ensure_ascii=False)}</script></head><body class="{f'p{dict(v=0,i=1,b=2)[mo]}' if neuf else 'in sur' if sur else 'in'}"><a class="saut" href="#contenu">{NEUF.TX[i]['s']}</a>
 {T_}
@@ -142,6 +166,7 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   if l=='fr':h=''.join(x if n%2 else re.sub(r'(?<=[\w»)’]) (?=[:;?!»](?:\s|$))','\u00a0',x).replace('« ','«\u00a0') for n,x in enumerate(re.split(r'(<script.*?</script>|<style.*?</style>|<[^>]+>)',h,flags=re.S)))
   d=R+ch;os.makedirs(d,exist_ok=True);open(d+'index.html','w').write(h);PAGES.append((i,k))
 K=list(LIEUX)
+COM_=dict(perouges='Pérouges',ambronay='Ambronay',chazey='Chazey-sur-Ain',allymes='Ambérieu-en-Bugey',bugey='Lagnieu',albarine='Argis',confluence='Saint-Maurice-de-Gourdans',dombes='Villars-les-Dombes')
 duree=lambda i:(lambda x:(f'{x} 分钟' if x<60 else f'{x//60} 小时 {x%60} 分钟') if i==2 else (f'{x} min' if x<60 else f'{x//60} h {x%60:02d}'))
 ph=lambda k:LIEUX[k].get('petit',LIEUX[k]['ph'])
 def adresses(i,x):
@@ -186,7 +211,7 @@ for i in range(3):
     page(i,k,(q3('Où manger dans la Plaine de l’Ain','Where to eat in the Plaine de l’Ain','法国安省平原美食'),q3('Où dormir dans la Plaine de l’Ain','Where to stay in the Plaine de l’Ain','法国安省平原住宿'))[k=='dormir'],AT[a],haut(i,f_,m(a),AT[a])+f'<section class="sec">{adresses(i,x)}<p style="margin-top:20px"><a class="plus" href="{lien(i,"selection")}">{m("comment")}</a></p></section>',f_)
   v=VENIR;page(i,'venir',q3('Venir dans la Plaine de l’Ain depuis Lyon et Genève','Getting to the Plaine de l’Ain from Lyon and Geneva','从里昂和日内瓦前往法国安省平原'),v['p'][i],haut(i,'route',v['t'][i],q3('À une demi-heure de Lyon, à une heure et demie de Genève.','Half an hour from Lyon, an hour and a half from Geneva.','距里昂半小时，距日内瓦一个半小时。'))+TRAJ.outil(i,LIEUX,img,duree,open(ICI+'/trajet.js').read())+f'<section class="sec pale deux"><div><h2>{v["route"][i][0]}</h2><p class="src">{v["route"][i][1]}</p></div><div><table><thead><tr><th>{v["h"][i]}</th><th>{v["x"][i]}</th><th>{v["y"][i]}</th></tr></thead><tbody>'+''.join(f'<tr><td><a href="{lien(i,q)}" lang="fr">{LIEUX[q]["nom"]}</a></td>'+''.join(f'<td>{duree(i)(x)}</td>' for x in LIEUX[q]['route'])+'</tr>' for q in K)+'</tbody></table></div></section>'+mos(t(i,'colline',n('lyon'),q3('Une journée en train.','A day out by train.','火车一日游。'),lien(i,'lyon'),'P',(6,1))+t(i,'archives2',n('geneve'),q3('En voiture, avec une étape.','By car, with a stop.','驾车，中途停留。'),lien(i,'geneve'),'P',(6,1)),'min(40vw,480px)'),'route')
   page(i,'entreprises',PORTES.E_['titre'][i],PORTES.E_['p'][i],PORTES.entreprises(i,lien),'ciel-parc')
-  for q,f in PORTES.F.items():page(i,'e:'+q,(f"{f['nom']} à {f['ville']} : {f['metier'][0][0].lower()+f['metier'][0][1:]}",f"{f['nom']}, {f['ville']}, France: {f['metier'][1][0].lower()+f['metier'][1][1:]}",f"{f['nom']}，{f['ville']}：{f['metier'][2]}")[i],f['phrase'][i]+('' if i==2 else ' ')+f['t'][1][i],PORTES.fiche(i,q,lien),PORTES.vue(q))
+  for q,f in PORTES.F.items():page(i,'e:'+q,('AIA d’Ambérieu-en-Bugey : avions militaires','AIA Ambérieu, France: military aircraft repair','AIA Ambérieu-en-Bugey：军用航空维修')[i] if q=='aia' else (f"{f['nom']} à {f['ville']} : {f['metier'][0][0].lower()+f['metier'][0][1:]}",f"{f['nom']}, {f['ville']}, France: {f['metier'][1][0].lower()+f['metier'][1][1:]}",f"{f['nom']}，{f['ville']}：{f['metier'][2]}")[i],f['phrase'][i]+('' if i==2 else ' ')+f['t'][1][i],PORTES.fiche(i,q,lien),PORTES.vue(q))
   page(i,'agences',q3('Agences de voyage : la Plaine de l’Ain','For travel agencies: the Plaine de l’Ain, France','旅行社合作：法国安省平原'),m('agP'),haut(i,'glycine',m('agT'),m('agP'))+f'<section class="duo">{img("jardin","(max-width:900px) 100vw,50vw",False,leg("jardin",i))}<div><h2>{m("f4")}</h2><p class="src"><a href="mailto:{W}">{W}</a></p><div style="margin-top:22px">{form(i)}</div></div></section>'+mos(lieu(i,'perouges','P',(6,1),n='place')+lieu(i,'ambronay','P',(6,1),n='cloitre2')+lieu(i,'albarine','',(4,1),n='pont')+lieu(i,'allymes','',(4,1))+t(i,'galette',m('table'),q3('La galette de Pérouges, faite ici depuis 1912.','The Pérouges galette, made here since 1912.','佩鲁日糖饼，自 1912 年起制作。'),lien(i,'perouges'),'P',(4,1)),'min(40vw,540px)'),'glycine')
   page(i,'tournages',TOURN.X['titre'][i],TOURN.X['desc'][i],TOURN.tournages(i,lien,LIEUX,FILMS),'ruelle')
   for q in('lyon','geneve'):
@@ -204,17 +229,17 @@ for i in range(3):
   page(i,'plan',n('plan'),m('desc'),f'<section class="sec"><h1>{n("plan")}</h1><ul class="plan">'+''.join(f'<li><a href="{lien(i,q)}"{" lang=fr" if q in LIEUX else ""}>{LIEUX[q]["nom"] if q in LIEUX else n(q)}</a></li>' for q in ['accueil','voir']+K+['histoire','m44','itineraires','agenda','manger','dormir','selection','venir','lyon','geneve','agences','tournages']+(list(FR) if i==0 else [])+['entreprises']+['e:'+q for q in PORTES.F]+['photos','mentions','confidentialite'])+'</ul></section>')
   for k in K:
     d=LIEUX[k];A=DUO.get(k)
-    ld=lambda de:{'@context':'https://schema.org','@type':'TouristAttraction','name':d['nom'],'description':brut(de),'url':URL+lien(i,k),'image':f'{URL}/medias/{d["ph"]}-1920.webp','touristType':'International'}
+    ld=lambda de:{'@context':'https://schema.org','@type':'TouristAttraction','name':d['nom'],'description':brut(de),'url':URL+lien(i,k),'image':f'{URL}/medias/{d["ph"]}-1920.webp','geo':{'@type':'GeoCoordinates','latitude':PTS[k][1],'longitude':PTS[k][0]},'address':{'@type':'PostalAddress','addressLocality':COM_[k],'addressRegion':'Ain','addressCountry':'FR'}}
     if k=='perouges':
-      p=VIEUX.PER[L[i]];c=haut(i,'perouges','Pérouges',p['sous'],' lang="fr"')+duo(i,'tilleul',p['a'],p['ap'])+f'<section class="duo inv">{img("halle","(max-width:900px) 100vw,50vw",False,leg("halle",i))}<div><div class="gros">82</div><h2>{p["s"]}</h2><p>{p["sp"]}</p></div></section>'+duo(i,'galette',p['g'],p['gp'])+galerie(i,SUITE[k])+f'<section class="noms s"><h2>{p["f"]}</h2>'+''.join(f'<div><b lang="fr">{a}</b><span>{b}</span></div>' for a,b in FILMS)+f'<p style="margin-top:24px;color:var(--g)"><a class="plus" style="color:var(--n)" href="{lien(i,"tournages")}">{n("tournages")}</a></p></section>';x_,de=p['titre'],p['desc']
+      p=VIEUX.PER[L[i]];c=haut(i,'perouges',q3('Pérouges','Pérouges','佩鲁日 Pérouges'),p['sous'],' lang="fr"' if i<2 else '')+duo(i,'tilleul',p['a'],p['ap'])+f'<section class="duo inv">{img("halle","(max-width:900px) 100vw,50vw",False,leg("halle",i))}<div><div class="gros">82</div><h2>{p["s"]}</h2><p>{p["sp"]}</p></div></section>'+duo(i,'galette',p['g'],p['gp'])+galerie(i,SUITE[k])+f'<section class="noms s"><h2>{p["f"]}</h2>'+''.join(f'<div><b lang="fr">{a}</b><span>{b}</span></div>' for a,b in FILMS)+f'<p style="margin-top:24px;color:var(--g)"><a class="plus" style="color:var(--n)" href="{lien(i,"tournages")}">{n("tournages")}</a></p></section>';x_,de=p['titre'],p['desc']
     else:
-      c=haut(i,d['ph'],d['nom'],d['phrase'][i],' lang="fr"')
+      c=haut(i,d['ph'],'昂布罗奈 Ambronay' if (i,k)==(2,'ambronay') else d['nom'],d['phrase'][i],' lang="fr"' if (i,k)!=(2,'ambronay') else '')
       if A[0]:c+=duo(i,A[0],*d['a'][i])+duo(i,A[1],*d['b'][i],True)
       else:c+=bleu2(i,(d['a'][i],d['b'][i]))
       if SUITE[k]:c+=galerie(i,SUITE[k])
-      x_=d['nom']+', '+(d['sous'][i][0].lower()+d['sous'][i][1:] if i==0 else d['sous'][i]);de=d['phrase'][i]+('' if i==2 else ' ')+d['b' if k in('ambronay','bugey') else 'a'][i][1]
+      x_=d['nom']+', '+(d['sous'][i][0].lower()+d['sous'][i][1:] if i<2 else d['sous'][i]);de=d['phrase'][i]+('' if i==2 else ' ')+d['b' if k in('ambronay','bugey') else 'a'][i][1]
     vx=dict(confluence='gourdans',bugey='sorlin').get(k,k)
-    if vx in VOIX:c+=fin(i,q3('Une visite à écouter sur place.','An audio tour for your phone.','用手机听导览。'),f'<p>{VOIX[vx][1][i]} {q3("Gratuite.","Free.","免费。")}</p>'+boite(SORT.B+VOIX[vx][2],q3('Écouter','Listen','收听')))
+    if vx in VOIX:c+=fin(i,q3('Une visite à écouter sur place.','An audio tour for your phone.','用手机听导览。'),f'<p>{VOIX[vx][1][i]} {q3("L’écoute est gratuite.","The audio tour is free.","语音导览免费。")}</p>'+boite(SORT.B+VOIX[vx][2],q3('Écouter','Listen','收听')))
     c+=f'<section class="sec"><h2 style="margin-bottom:20px">{HT["t"][i]}</h2>{recits(i,img,lien,LIEUX,k)}</section>'
     c+=f'<section class="dep"><h2>{m("venirici")}</h2><dl>{TRAJ.court(i,k,duree,duree(i))}</dl><a class="bt" href="{lien(i,"venir")}?a={k}">{TRAJ.X["tous"][i]}</a> <a class="plus" style="color:var(--n);margin-left:20px" href="https://www.google.com/maps/search/?api=1&amp;query={quote(d["carte"])}" target="_blank" rel="noopener">{m("carte")}</a></section>'
     O=(K[K.index(k)+1:]+K[:K.index(k)])[:3];c+=mos(''.join(lieu(i,q,z,(4,1)) for q,z in zip(O,('P','',''))),'min(40vw,500px)')
@@ -232,7 +257,7 @@ z('actus','Actualités des entreprises de la Plaine de l’Ain','Safran, EDF, Tr
 z('installer','S’installer ou travailler dans la Plaine de l’Ain','Trouver un terrain, une équipe ou une maison dans la Plaine de l’Ain.',AFF.installer(lien),'ciel-vulbas')
 z('rencontres','Rencontres entre entreprises de la Plaine de l’Ain','Rencontrer un voisin de zone, un fournisseur ou une école dans la Plaine de l’Ain.',AFF.rencontres(lien),'place')
 # Racine : choisit la langue du visiteur ; adresses courtes /china, /france, /english
-def saut(vers,js='',racine=False):return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Visit Plaine</title>{"" if OUVERT and PUBLIC and racine else "<meta name=robots content=noindex>"}<link rel="canonical" href="{URL}{vers}"><link rel="icon" href="/icone.svg">{js}<noscript><meta http-equiv="refresh" content="0;url={vers}"></noscript></head><body style="font:18px/2 sans-serif;padding:40px"><a href="/en/">English</a><br><a href="/zh/">中文</a><br><a href="/fr/">Français</a></body></html>'
+def saut(vers,js='',racine=False):return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Visit Plaine</title>{"" if OUVERT and PUBLIC else "<meta name=robots content=noindex>"}<link rel="canonical" href="{URL}{vers}"><link rel="icon" href="/icone.svg">{js}<noscript><meta http-equiv="refresh" content="0;url={vers}"></noscript></head><body style="font:18px/2 sans-serif;padding:40px"><a href="/en/">English</a><br><a href="/zh/">中文</a><br><a href="/fr/">Français</a></body></html>'
 open(R+'/index.html','w').write(saut('/en/',"<script>const q=new URLSearchParams(location.search).get('lang'),n=(q||navigator.language||'en').slice(0,2).toLowerCase();location.replace('/'+(n=='fr'||n=='zh'?n:'en')+'/')</script>",True))
 for a in L:open(f'{R}/{a}/perouges.html','w').write(saut(f'/{a}/perouges/',f"<script>location.replace('/{a}/perouges/')</script>"))
 for a,b in(('china','zh'),('cn','zh'),('france','fr'),('english','en')):os.makedirs(f'{R}/{a}',exist_ok=True);open(f'{R}/{a}/index.html','w').write(saut(f'/{b}/',f"<script>location.replace('/{b}/')</script>"))

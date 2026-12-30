@@ -4,7 +4,7 @@ import portes as P
 W='contact@visitplaine.fr'
 # date affichée, titre, une phrase, photo, source, adresse
 ACT=[
-('Projet, 2030','Safran veut fabriquer ses freins d’avion ici','450 millions d’euros et 250 emplois annoncés d’ici 2036, à Saint-Vulbas. L’usine n’est pas encore construite.','ciel-vulbas','Le Journal des Entreprises','https://www.lejournaldesentreprises.com/article/safran-fait-atterrir-sa-nouvelle-usine-de-freins-carbone-dans-la-plaine-de-lain-2124734'),
+('Projet, 2030','Safran veut fabriquer ses freins d’avion ici','450 millions d’euros à Saint-Vulbas. 70 emplois à l’ouverture, 125 à pleine capacité. L’usine n’est pas encore construite.','ciel-vulbas','Bilan de la concertation, août 2026','https://www.debatpublic.fr/sites/default/files/2026-08/260817%20Bilan_4U%20Safran%20PDF%20def.pdf'),
 ('Mai 2026','Le parc repasse les 8 000 emplois','176 postes de plus en un an. L’industrie en a créé 149.','ciel-parc','Le Journal des Entreprises','https://www.lejournaldesentreprises.com/breve/le-pipa-repasse-le-cap-des-8-000-emplois-2142510'),
 ('Août 2026','Près de 1 100 élèves ingénieurs en piste à Transpolis','56 équipes, et des voitures construites de leurs mains.','ciel-remens','Formula Student, communauté de communes','https://cc-plainedelain.fr/economie/formula-student/'),
 ('En attente','EDF veut deux nouveaux réacteurs au Bugey','Le débat public s’est tenu du 28 janvier au 15 mai 2025. Il manque les autorisations.','ciel-vulbas','Communauté de communes','https://cc-plainedelain.fr/entreprendre/les-grands-projets/epr-2/'),

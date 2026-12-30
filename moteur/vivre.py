@@ -2,12 +2,16 @@
 import json,os
 ICI=os.path.dirname(os.path.abspath(__file__))
 # jour (1 = lundi), commune, lieu, début, fin (heures) ; None = pas d'horaire précis publié
-MAR=[(1,'Lagnieu','Place de l’Industrie',None,None),(1,'Blyes','Place du Prieuré',17,18.5),(2,'Villebois','Place des Verchères',9,12),(3,'Ambérieu-en-Bugey','Place du Champ-de-Mars',7,12.5),(3,'Meximieux','Place du Lieutenant-Giraud',7,12),(3,'Lhuis','Place du Champ-de-Mars',8,None),(5,'Lagnieu','Place de la Liberté',None,None),(5,'Ambronay','',None,None),(5,'Douvres','Place du village',8,12),(5,'Saint-Rambert-en-Bugey','Place des Écoles',15.5,18.5),(5,'Saint-Éloi','Sous la halle',16,19),(5,'Saint-Jean-de-Niost','Place de Vavres',16,20),(6,'Ambérieu-en-Bugey','Place du Champ-de-Mars',7,12.5),(6,'L’Abergement-de-Varey','',8,12),(7,'Loyettes','Place des Mariniers',8,13),(7,'Villieu-Loyes-Mollon','Place Saint-Pierre',8,12)]
+MAR=[(1,'Lagnieu','Place de l’Industrie',None,None),(1,'Blyes','Place du Prieuré',17,18.5),(2,'Villebois','Place des Verchères',9,12),(3,'Ambérieu-en-Bugey','Place du Champ-de-Mars',7,12.5),(3,'Meximieux','Place du Lieutenant-Giraud',7,12),(3,'Lhuis','Place du Champ-de-Mars',8,None),(5,'Lagnieu','Place de la Liberté',None,None),(5,'Ambronay','',None,None),(5,'Douvres','Place du village',8,12),(5,'Saint-Rambert-en-Bugey','Place des Écoles',15.5,18.5),(5,'Saint-Éloi','Sous la halle',16,19),(5,'Saint-Jean-de-Niost','Place de Vavres',16,19),(6,'Ambérieu-en-Bugey','Place du Champ-de-Mars',7,12.5),(6,'L’Abergement-de-Varey','',8,12),(7,'Loyettes','Place des Mariniers',8,13),(7,'Villieu-Loyes-Mollon','Place Saint-Pierre',8,12)]
 SANS=[('2027-01-01','Lagnieu')]   # marchés annulés, annoncés par la mairie
 J=[[8.5,12],[13.5,18]];A=[[13.5,18]]   # journée, après-midi
 DEC=[('Ambérieu-en-Bugey',[J]*6),('Lagnieu',[J]*6),('Lhuis',[A,0,A,0,J,J]),('Loyettes',[A,A,J,A,J,J]),('Meximieux',[J]*6),('Saint-Rambert-en-Bugey',[A,A,A,J,J,J]),('Villebois',[A,0,A,A,J,J])]
 FERIES=['2026-12-25','2027-01-01','2027-03-29','2027-05-01','2027-05-06','2027-05-08','2027-05-17','2027-07-14','2027-08-15','2027-11-01','2027-11-11','2027-12-25']
 AMB='https://ville-amberieuenbugey.fr/'
+# fermetures annoncées par les mairies : premier jour, dernier jour, heure de fermeture (0 = toute la journée)
+CLO={"Ambérieu-en-Bugey": [["2026-12-31", "2026-12-31", 12]], "Bettant": [["2026-12-31", "2026-12-31", 0]], "Briord": [["2026-12-24", "2027-01-03", 0]], "Douvres": [["2026-12-30", "2027-01-03", 0]], "Lagnieu": [["2026-12-31", "2026-12-31", 16.5], ["2027-01-02", "2027-01-02", 0]], "Leyment": [["2027-01-02", "2027-01-02", 0]], "Meximieux": [["2026-12-31", "2026-12-31", 13], ["2027-01-02", "2027-01-02", 0]], "Serrières-de-Briord": [["2026-12-31", "2027-01-03", 0]], "Torcieu": [["2026-12-21", "2027-01-04", 0]]}
+# mairies dont les horaires n'ont pas pu être confirmés sur leur propre site le 30/12/2026
+DOUTE=["Arandas", "Argis", "Bénonces", "Chazey-sur-Ain", "Conand", "Joyeux", "Lhuis", "Nivollet-Montgriffon", "Oncieu", "Ordonnaz", "Saint-Vulbas", "Seillonnaz", "Souclin"]
 # titre, détail, jour de fin (la ligne disparaît le lendemain), source, adresse. En français : ce sont des informations locales.
 INFOS=[
 ('Déchèteries fermées','Du 31 décembre à midi au 1er janvier inclus.','2027-01-01','Communauté de communes','https://cc-plainedelain.fr/evenement/fermetures-des-decheteries/'),
@@ -24,9 +28,9 @@ h=('Vivre ici.','Living here.','在这里生活。'),p=('Le marché du jour, la 
 auj=('Aujourd’hui','Today','今天'),mar=('Les marchés','Markets','集市'),dec=('Les déchèteries','Recycling centres','垃圾回收站'),
 sem=('Les marchés de la semaine','Markets this week','本周集市'),info=('À noter','',''),mai=('Votre mairie','Your town hall','您的市政厅'),
 ch=('Choisissez votre commune','Choose your town','选择您所在的市镇'),aide=('Un coup de main','Getting help','获取帮助'),
-s1=('Marchés : Plaine de l’Ain Tourisme et Ville de Lagnieu. Les jours fériés, vérifiez auprès de la mairie.','Markets: Plaine de l’Ain Tourisme and the town of Lagnieu. On public holidays, check with the town hall.','集市信息：Plaine de l’Ain Tourisme 与拉尼厄市政府。节假日请向市政厅确认。'),
+s1=('Marchés : www.plainedelain-tourisme.com, droits réservés, et Ville de Lagnieu. Les jours fériés, vérifiez auprès de la mairie.','Markets: Plaine de l’Ain Tourisme and the town of Lagnieu. On public holidays, check with the town hall.','集市信息：Plaine de l’Ain Tourisme 与拉尼厄市政府。节假日请向市政厅确认。'),
 s2=('Déchèteries : communauté de communes, horaires hors été.','Recycling centres: local authority, hours outside summer.','垃圾回收站：市镇联合体，非夏季时间。'),
-s3=('Horaires des mairies : service-public.gouv.fr, licence ouverte.','Town hall hours: service-public.gouv.fr, open licence.','市政厅时间：service-public.gouv.fr，开放许可。'),
+s3=('Horaires des mairies : service-public.gouv.fr, licence ouverte, et sites des mairies lus le 30 décembre 2026.','Town hall hours: service-public.gouv.fr, open licence.','市政厅时间：service-public.gouv.fr，开放许可。'),
 matin=('le matin','morning','上午'),
 A=((('Vos papiers et vos droits, avec quelqu’un','Paperwork, with someone to help','有人协助办理手续'),'France Services','https://cc-plainedelain.fr/les-services/solidarite-et-proximite/les-maisons-france-services/'),(('Un minibus à 2,50 €, sur réservation','A minibus for €2.50, booked ahead','预约小巴，2.50 欧元'),'Touquan','https://cc-plainedelain.fr/les-services/se-deplacer/touquan-transport-a-la-demande/'),(('Jour de collecte et tri','Bin days and sorting','垃圾收集日与分类'),'Communauté de communes','https://cc-plainedelain.fr/les-services/gerer-vos-dechets/les-calendriers-de-collecte/'),(('Un emploi près de chez vous','A job nearby','附近的工作'),'Parc industriel','https://www.plainedelain.fr/emploi/')),
 tr=('Les prochains trains','Next trains','下一班火车'),
@@ -43,7 +47,7 @@ def plage(i,a,b):
   if b is None:return ('dès '+hr(0,a),'from '+hr(1,a),hr(2,a)+' 起')[i]
   return hr(i,a)+(' à ','–','–')[i]+hr(i,b)
 def mairies():return json.load(open(ICI+'/mairies.json'))
-SOIN=((('Danger immédiat','Le SAMU','15'),('Danger immédiat, partout en Europe','Depuis un portable, même étranger','112'),('Urgences à Ambérieu, 24 h/24','Hôpital privé d’Ambérieu','04 74 38 95 95'),('Pharmacie de garde','La nuit, le dimanche, les jours fériés','3237')),
+SOIN=((('Danger immédiat','Le SAMU','15'),('Danger immédiat, partout en Europe','Depuis un portable, même étranger','112'),('Urgences à Ambérieu, 24 h/24','Hôpital privé d’Ambérieu','04 74 38 95 95'),('Pharmacie de garde','La nuit, le dimanche, les jours fériés. 0,35 € la minute, gratuit sur 3237.fr','3237')),
 (('Life-threatening emergency','Ambulance and doctors (SAMU)','15'),('Any emergency, anywhere in Europe','Works from any mobile','112'),('Emergency room in Ambérieu, 24 hours','Hôpital privé d’Ambérieu','04 74 38 95 95'),('Duty pharmacy','At night, on Sundays and public holidays','3237')),
 (('生命危险','急救中心（SAMU）','15'),('欧洲通用紧急电话','任何手机均可拨打','112'),('安贝略急诊，24 小时','Hôpital privé d’Ambérieu','04 74 38 95 95'),('值班药房','夜间、周日及节假日','3237')))
 FS=(('Ambérieu-en-Bugey','5 rue Berthelot','09 70 21 19 25',('Lundi, mercredi, jeudi : 8 h 45 à 12 h 15, 13 h 30 à 16 h 45','Mardi : 8 h 45 à 12 h 15','Vendredi : 8 h 45 à 12 h 15, 13 h 30 à 16 h 15')),
@@ -63,7 +67,7 @@ def js():return '<script>{const D='+json.dumps(donnees(),ensure_ascii=False,sepa
 def commune(h='h2'):
   return f'<section class="com" id="mairie"><div class="vue"><img id="vue" src="/medias/ciel-lagnieu-1280.webp" alt="Votre commune, vue du ciel"></div><div class="d"><{h}>Votre commune</{h}><label for="com" class="src" style="position:absolute;clip-path:inset(50%)">Choisissez votre commune</label><select id="com">'+''.join(f'<option{" selected" if m[0]=="Lagnieu" else ""}>{m[0]}</option>' for m in mairies())+'</select><div id="ma" role="status"></div></div></section>'
 def ouvert():return '<section class="jour" id="aujourdhui"><h2>Ouvert aujourd’hui</h2><div><ul id="mj"></ul><ul id="dj"></ul></div></section>'
-NUM='<section class="num"><div><b><a href="tel:15">15</a></b><span>Le SAMU</span></div><div><b><a href="tel:17">17</a></b><span>La police, la gendarmerie</span></div><div><b><a href="tel:112">112</a></b><span>Partout en Europe</span></div><div><b><a href="tel:3237">3237</a></b><span>La pharmacie de garde</span></div></section>'
+NUM='<section class="num"><div><b><a href="tel:15">15</a></b><span>Le SAMU</span></div><div><b><a href="tel:18">18</a></b><span>Les pompiers</span></div><div><b><a href="tel:17">17</a></b><span>La police, la gendarmerie</span></div><div><b><a href="tel:112">112</a></b><span>Partout en Europe</span></div><div><b><a href="tel:3237">3237</a></b><span>La pharmacie de garde, 0,35 € la minute. Gratuit sur 3237.fr</span></div></section>'
 def notes():return '<section class="sec deux notes"><div><h2>À noter</h2></div><div class="liste regles">'+''.join(f'<div data-fin="{f}"><h3>{a}</h3><p>{d} <a class="src" style="text-decoration:underline" href="{u}" rel="noopener">{s}</a></p></div>' for a,d,f,s,u in INFOS)+'</div></section>'
 def accueil(lien,date):
   return f'<section class="film court">{img("pont","max(100vw,120vh)",True,leg("pont",0))}<div><h1 id="jour">Vivre ici.</h1><p>L’Albarine, à Saint-Rambert-en-Bugey.</p></div></section>'+ouvert()\

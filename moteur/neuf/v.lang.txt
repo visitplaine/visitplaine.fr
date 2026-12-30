@@ -16,47 +16,11 @@
 ---
 '上午，漫步小巷，尝一块糖饼。'
 ===
-'À 11 min de route. Une marche dans le parc.'
----
-'11 min by car. A walk in the park.'
----
-'驾车 11 分钟。在园林里散步。'
-===
-'À 14 min. L’église peinte, puis le bord de l’eau.'
----
-'14 min away. The painted church, then the water’s edge.'
----
-'驾车 14 分钟。先看彩绘教堂，再到水边。'
-===
-'Le matin, le cloître de l’abbaye.'
----
-'In the morning, the abbey cloister.'
----
-'上午，参观修道院回廊。'
-===
-'À 22 min de route. La forteresse, à pied. Horaires à vérifier l’hiver.'
----
-'22 min by car. The fortress, on foot. Check opening times in winter.'
----
-'驾车 22 分钟。步行上要塞。冬季请先确认开放时间。'
-===
-'À 26 min. La vallée, puis la cascade.'
----
-'26 min away. The valley, then the waterfall.'
----
-'驾车 26 分钟。先游河谷，再看瀑布。'
-===
 'Le matin, au bord des étangs.'
 ---
 'In the morning, by the ponds.'
 ---
 '上午，在池塘边。'
-===
-'À 37 min de route. Les vignes du cerdon.'
----
-'37 min by car. The cerdon vineyards.'
----
-'驾车 37 分钟。Cerdon 葡萄园。'
 ===
 'Une demi-journée à Pérouges'
 ---
@@ -94,23 +58,11 @@
 ---
 .trim()
 ===
-'Une journée':'Une demi-journée')+' à Pérouges, sans voiture'
----
-'One day':'Half a day')+' in Pérouges, no car needed'
----
-'佩鲁日一日游':'佩鲁日半日游')+'，无需开车'
-===
 'Départ de Genève':'Départ de Lyon Part-Dieu'
 ---
 'Leave Geneva':'Leave Lyon Part-Dieu'
 ---
 '从日内瓦出发':'从里昂 Part-Dieu 站出发'
-===
-'Ambérieu. On change pour Meximieux-Pérouges':'Meximieux-Pérouges. 20 minutes à pied'
----
-'Ambérieu. Change for Meximieux-Pérouges':'Meximieux-Pérouges. Then a 20-minute walk'
----
-'Ambérieu。换乘前往 Meximieux-Pérouges':'Meximieux-Pérouges。步行 20 分钟'
 ===
 'Vous entrez dans la cité'
 ---
@@ -118,53 +70,17 @@
 ---
 '走进古城'
 ===
-'Le train du retour part d’Ambérieu':'Le train du retour, à Meximieux-Pérouges'
----
-'Your train back, from Ambérieu':'Your train back, from Meximieux-Pérouges'
----
-'从 Ambérieu 乘返程火车':'从 Meximieux-Pérouges 乘返程火车'
-===
 'La rue des Rondes fait le tour de la cité.',arr?'vers '+hm(arr):'En arrivant','venelle','Les rues'
 ---
 'Rue des Rondes goes all the way round the old town.',arr?'around '+hm(arr):'On arrival','venelle','The lanes'
 ---
 '沿 rue des Rondes 可绕古城一圈。',arr?'约 '+hm(arr):'抵达后','venelle','小巷'
 ===
-'Au beurre et au sucre, encore tiède.',d?'À midi':'Ensuite','galette','La galette'
----
-'Butter and sugar, still warm.',d?'At noon':'Next','galette','The galette'
----
-'黄油与糖，趁热吃。',d?'中午':'接着','galette','糖饼'
-===
-'Côté sud, on voit toute la colline.','Avant de repartir','colline','La vue'
----
-'From the south, you see the whole hill.','Before you leave','colline','The view'
----
-'从南侧可看到整座山丘。','返程之前','colline','远景'
-===
-+', en voiture'
----
-+', by car'
----
-+'，驾车'
-===
-'Sans voiture, on reste à Pérouges. '+(d>1?'Pour la suite, il en faut une. ':'Pour voir la rivière le même jour, il en faut une. ')
----
-'Without a car, you stay in Pérouges. '+(d>1?'For the rest, you need one. ':'To see the river the same day, you need one. ')
----
-'不开车可留在佩鲁日。'+(d>1?'后面的行程需要驾车。':'若想当天去河边，则需要驾车。')
-===
 'Voir le programme en voiture'
 ---
 'See the plan by car'
 ---
 '查看驾车行程'
-===
-m.match(/(\d+) min/)
----
-m.match(/(\d+) min/)
----
-m.match(/(\d+) 分钟/)
 ===
 'rentrez par le train du soir','rentrez quand vous voulez'
 ---
@@ -238,23 +154,11 @@ n+' adult'+(n>1?'s':'')+', full fare'+(n>1?', '+eur(p*2)+' each':'')+'.'
 ---
 n+' 位成人，全价'+(n>1?'，每人 '+eur(p*2):'')+'。'
 ===
-'Les horaires de ce jour ne sont pas encore publiés.':'Pas de train direct ce jour-là.'
----
-'The timetable for that day is not out yet.':'No direct train that day.'
----
-'当天时刻表尚未公布。':'当天没有直达火车。'
-===
 'Je pars de '+(ch?'Genève':'Lyon Part-Dieu')
 ---
 'I leave '+(ch?'Geneva':'Lyon Part-Dieu')
 ---
 '去程，'+(ch?'日内瓦':'里昂 Part-Dieu')+'发车'
-===
-'Je rentre, de '+(ch?'Ambérieu':'Meximieux-Pérouges')
----
-'I come back, from '+(ch?'Ambérieu':'Meximieux-Pérouges')
----
-'返程，'+(ch?'Ambérieu':'Meximieux-Pérouges')+' 发车'
 ===
 'De Genève, on change à Ambérieu.'
 ---
@@ -315,12 +219,6 @@ NB+'分钟')
 //Visit Plaine//EN
 ---
 //Visit Plaine//ZH
-===
-'Train de '+a[0]+(b?'\\, retour à '+b[0]:'')+'. '
----
-'Train at '+a[0]+(b?'\\, back at '+b[0]:'')+'. '
----
-'火车 '+a[0]+(b?'，返程 '+b[0]:'')+'。'
 ===
 visitplaine.fr/fr/
 ---
@@ -513,3 +411,135 @@ d.append(jour(e.a,{weekday:'long'}),el('strong',jour(e.a,{day:'numeric'})),jour(
 d.append(jour(e.a,{weekday:'long'}),el('strong',jour(e.a,{day:'numeric'})),jour(e.a,{month:'long'}))
 ---
 d.append(jour(e.a,{month:'short'}),el('strong',jour(e.a,{day:'numeric'})),jour(e.a,{weekday:'long'}))
+===
+'À 15 min de route. Une marche dans le parc.'
+---
+'15 min by car. A walk in the park.'
+---
+'驾车约 15 分钟。在园林里散步。'
+===
+'À 20 min. L’église peinte, puis le bord de l’eau.'
+---
+'20 min away. The painted church, then the water’s edge.'
+---
+'驾车约 20 分钟。先看彩绘教堂，再到水边。'
+===
+'Le matin, le cloître de l’abbaye et le village.'
+---
+'In the morning, the abbey cloister and the village.'
+---
+'上午，参观修道院回廊和村庄。'
+===
+'À 25 min de route. La forteresse, à pied.'
+---
+'25 min by car. The fortress, on foot.'
+---
+'驾车约 25 分钟。步行上要塞。'
+===
+'À 40 min. La vallée, puis la cascade.'
+---
+'40 min away. The valley, then the waterfall.'
+---
+'驾车约 40 分钟。先游河谷，再看瀑布。'
+===
+'À 40 min de route. Les vignes du cerdon.'
+---
+'40 min by car. The cerdon vineyards.'
+---
+'驾车约 40 分钟。Cerdon 葡萄园。'
+===
+'À 25 min de route. Château fermé ce jour-là. Les sentiers autour restent ouverts.'
+---
+'25 min by car. The castle is closed that day. The trails around it stay open.'
+---
+'驾车约 25 分钟。城堡当天不开放，周围步道可照常行走。'
+===
+['Une demi-journée à Pérouges, sans voiture','Une journée à Pérouges, sans voiture','Deux jours sans voiture']
+---
+['Half a day in Pérouges, no car needed','One day in Pérouges, no car needed','Two days without a car']
+---
+['佩鲁日半日游，无需开车','佩鲁日一日游，无需开车','两日游，无需开车']
+===
+'Ambérieu. On change, départ à '+he(a[3])
+---
+'Ambérieu. Change here, next train at '+he(a[3])
+---
+'Ambérieu。在此换乘，'+he(a[3])+' 发车'
+===
+'Meximieux-Pérouges. 20 minutes à pied'
+---
+'Meximieux-Pérouges. Then a 20-minute walk'
+---
+'Meximieux-Pérouges。步行 20 分钟'
+===
+'Le train du retour, à Meximieux-Pérouges'
+---
+'Your train back, from Meximieux-Pérouges'
+---
+'从 Meximieux-Pérouges 乘返程火车'
+===
+'Au beurre et au sucre, encore tiède.',d?'L’après-midi':'Ensuite','galette','La galette'
+---
+'Butter and sugar, still warm.',d?'In the afternoon':'Next','galette','The galette'
+---
+'黄油与糖，趁热吃。',d?'下午':'接着','galette','糖饼'
+===
+'Côté sud, on voit toute la colline.',vue?'vers '+hm(Math.round(vue/5)*5):d?'Avant la nuit':'Avant de repartir','colline','La vue'
+---
+'From the south, you see the whole hill.',vue?'around '+hm(Math.round(vue/5)*5):d?'Before dark':'Before you leave','colline','The view'
+---
+'从南侧可看到整座山丘。',vue?'约 '+hm(Math.round(vue/5)*5):d?'天黑之前':'返程之前','colline','远景'
+===
+'Le matin, refaites le tour au calme.','Le matin'
+---
+'Walk the lanes again while it is quiet.','In the morning'
+---
+'清晨安静时，再走一圈。','上午'
+===
+'La marche de septembre 1944, dans la ville, tout près de la gare.','Ensuite','ciel-meximieux','Meximieux','/fr/meximieux-1944/'
+---
+'The September 1944 walk through the town, close to the station.','Next','ciel-meximieux','Meximieux','/en/meximieux-1944/'
+---
+'1944 年 9 月战役徒步路线，就在车站附近的城里。','接着','ciel-meximieux','Meximieux','/zh/meximieux-1944/'
+===
+'Le train du retour part de Meximieux-Pérouges à '+he(b[0])+'.'
+---
+'Your train back leaves Meximieux-Pérouges at '+he(b[0])+'.'
+---
+'返程火车 '+he(b[0])+' 从 Meximieux-Pérouges 发车。'
+===
+'Pour Ambronay, les Allymes et l’Albarine, il faut une voiture. ':'Pour voir la rivière le même jour, il faut une voiture. '
+---
+'For Ambronay, Les Allymes and the Albarine, you need a car. ':'To see the river the same day, you need a car. '
+---
+'前往 Ambronay、Les Allymes 和 Albarine 需要驾车。':'若想当天去河边，则需要驾车。'
+===
+'Il est déjà tard pour la suite du programme aujourd’hui.':'La nuit tombe bientôt. Choisissez demain.'
+---
+'It is already late for the rest of the plan today.':'It will be dark soon. Choose tomorrow.'
+---
+'今天时间已晚，来不及完成后面的行程。':'天快黑了，请选择明天。'
+===
+'Choisissez une autre date.'
+---
+'Choose another date.'
+---
+'请选择其他日期。'
+===
+'Les horaires de ce jour ne sont pas encore publiés.':le.value==IS?'Plus de train utile aujourd’hui. Choisissez demain.':'Pas de train qui laisse le temps de visiter.'
+---
+'The timetable for those days is not out yet.':le.value==IS?'No useful train left today. Choose tomorrow.':'No train leaves enough time for a visit.'
+---
+'所选日期的时刻表尚未公布。':le.value==IS?'今天已没有合适的火车，请选择明天。':'没有能留出足够游览时间的火车。'
+===
+'Je rentre, de Meximieux-Pérouges'
+---
+'I come back, from Meximieux-Pérouges'
+---
+'返程，Meximieux-Pérouges 发车'
+===
+'Train de '+a[0]+(b?'\\, retour à '+b[0]:'')+'. '
+---
+'Train at '+a[0]+(b?'\\, back at '+b[0]:'')+'. '
+---
+'火车 '+a[0]+(b?'，返程 '+b[0]:'')+'。'

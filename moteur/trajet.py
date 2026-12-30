@@ -4,7 +4,7 @@ from urllib.parse import quote
 T=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/trajets.json'));PX=T['prix'];MN=T['minutes']
 GARE=dict(mex=('Meximieux - Pérouges','87723585'),vil=('Villars-les-Dombes','87723759'),amb=('Ambérieu-en-Bugey','87743716'),lyo=('Lyon Part Dieu','87723197'),gve=('Genève','85010082'))
 # lieu : gare, fin du trajet (à pied, en taxi, sur place), minutes, voiture depuis Lyon, dernier bon train du soir vers Lyon et vers Genève
-VERS=dict(perouges=('mex','pied',20,37,'20:16','18:59'),ambronay=('amb','taxi',9,47,'22:02','21:05'),chazey=('mex','taxi',8,37,'20:16','18:59'),allymes=('amb','taxi',17,58,'22:02','21:05'),bugey=('amb','taxi',10,45,'22:02','21:05'),albarine=('amb','taxi',22,63,'22:02','21:05'),confluence=('mex','taxi',11,33,'20:16','18:59'),dombes=('vil','la',0,41,'20:13','18:48'))
+VERS=dict(perouges=('mex','pied',20,37,'20:16','16:45'),ambronay=('amb','taxi',9,47,'22:02','17:05'),chazey=('mex','taxi',8,37,'20:16','16:45'),allymes=('amb','taxi',17,58,'22:02','17:05'),bugey=('amb','taxi',10,45,'22:02','17:05'),albarine=('amb','taxi',22,63,'22:02','17:05'),confluence=('mex','taxi',11,33,'20:16','16:45'),dombes=('vil','la',0,41,'20:13','18:48'))
 DE=(('lys',('Aéroport de Lyon','Lyon airport','里昂机场'),'Aéroport de Lyon-Saint-Exupéry'),('gva',('Aéroport de Genève','Geneva airport','日内瓦机场'),'Aéroport de Genève'),('lyon',('Lyon centre','Central Lyon','里昂市区'),'Gare de Lyon Part-Dieu'))
 X=dict(
  t=('Dites-nous d’où vous partez.','Tell us where you start.','告诉我们您从哪里出发。'),
