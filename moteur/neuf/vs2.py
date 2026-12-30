@@ -11,30 +11,32 @@ LOUPE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" 
 L=[('perouges','Pérouges','perouges-lierre','37 min','50% 60%'),('ambronay','Ambronay','cloitre','47 min','50% 60%'),('allymes','Les Allymes','allymes','58 min','62% 40%'),('albarine','L’Albarine','eau','1 h 03','70% 60%'),('confluence','La confluence','fresque','33 min','50% 60%'),('bugey','Le Bugey','vignes','45 min','40% 70%')]
 COT=dict(perouges='g',ambronay='g',allymes='d',albarine='g',confluence='d',bugey='d')
 E=[('voir','Vieilles pierres','portail'),('albarine','Au bord de l’eau','pont'),('balades','Marcher, pédaler','leyment-bois'),('perouges','À goûter','galette')]
-JO=[('depuis-lyon','Pérouges','Une demi-journée, en train','place','40% 60%'),('meximieux-1944','Meximieux 1944','Une heure, à pied dans la ville','plaque-merci','50% 50%'),('un-week-end','Un week-end à la française','Deux jours, en train','perouges-soir','50% 60%')]
-JO_FR=[('meximieux-1944','Meximieux 1944','Une heure, à pied dans la ville','plaque-merci','50% 50%'),('balades','Cinq balades','De 1,2 à 9 km','leyment-bois','50% 60%'),('voir','Onze lieux, avec l’utile','Horaires, parking, toilettes','allymes-mur','50% 50%')]
 ob=lambda k,o,sz,alt='':im(k,alt,sz,True,f' style="object-position:{o}"')
-def corps(H,i):
-  def lieu(k,n,p,x,o):return f'<a class="v l-{k}" data-k="{k}" href="/fr/{k}/"><div class="im">{ob(p,o,"(max-width:700px) 50vw, 33vw")}</div><h3 lang="fr">{n}</h3><p>{x}</p></a>'
+LX=[('ambronay','Ambronay','Commencez par le cloître, puis poussez la porte de l’église.','cloitre','47 min','60% 50%',''),('allymes','Les Allymes','Garez-vous au hameau, puis montez dix minutes à pied.','allymes','58 min','66% 50%','et'),('albarine','L’Albarine','Une boucle facile de 3,5 km. Prenez de bonnes chaussures.','eau','1 h 03','62% 50%',''),('confluence','La confluence','Dans l’église, des peintures restées cachées sous l’enduit jusqu’en 1959.','fresque','33 min','50% 50%',''),('bugey','Le Bugey','Des vignes, et le cerdon, un rosé à bulles.','vignes','45 min','50% 50%','la'),('balades','Cinq balades','De 1,2 à 9 km. La plus courte fait le tour d’un lac.','leyment-bois','','50% 50%','et')]
+def plan_(H):
   sv=re.search(r'<svg viewBox="262 92 696 420"[\s\S]*?</svg>',H).group()
   pos={k:(a,b) for k,a,b in re.findall(r'class="pin \w" data-k="(\w+)" style="left:([\d.]+)%;top:([\d.]+)%"',H)}
-  pins=''.join(f'<a class="pin {COT[k]}" data-k="{k}" href="/fr/{k}/" style="left:{pos[k][0]}%;top:{pos[k][1]}%" lang="fr"><i></i>{n}</a>' for k,n,p,x,o in L)
-  carte=f'<div class="c carte"><div class="vers"><span></span><span><b>Genève</b>, à l’est</span></div><div class="plan">{sv}{pins}</div><div class="vers"><span><b>Lyon</b>, à l’ouest</span><span>Les 53 communes</span></div></div>'
-  c=[lieu(*l) for l in L]
-  FR=re.search(r'<svg class="fr"[\s\S]*?</svg>',H).group();pth=re.search(r'<path[^>]*/>',FR).group()
-  FRANCE=f'<svg viewBox="2 0 146 124" role="img" aria-label="La Plaine de l’Ain sur la carte de France, à l’est, entre Lyon et Genève">{pth}<circle class="v" cx="64" cy="29.300" r="1.300"/><text x="60.500" y="31.200" text-anchor="end">Paris</text><circle class="v" cx="84.500" cy="66.500" r="1.300"/><text x="81.500" y="68.600" text-anchor="end">Lyon</text><circle class="v" cx="95.300" cy="61.200" r="1.300"/><text x="98.500" y="60">Genève</text><circle class="nous" cx="89.500" cy="64.300" r="2.900"/><path class="ln" d="M91.300 67.200L97 75.500"/><text x="97.500" y="80.500">Pérouges</text></svg>'
+  return f'<div class="plan">{sv}'+''.join(f'<a class="pin {COT[k]}" data-k="{k}" href="/fr/{k}/" style="left:{pos[k][0]}%;top:{pos[k][1]}%" lang="fr"><i></i>{n}</a>' for k,n,p,x,o in L)+'</div>'
+def corps(H,i):
   V=dict(TUILES=''.join(f'<a class="tu" href="/fr/{k}/"><div class="im">{ob(p,o,"200px")}</div><span lang="fr">{n}</span></a>' for k,n,p,x,o in L),
     ENVIES=''.join(f'<a class="tu" href="/fr/{u}/"><div class="im">{im(p,"","240px")}</div><span>{n}</span></a>' for u,n,p in E),
-    LIEUX=c[0]+carte+''.join(c[1:]),PLANIF='<section class="s pj_" id="journee"><h2>Que faire de votre journée ?</h2>'+UT.bloc_journee(i)[0]+'</section>',JOURS='<section class="s" id="jours"><h2>'+'Et aussi'+'</h2><div class="idees">'+''.join(f'<a class="v" href="/fr/{u}/"><div class="im">{ob(p,o,"(max-width:700px) 40vw, 33vw")}</div><div><h3>{n}</h3><p>{x}</p></div></a>' for u,n,x,p,o in JO_FR)+'</div></section>',FRANCE=FRANCE,BAS=BAS,DR=DR,LOUPE=LOUPE,OIS=OIS,S='/fr/')
+    LIEUX=''.join(f'<a class="li {c}" href="/fr/{k}/"><div class="im">{ob(p,o,"(max-width:700px) 74vw, 40vw")}</div><h3{"" if k=="balades" else " lang=fr"}><span>{n}</span>'+(f'<small>{x}</small>' if x else '')+f'</h3><p>{t}</p></a>' for k,n,t,p,x,o,c in LX),
+    CARTE='<div class="crt"><p>53 communes, entre Lyon et Genève</p>'+plan_(H)+'</div>',BAS=BAS,DR=DR,LOUPE=LOUPE,OIS=OIS,S='/fr/')
   h=r('page.html');h=h[h.index('<body>')+6:h.index('<script>')]
-  h=re.sub(r'\{\{I:(\w+)\|([^}]*)\}\}',lambda m:im(m[1],m[2],'max(100vw,140vh)' if m[1]=='ruelle' else '(max-width:900px) 100vw,50vw',m[1]!='ruelle'),h)
+  h=re.sub(r'\{\{I:([\w-]+)\|([^}]*)\}\}',lambda m:im(m[1],m[2],'max(100vw,140vh)' if m[1]=='ruelle' else '100vw' if m[1]!='perouges-soir' else '(max-width:900px) 100vw,60vw',m[1]!='ruelle'),h)
+  h=h.replace('id="pro" ','id="pro" data-l="/fr/itineraires/" data-g="/fr/depuis-geneve/" ')
   for k,v in V.items():h=h.replace('{{'+k+'}}',v)
   assert '{{' not in h;return h
 def carte(H,i,f):
-  # la carte claire de l'accueil, seule, pour la page Voir
-  h=corps(H[0],0);a=h.index('<div class="c carte">');b=h.index('<a class="v l-ambronay"',a);h=h[a:b]
+  # la carte claire, seule, pour la page Voir
+  h=f'<div class="c carte"><div class="vers"><span></span><span><b>Genève</b>, à l’est</span></div>{plan_(H[0])}<div class="vers"><span><b>Lyon</b>, à l’ouest</span><span>Les 53 communes</span></div></div>'
   if i:h=re.sub(r'href="(/fr/[^"]*)"',lambda m:f'href="{f(m[1])}"',traduit(h,i))
   return '<section class="sec carte2">'+h+'</section>'
+FAQ=(('Peut-on venir sans voiture ?','À Pérouges, oui : 32 minutes de train depuis Lyon, puis 20 minutes à pied. Pour les autres lieux, la voiture est plus simple.'),('Faut-il payer pour entrer à Pérouges ?','Non. On entre dans la cité librement, tous les jours.'),('Combien de temps faut-il prévoir ?','Une demi-journée pour Pérouges. Deux jours pour ajouter Ambronay, les Allymes et la vallée de l’Albarine.'),('Quels papiers pour entrer en France ?','Union européenne et Suisse : une carte d’identité ou un passeport valide. Autres pays : la règle dépend du vôtre, elle est sur <a class="plus" href="https://france-visas.gouv.fr/" target="_blank" rel="noopener">France-Visas</a>.'))
+def questions(i):
+  # les questions, sur la page Venir
+  h=UT.feuille('base','lieux','journees')+'<div class="u" id="questions" style="padding-top:clamp(56px,6vw,96px);scroll-margin-top:60px"><section class="bloc"><h2>Questions</h2><div class="carte_ qu_">'+''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a,b in FAQ)+'</div></section></div>'
+  return traduit(h,i) if i else h
 LIGNES=[x.split('|') for x in r('html.txt').strip().split('\n')] if os.path.exists(ICI+'/vs/html.txt') else []
 def traduit(h,i):
   M={x[0]:x[i] for x in LIGNES};oubli=[]
@@ -55,7 +57,7 @@ def script(i):
   for b in r('js.txt').split('\n===\n'):
     x=b.strip('\n').split('\n---\n');assert len(x)==3,b
     assert x[0] in s,('introuvable',x[0]);s=s.replace(x[0],x[i])
-  reste=[m for m in re.findall(r"'[^'\n]*'|`[^`]*`",re.sub(r'(?m)^//.*|\s//.*$','',s)) if re.search('[éèêàçîôûÉÀ]|(?<![\\w.#-])(le|la|les|des|une|jour|pour|avec|votre)(?![\\w-])',re.sub('<[^>]+>','',m)) and not re.search(r'Pérouges|Ambérieu|Ambronay|Rhône|[?]de=|^.le.$',m)]
+  reste=[m for m in re.findall(r"'[^'\n]*'|`[^`]*`",re.sub(r'(?m)^//.*|\s//.*$','',s)) if re.search('[éèêàçîôûÉÀ]|(?<![\\w.#-])(le|la|les|des|une|jour|pour|avec|votre)(?![\\w-])',re.sub('<[^>]+>','',m)) and not re.search(r'Pérouges|Ambérieu|Ambronay|Rhône|[?]de=|^.(le|jour).$',m)]
   assert not reste,('français restant',i,reste)
   return s
 def trains(T):
@@ -80,9 +82,9 @@ def tout(H,vers,trajets):
     h=re.sub(r'<a href="#haut" lang="fr" aria-current="true">FR</a><a [^>]*>EN</a><a [^>]*>中文</a>','@@LG@@',h);assert h.count('@@LG@@')==2
     if i:
       h=h.replace('href="/fr/business/"','href="/fr/entreprises/"').replace('href="/fr/vivre-ici/"','href="/fr/tournages/"').replace('>Vivre ici<','>Tournages<')
-      f=vers(i);h=re.sub(r'href="(/fr/[^"]*)"',lambda m:f'href="{f(m[1])}"',traduit(h.replace('@@LG@@','<!--LG-->'),i)).replace('<!--LG-->','@@LG@@')
+      f=vers(i);h=re.sub(r'(href|data-[lg])="(/fr/[^"]*)"',lambda m:f'{m[1]}="{f(m[2])}"',traduit(h.replace('@@LG@@','<!--LG-->'),i)).replace('<!--LG-->','@@LG@@')
     h=h.replace('@@LG@@',langues(i));n='visiter'+('' if i==0 else '-'+l)
     open(A+n+'.js','w').write(f"const S='/{l}/';\n"+script(i))
-    O[i,'accueil']=dict(t=T[i],d=D[i],c=h+UT.bloc_journee(i)[1],at='',ph='ruelle',ld=None,css='visiter',sc=('visiter-trains',n))
+    O[i,'accueil']=dict(t=T[i],d=D[i],c=h,at='',ph='ruelle',ld=None,css='visiter',sc=('visiter-trains',n))
   return O
 def css():return r('style.css')

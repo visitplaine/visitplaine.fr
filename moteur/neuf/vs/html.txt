@@ -148,3 +148,23 @@ Que faire de votre journée ?|What to do with your day|如何安排您的一天�
 De 1,2 à 9 km|1.2 to 9 km|1.2 至 9 公里
 Onze lieux, avec l’utile|Eleven places, with the details|十一处景点与实用信息
 Horaires, parking, toilettes|Opening times, parking, toilets|开放时间、停车、卫生间
+Pérouges sur sa colline, au coucher du soleil|Pérouges on its hill, at sunset|日落时分，山丘上的佩鲁日
+Une cité du Moyen Âge, debout sur sa colline. On y monte à pied, depuis la gare ou depuis le lac.|A medieval town, still standing on its hill. You walk up, from the station or from the lake.|一座中世纪古城，至今矗立在山丘上。从火车站或湖边步行上山即到。
+Monter à Pérouges|Walk up to Pérouges|走上佩鲁日
+Le jour|The day|日期
+Le programme, heure par heure|The day, hour by hour|逐小时行程
+Une rue de Pérouges, un soir de décembre|A street in Pérouges, one December evening|十二月傍晚的佩鲁日街道
+Le mieux, c’est de rester dormir|Best of all, stay the night|最好住上一晚
+Un week-end, du samedi au dimanche|A weekend, Saturday to Sunday|周末两日，周六到周日
+Autour de Pérouges|Around Pérouges|佩鲁日周边
+Une plaque gravée en l’honneur des soldats de l’armée américaine|A plaque carved in honour of the soldiers of the American army|纪念美军士兵的石刻铭牌
+Meximieux, 1944|Meximieux, 1944|梅克西米约，1944
+Le 1er septembre, on se battait dans ces rues. La marche prend une heure.|On 1 September, there was fighting in these streets. The walk takes an hour.|9 月 1 日，这些街道上曾发生激战。步行路线约一小时。
+Suivre la marche|Follow the walk|沿路线步行
+Commencez par le cloître, puis poussez la porte de l’église.|Start with the cloister, then push open the church door.|先看回廊，再推开教堂的门。
+Garez-vous au hameau, puis montez dix minutes à pied.|Park in the hamlet, then walk up for ten minutes.|把车停在小村，再上坡步行十分钟。
+Une boucle facile de 3,5 km. Prenez de bonnes chaussures.|An easy 3.5 km loop. Wear good shoes.|轻松的 3.5 公里环线，请穿好走的鞋。
+Dans l’église, des peintures restées cachées sous l’enduit jusqu’en 1959.|In the church, paintings that stayed hidden under plaster until 1959.|教堂壁画一直藏在灰泥之下，直到 1959 年才被发现。
+De 1,2 à 9 km. La plus courte fait le tour d’un lac.|From 1.2 to 9 km. The shortest goes round a lake.|1.2 至 9 公里，最短的一条环湖而行。
+53 communes, entre Lyon et Genève|53 towns and villages, between Lyon and Geneva|53 个市镇，位于里昂与日内瓦之间
+le|on|日期

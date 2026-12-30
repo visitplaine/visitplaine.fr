@@ -34,24 +34,6 @@ eur=x=>x.toFixed(2)+N+'欧元'
 ---
 '暂无结果，请给我们写信。'
 ===
-A='13 h 30 à 18 h',B='10 h à 12 h 30 et 13 h 30 à 19 h'
----
-A='13:30 to 18:00',B='10:00 to 12:30 and 13:30 to 19:00'
----
-A='13:30 至 18:00',B='10:00 至 12:30 及 13:30 至 19:00'
-===
-s==IS?'aujourd’hui':s==DE?'demain':jour(s,
----
-s==IS?'today':s==DE?'tomorrow':'on '+jour(s,
----
-s==IS?'今天':s==DE?'明天':jour(s,
-===
-'Le château ouvre '+nx(na)+', de '+allymes(na).replace(/(\d) h( \d+)?/g,(m,p,q)=>p+N+'h'+(q?N+q.trim():''))+'.'
----
-'The castle opens '+nx(na)+', '+allymes(na)+'.'
----
-'城堡'+nx(na)+'开放，'+allymes(na)+'。'
-===
 'Aucun train ne convient ce jour-là. Choisissez une autre date.':'Les horaires de ce jour ne sont pas encore publiés.'
 ---
 'No train suits this day. Please choose another date.':'The timetable for this day is not out yet.'
