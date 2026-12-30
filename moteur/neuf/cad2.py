@@ -68,7 +68,7 @@ def vivre(v,noms,slug):
 
 def index(X,slug):
   # la recherche garde ses entrées ; leurs adresses suivent les nouveaux accueils
-  D={'/fr/#reserver':'/fr/agenda/','/fr/#preparer:train':'/fr/#venir','/fr/#preparer:avion':'/fr/venir/','/fr/#preparer:route':'/fr/#venir','/fr/#preparer:papiers':'/fr/#questions','/fr/#preparer:meteo':'/fr/#venir','/fr/#agenda:s':'/fr/#moment','/fr/#agenda:p':'/fr/agenda/','/fr/#agenda:0':'/fr/agenda/','/fr/#agenda:f':'/fr/agenda/','/fr/vivre-ici/#auj':'/fr/vivre-ici/marches/','/fr/vivre-ici/#noter':'/fr/vivre-ici/#savoir','/fr/vivre-ici/#direct':'/fr/vivre-ici/','/fr/business/#carte':'/fr/business/#entreprises','/fr/business/#ici':'/fr/entreprises/','/fr/vivre-ici/#besoins:1':'/fr/vivre-ici/sante/','/fr/vivre-ici/#besoins:2':'/fr/vivre-ici/demarches/','/fr/vivre-ici/#besoins:4':'/fr/vivre-ici/marches/'};O=[]
+  D={'/fr/#reserver':'/fr/agenda/','/fr/#preparer:train':'/fr/#venir','/fr/#preparer:avion':'/fr/venir/','/fr/#preparer:route':'/fr/#venir','/fr/#preparer:papiers':'/fr/#questions','/fr/#preparer:meteo':'/fr/#venir','/fr/#agenda:s':'/fr/agenda/','/fr/#agenda:p':'/fr/agenda/','/fr/#agenda:0':'/fr/agenda/','/fr/#agenda:f':'/fr/agenda/','/fr/vivre-ici/#auj':'/fr/vivre-ici/marches/','/fr/vivre-ici/#noter':'/fr/vivre-ici/#savoir','/fr/vivre-ici/#direct':'/fr/vivre-ici/','/fr/business/#carte':'/fr/business/#entreprises','/fr/business/#ici':'/fr/entreprises/','/fr/vivre-ici/#besoins:1':'/fr/vivre-ici/sante/','/fr/vivre-ici/#besoins:2':'/fr/vivre-ici/demarches/','/fr/vivre-ici/#besoins:4':'/fr/vivre-ici/marches/'};O=[]
   for x in X:
     u=x[1]
     if u in D:u=D[u]

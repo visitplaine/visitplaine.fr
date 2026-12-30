@@ -1,0 +1,9 @@
+const R=document.querySelector('.bd_'),$=q=>R.querySelector(q),B=[...R.querySelectorAll('.bd_o button')],iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),NOW=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),J=iso(NOW);
+const G=['grande-saint-vincent','passage-du-rallye-monte-carlo-historique','marche-artisanal-autour-de-la-cite','fete-des-fours','bal-et-feu-dartifice','fete-des-lumieres'],U=$('.bd_u');
+const V=X.e.filter(e=>e[0]>=J);$('.bd_n').textContent=V.length;const A=V.filter(e=>e.length>1),pro=e=>e[2]?e[2].find(d=>d>=J):e[1]>J?e[1]:J;
+if(U.dataset.fin<J){U.remove();$('.bd_c').classList.add('seul')}
+const W=(()=>{const d=new Date(NOW);while(d.getDay()%6)d.setDate(d.getDate()+1);const a=iso(d);if(d.getDay())d.setDate(d.getDate()+1);return[a,iso(d)]})(),we=e=>W.find(d=>e[2]?e[2].includes(d):d>=e[1]&&d<=e[0]);
+const tri=L=>L.filter(x=>x[0]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0),F={g:()=>tri(G.map(k=>A.find(e=>e[3]==k)).filter(Boolean).map(e=>[pro(e),e])).slice(0,6),w:()=>tri(A.map(e=>[we(e),e])).slice(0,5),f:()=>tri(A.filter(e=>e[7]&&(e[2]?e[2].length<9:e[1]==e[0])).map(e=>[pro(e),e])).slice(0,5),e:()=>X.p.filter(x=>x[0]>=J).map(x=>[x[0],[0,0,0,0,x[1],x[2]]])};
+function va(k){B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==k));const Z=$('.bd_l'),L=F[k]();Z.textContent='';if(!L.length){const p=document.createElement('p');p.textContent=X.t.o;Z.append(p)}
+L.forEach(([d,e])=>{const D=new Date(d+'T12:00'),el=(t,x)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;return n},a=el('a'),j=el('i',D.getDate()),s=el('span');a.className='bd_r';a.href=e[3]?X.a+'#'+e[3]:X.b;j.append(el('small',D.toLocaleDateString(X.t.l,{month:'long'})));s.append(el('b',e[4]),el('span',e[5]+(e[6]?X.t.g:'')));a.append(j,s);Z.append(a)})}
+B.forEach(b=>b.onclick=()=>va(b.dataset.o));va(B[0].dataset.o);

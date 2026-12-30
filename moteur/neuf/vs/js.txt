@@ -34,50 +34,8 @@ eur=x=>x.toFixed(2)+N+'欧元'
 ---
 '暂无结果，请给我们写信。'
 ===
-'Aucun train ne convient ce jour-là. Choisissez une autre date.':'Les horaires de ce jour ne sont pas encore publiés.'
+const TXT={stop:'Arrêter le défilement',re:'Reprendre le défilement',ret:'Retour',dim:'Retour dimanche',q:['Pérouges et sa galette.','Meximieux le matin, Pérouges l’après-midi.','Une nuit sur place, le pain du dimanche, le tour du lac.'],px:(d,p)=>(d?Maj(d)+'. ':'')+'Train : '+p+' aller et retour.',mg:['À l’intérieur des murs, ou juste à côté. Réservez, surtout le week-end.','Près de la gare, à 20 minutes à pied de la cité.'],dg:['Le soir, les visiteurs repartent. Vous, vous restez.','Près de la gare, à 20 minutes à pied de la cité.'],r:'restaurant',h:'hôtel ou chambre d’hôtes',vt:['3 h environ','32 min','1 h 21','1 h 31'],vq:['TGV jusqu’à Lyon, depuis Paris ou l’aéroport Charles-de-Gaulle, puis 32 min de petit train.','En train direct, 9,60 € l’aller.','En train, 25,60 € l’aller.','En voiture, depuis l’aéroport.']};
 ---
-'No train suits this day. Please choose another date.':'The timetable for this day is not out yet.'
+const TXT={stop:'Stop the slideshow',re:'Play the slideshow',ret:'Return',dim:'Return on Sunday',q:['Pérouges and its galette.','Meximieux in the morning, Pérouges in the afternoon.','A night on the spot, Sunday bread, a walk round the lake.'],px:(d,p)=>(d?Maj(d)+'. ':'')+'Train: '+p+' return.',mg:['Inside the walls, or just outside. Book ahead, above all at weekends.','Near the station, a 20-minute walk from the old town.'],dg:['In the evening, visitors leave. You stay.','Near the station, a 20-minute walk from the old town.'],r:'restaurant',h:'hotel or guesthouse',vt:['About 3 h','32 min','1 h 21','1 h 31'],vq:['High-speed train to Lyon, from Paris or Charles de Gaulle airport, then 32 minutes on a local train.','Direct train, €9.60 one way.','By train, €25.60 one way.','By car, from the airport.']};
 ---
-'当天没有合适的火车，请选择其他日期。':'当天时刻表尚未公布。'
-===
-$('#ala').textContent='arrivée '+he(a[1]);$('#rea').textContent='arrivée '+he(b[1])
----
-$('#ala').textContent='arrives '+he(a[1]);$('#rea').textContent='arrives '+he(b[1])
----
-$('#ala').textContent='到达 '+he(a[1]);$('#rea').textContent='到达 '+he(b[1])
-===
-'Crèches des cinq continents','Ambérieu-en-Bugey, gratuit'
----
-'Nativity scenes from five continents','Ambérieu-en-Bugey, free'
----
-'五大洲耶稣诞生场景展','Ambérieu-en-Bugey，免费'
-===
-'Escape game à l’abbaye','Ambronay, sur réservation'
----
-'Escape game at the abbey','Ambronay, book ahead'
----
-'修道院密室逃脱','Ambronay，需预订'
-===
-'La visite audio de Pérouges','Gratuite, sur votre téléphone'
----
-'The Pérouges audio tour','Free, on your phone'
----
-'佩鲁日语音导览','免费，手机收听'
-===
-'Le marché du vendredi','Saint-Rambert-en-Bugey, à 15 h 30',S+'vivre-ici/marches/'
----
-'The Friday market','Saint-Rambert-en-Bugey, 15:30',S+'whats-on/'
----
-'周五集市','Saint-Rambert-en-Bugey，15:30',S+'whats-on/'
-===
-k=='a'?'Toute l’année'
----
-k=='a'?'All year round'
----
-k=='a'?'全年'
-===
-'Jusqu’au '+jour(
----
-'Until '+jour(
----
-'展期至 '+jour(
+const TXT={stop:'停止轮播',re:'继续轮播',ret:'返程',dim:'周日返程',q:['佩鲁日和当地糖饼。','上午 Meximieux，下午佩鲁日。','住一晚，尝尝周日的面包，绕湖走一圈。'],px:(d,p)=>(d?d+'。':'')+'火车往返 '+p+'。',mg:['城墙内，或就在城外。请提前订位，周末尤其如此。','靠近火车站，步行 20 分钟到古城。'],dg:['傍晚游客散去，您留下来。','靠近火车站，步行 20 分钟到古城。'],r:'restaurant',h:'hotel',vt:['约 3 小时','32 分钟','1 小时 21 分','1 小时 31 分'],vq:['从巴黎或戴高乐机场乘高铁到里昂，再乘 32 分钟区间火车。','直达火车，单程 9.60 欧元。','乘火车，单程 25.60 欧元。','从机场开车。']};

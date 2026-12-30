@@ -183,3 +183,54 @@ La gare de Pérouges est ici. Marché le mercredi matin.|The station for Péroug
 La plus grande ville. Marché le mercredi et le samedi matin.|The largest town. Markets on Wednesday and Saturday mornings.|本地最大的城镇。周三和周六上午有集市。
 Des étangs, des chemins, et le marché le lundi et le vendredi matin.|Ponds, footpaths, and markets on Monday and Friday mornings.|池塘、步道，周一和周五上午有集市。
 Ouvrir sa page|Open its page|打开页面
+Image 1|Picture 1|图片 1
+Image 2|Picture 2|图片 2
+Image 3|Picture 3|图片 3
+Arrêter le défilement|Stop the slideshow|停止轮播
+Commencer|Start here|从这里开始
+La Plaine de l’Ain, en France|The Plaine de l’Ain, France|法国 · 安省平原
+Un village du Moyen Âge, à 32 minutes de Lyon|A medieval village, 32 minutes from Lyon|中世纪古村，距里昂 32 分钟
+Pérouges, un jour de décembre|Pérouges, one day in December|十二月的佩鲁日
+La rivière d’Ain, à Mollon|The river Ain at Mollon|Mollon 的安河
+Rester un week-end|Stay for a weekend|住一个周末
+Choisir une balade|Choose a walk|选一条步道
+Que voir|What to see|看什么
+Où manger|Where to eat|去哪吃
+Où dormir|Where to sleep|住哪里
+Voir Pérouges|See Pérouges|了解佩鲁日
+Des rues en galets, une place, un vieux tilleul. On en fait le tour en une heure. Prévoyez-en deux.|Cobbled streets, a square, an old lime tree. You can see it all in an hour. Allow two.|卵石小街、一座广场、一棵老椴树。一小时能走完，请留两小时。
+Vous avez combien de temps ?|How long do you have?|您有多少时间？
+Combien de temps|How long|停留时间
+Demi-journée|Half a day|半天
+Journée|A day|一天
+Week-end|Weekend|周末
+Départ de Lyon|Leave Lyon|里昂出发
+Voir le programme|See the plan|查看行程
+Une galette de Pérouges, coupée en parts|A Pérouges galette, cut into slices|切好的佩鲁日糖饼
+La galette au sucre pour commencer, une vraie table ensuite.|A slice of sugar galette to start, then a proper table.|先来一块糖饼，再坐下好好吃一顿。
+À Pérouges|In Pérouges|在佩鲁日
+À Meximieux|In Meximieux|在 Meximieux
+Voir les tables|See the restaurants|查看餐厅
+Une maison aux volets rouges, à Pérouges|A house with red shutters in Pérouges|佩鲁日的红色百叶窗老屋
+Voir les chambres|See the rooms|查看客房
+Et si vous restiez un jour de plus ?|What if you stayed one more day?|不如多留一天？
+Photo précédente|Previous picture|上一张
+Photo suivante|Next picture|下一张
+Neuf lieux à voir|Nine places to see|九个值得一看的地方
+La gare, le marché du mercredi|The station, the Wednesday market|火车站和周三集市
+Une forteresse au-dessus de la plaine|A fortress above the plain|俯瞰平原的城堡
+De l’eau verte, un sentier facile|Green water, an easy path|碧绿的河水，好走的小路
+La plus grande ville, deux marchés|The largest town, two markets|最大的城镇，两个集市
+Un cloître gothique, entrée libre|A Gothic cloister, free entry|哥特式回廊，免费参观
+Chazey|Chazey|Chazey
+Un château dans son parc|A château in its park|公园中的城堡
+Des étangs et des chemins|Ponds and footpaths|池塘与小径
+Des vignes, et le cerdon, un rosé à bulles|Vineyards, and Cerdon, a sparkling rosé|葡萄园，还有起泡桃红酒 Cerdon
+Une église peinte, là où l’Ain rejoint le Rhône|A painted church, where the Ain meets the Rhône|安河汇入罗讷河处的彩绘教堂
+Des soldats américains se sont battus ici. On suit leurs pas, de la gare à la colline du château.|American soldiers fought here. Follow their steps, from the station to the castle hill.|美国士兵曾在此作战。沿着他们的足迹，从火车站走到城堡山。
+Vous partez d’où ?|Where are you starting from?|您从哪里出发？
+Point de départ|Starting point|出发地
+Préparer le trajet|Plan the journey|规划交通
+La Plaine de l’Ain, entre Lyon et Genève|The Plaine de l’Ain, between Lyon and Geneva|里昂与日内瓦之间的安省平原
+Agence de voyage, ou groupe ?|Travel agent, or a group?|旅行社或团体？
+Parlons de votre programme|Let’s talk about your plans|来聊聊您的行程

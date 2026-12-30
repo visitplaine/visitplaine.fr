@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 # Visiter, dessin en cartes, en trois langues.
 # vs/page.html et vs/app.js sont écrits en français ; vs/html.txt (fr|en|zh) et vs/js.txt (blocs) donnent les deux autres langues. Un texte oublié arrête la fabrication.
-import re,json,os
+import re,json,os,sys
 from fab import im,OIS,dossier
-import utile as UT
+import utile as UT,bd as BD
 ICI=os.path.dirname(os.path.abspath(__file__));SITE=os.path.dirname(os.path.dirname(ICI));r=lambda f:open(ICI+'/vs/'+f,encoding='utf-8').read()
 ic=lambda p:f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'
 BAS=ic('M6 9.500L12 15.500L18 9.500');DR=ic('M9.500 6L15.500 12L9.500 18')
@@ -12,7 +12,13 @@ L=[('perouges','Pérouges','perouges-lierre','37 min','50% 60%'),('ambronay','Am
 COT=dict(perouges='g',ambronay='g',allymes='d',albarine='g',confluence='d',bugey='d')
 E=[('voir','Vieilles pierres','portail'),('albarine','Au bord de l’eau','pont'),('balades','Marcher, pédaler','leyment-bois'),('perouges','À goûter','galette')]
 ob=lambda k,o,sz,alt='':im(k,alt,sz,True,f' style="object-position:{o}"')
-LX=[('c:meximieux','Meximieux','La gare de Pérouges est ici. Marché le mercredi matin.','meximieux-ville','32 min en train','50% 60%','et'),('ambronay','Ambronay','Commencez par le cloître, puis poussez la porte de l’église.','cloitre','47 min','60% 50%',''),('allymes','Les Allymes','Garez-vous au hameau, puis montez dix minutes à pied.','allymes','58 min','66% 50%','et'),('c:amberieu-en-bugey','Ambérieu','La plus grande ville. Marché le mercredi et le samedi matin.','amberieu-cascade','25 min en train','50% 60%','et'),('albarine','L’Albarine','Une boucle facile de 3,5 km. Prenez de bonnes chaussures.','eau','1 h 03','62% 50%',''),('confluence','La confluence','Dans l’église, des peintures restées cachées sous l’enduit jusqu’en 1959.','fresque','33 min','50% 50%',''),('c:lagnieu','Lagnieu','Des étangs, des chemins, et le marché le lundi et le vendredi matin.','lagnieu-parc','','50% 60%',''),('bugey','Le Bugey','Des vignes, et le cerdon, un rosé à bulles.','vignes','45 min','50% 50%','la'),('balades','Cinq balades','De 1,2 à 9 km. La plus courte fait le tour d’un lac.','leyment-bois','','50% 50%','et')]
+# les trois images du premier écran : photo, titre, lien, adresse, cadrage
+SC=(('ruelle-c','Un village du Moyen Âge, à 32\u00a0minutes de Lyon','Voir Pérouges','perouges','50% 60%'),('perouges-noel-c','Pérouges, un jour de décembre','Rester un week-end','un-week-end','50% 82%'),('mollon-eau-c','La rivière d’Ain, à Mollon','Choisir une balade','balades','50% 50%'))
+LX=(('c:meximieux','Meximieux','La gare, le marché du mercredi','meximieux-ville','50% 62%'),('allymes','Les Allymes','Une forteresse au-dessus de la plaine','allymes-c','66% 50%'),('albarine','L’Albarine','De l’eau verte, un sentier facile','eau-c','62% 50%'),('c:amberieu-en-bugey','Ambérieu','La plus grande ville, deux marchés','amberieu-cascade','50% 60%'),('ambronay','Ambronay','Un cloître gothique, entrée libre','cloitre-c','60% 50%'),('chazey','Chazey','Un château dans son parc','chazey-chateau-c','50% 60%'),('c:lagnieu','Lagnieu','Des étangs et des chemins','lagnieu-parc','60% 60%'),('bugey','Le Bugey','Des vignes, et le cerdon, un rosé à bulles','vignes-c','50% 50%'),('confluence','La confluence','Une église peinte, là où l’Ain rejoint le Rhône','fresque-c','50% 50%'))
+CAD={'colline-c':('','100vw'),'galette':('50% 40%','(max-width:900px) 92vw,50vw'),'perouges-detour-c':('50% 70%','100vw'),'plaque-merci':('50% 50%','(max-width:900px) 100vw,45vw')}
+def depuis():
+  sys.path.insert(0,ICI+'/vs');import petite_carte as DP
+  return DP.svg(UT.PLAT)[0]
 def plan_(H):
   sv=re.search(r'<svg viewBox="262 92 696 420"[\s\S]*?</svg>',H).group()
   pos={k:(a,b) for k,a,b in re.findall(r'class="pin \w" data-k="(\w+)" style="left:([\d.]+)%;top:([\d.]+)%"',H)}
@@ -37,11 +43,12 @@ def plan53(H):
 def corps(H,i):
   V=dict(TUILES=''.join(f'<a class="tu" href="/fr/{k}/"><div class="im">{ob(p,o,"200px")}</div><span lang="fr">{n}</span></a>' for k,n,p,x,o in L),
     ENVIES=''.join(f'<a class="tu" href="/fr/{u}/"><div class="im">{im(p,"","240px")}</div><span>{n}</span></a>' for u,n,p in E),
-    LIEUX=''.join(f'<a class="li {c}" href="{CM(k)}"{" hreflang=fr" if k[:2]=="c:" else ""}><div class="im">{ob(p,o,"(max-width:700px) 74vw, 40vw")}</div><h3{"" if k=="balades" else " lang=fr"}><span>{n}</span>'+(f'<small>{x}</small>' if x else '')+f'</h3><p>{t}</p></a>' for k,n,t,p,x,o,c in LX),
-    CARTE='<div class="crt"><div><p>53 communes, entre Lyon et Genève</p><p class="pt">Touchez une commune pour ouvrir sa page.</p><label class="cmu"><select id="cmn" aria-label="Choisir une commune"><option value="">Toutes les communes</option>'+''.join(f'<option value="@C@{s}/" lang="fr">{n}</option>' for n,s,d in communes())+'</select></label><a class="fl lcm" id="lcm" hreflang="fr" href="#ou" hidden>Ouvrir sa page</a></div>'+plan53(H)+'</div>',BAS=BAS,DR=DR,LOUPE=LOUPE,OIS=OIS,S='/fr/',AN=str(__import__('datetime').date.today().year))
+    LIEUX=''.join(f'<a href="{CM(k)}"{" hreflang=fr" if k[:2]=="c:" else ""}><span>{ob(p,o,"(max-width:700px) 120vw,(max-width:1000px) 70vw,50vw")}</span><b lang="fr">{n}</b><small>{t}</small></a>' for k,n,t,p,o in LX),
+    SC=''.join(im(n,'','(max-width:700px) 130vw,max(100vw,140vh)',k>0,f' style="object-position:{o}"') for k,(n,t,l,u,o) in enumerate(SC)),
+    TX=''.join(f'<a href="/fr/{u}/"{"" if k else " class=on"}><em class="fr_"><i></i>La Plaine de l’Ain, en France</em><{"p" if k else "h1"}>{t}</{"p" if k else "h1"}><span>{l}</span></a>' for k,(n,t,l,u,o) in enumerate(SC)),DEPUIS=depuis(),
+    CARTE='<div class="crt"><div><p>53 communes, entre Lyon et Genève</p><p class="pt">Touchez une commune pour ouvrir sa page.</p><label class="cmu"><select id="cmn" aria-label="Choisir une commune"><option value="">Toutes les communes</option>'+''.join(f'<option value="@C@{s}/" lang="fr">{n}</option>' for n,s,d in communes())+'</select></label><a class="fl lcm" id="lcm" hreflang="fr" href="#autour" hidden>Ouvrir sa page</a></div>'+plan53(H)+'</div>',BAS=BAS,DR=DR,LOUPE=LOUPE,OIS=OIS,S='/fr/',AN=str(__import__('datetime').date.today().year))
   h=r('page.html');h=h[h.index('<body>')+6:h.index('<script>')]
-  h=re.sub(r'\{\{I:([\w-]+)\|([^}]*)\}\}',lambda m:im(m[1],m[2],'max(100vw,140vh)' if m[1]=='ruelle' else '100vw' if m[1]!='perouges-noel' else '(max-width:900px) 100vw,60vw',m[1]!='ruelle'),h)
-  h=h.replace('id="pro" ','id="pro" data-l="/fr/itineraires/" data-g="/fr/depuis-geneve/" ')
+  h=re.sub(r'\{\{I:([\w-]+)\|([^}]*)\}\}',lambda m:im(m[1],m[2],CAD[m[1]][1],True,f' style="object-position:{CAD[m[1]][0]}"' if CAD[m[1]][0] else ''),h)
   for k,v in V.items():h=h.replace('{{'+k+'}}',v)
   assert '{{' not in h;return h
 def carte(H,i,f):
@@ -101,7 +108,7 @@ def tout(H,vers,trajets):
     if i:
       h=h.replace('href="/fr/business/"','href="/fr/entreprises/"').replace('href="/fr/vivre-ici/"','href="/fr/tournages/"').replace('>Vivre ici<','>Tournages<')
       f=vers(i);h=re.sub(r'(href|data-[lg])="(/fr/[^"]*)"',lambda m:f'{m[1]}="{f(m[2])}"',traduit(h.replace('@@LG@@','<!--LG-->'),i)).replace('<!--LG-->','@@LG@@')
-    h=h.replace('@C@','/fr/vivre-ici/communes/').replace('@@LG@@',langues(i));n='visiter'+('' if i==0 else '-'+l)
+    h=h.replace('@C@','/fr/vivre-ici/communes/').replace('@@LG@@',langues(i)).replace('<!--AG-->',BD.bloc('visiter',i)).replace('">What to see</a><a','">See</a><a').replace('">Where to eat</a><a','">Eat</a><a').replace('">Where to sleep</a><a','">Sleep</a><a');n='visiter'+('' if i==0 else '-'+l)
     open(A+n+'.js','w').write(f"const S='/{l}/';\n"+script(i))
     O[i,'accueil']=dict(t=T[i],d=D[i],c=h,at='',ph='ruelle',ld=None,css='visiter',sc=('visiter-trains',n))
   return O

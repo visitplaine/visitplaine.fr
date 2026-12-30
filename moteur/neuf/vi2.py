@@ -2,6 +2,7 @@
 # Vivre ici, dessin en cartes : l'accueil et une page par commune. Les textes utiles sont aussi écrits dans la page, pour Google et pour un téléphone sans script.
 # Une analyse d'eau notée S (sans objet) veut dire « non mesuré ce jour-là », pas « mauvais ».
 import sys,json,re,os,unicodedata,html,math
+import bd as BD
 ICI=os.path.dirname(os.path.abspath(__file__));SITE=os.path.dirname(os.path.dirname(ICI))+'/'
 import vivre as V
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import photos as PHOTOS
@@ -84,7 +85,7 @@ DIRE=f'<section class="sec"><div class="c g dire"><div><h2>Signaler une erreur</
 HOME=f'''<main id="contenu" class="ho"><section class="haut" id="jour"><div class="mot"><p class="date" id="date"></p><h1 id="nom">Où habitez-vous ?</h1><p class="ciel" id="ciel" aria-live="polite"></p></div><p class="leg"></p></section>
 <section class="auj" id="commune"><div class="c g choisir" id="choisir"><div class="cherche"><label class="vh" for="qc">Votre commune ou votre code postal</label><input id="qc" type="text" autocomplete="off" enterkeyhint="search" placeholder="Votre commune ou code postal"><button class="bt cl" id="pos">Me localiser</button></div><p class="dit" id="posm" role="status"></p><ul class="tr53" id="tr53"></ul><div class="cart" id="ch53"></div></div>
 <div id="jourdhui" hidden></div></section><section class="savoir" id="savoir" aria-label="À savoir"></section>
-<section class="sec" id="sortir"><div class="tt"><h2 id="ts">Sortir</h2><a class="lien" href="/fr/agenda/">Tout l’agenda</a></div><div class="jours" id="jours" role="group" aria-label="Quel jour"></div><div class="ag" id="so" aria-live="polite"></div><div class="pl"><button class="bt" id="part">Envoyer la liste</button></div></section>
+<!--AG-->
 <section class="sec" id="besoins"><div class="tt"><h2>Je cherche</h2></div><div class="je" id="je"></div><div class="num" id="num"></div></section>
 <section class="sec" id="autour"><div class="tt"><h2 id="ta">Les communes voisines</h2></div><div class="vois" id="vo"></div><details class="c g toutes"><summary>Les 53 communes, de A à Z</summary><ul>@@53@@</ul></details></section>{DIRE}</main>'''
 COM=f'''<main id="contenu" class="co"><section class="haut"><div class="plan" aria-hidden="true"></div><div class="mot"><a class="retour" href="/fr/vivre-ici/#autour">Les 53 communes</a><h1 id="nom">Meximieux</h1><p><span id="pop"></span> <span class="ciel" id="ciel" aria-live="polite"></span></p><button class="bt cl" id="garde">En faire ma commune</button></div><p class="leg"></p></section><div class="auj-b"><section class="bento" id="bento" aria-label="Au quotidien"></section></div>
@@ -125,7 +126,7 @@ def commune(n,D):
   return dict(t=f'{n} : mairie, horaires, marché, déchèterie',d=f'{n} ({c["cp"]}). Mairie : {c["ad"].split(",")[0]}, {c["tel"]}.{mr} Horaires, déchèterie, trains, eau, écoles et sorties.',c=TETE+x+PIED,js='commune',at=f' data-c="{n}"'+('' if c.get('ph') else ' class="clair"'),ph=(c.get('ph') or ['rambert'])[0],ld={'@context':'https://schema.org','@type':'CityHall','name':'Mairie '+de(n),'telephone':'+33 '+c['tel'][1:],'address':{'@type':'PostalAddress','streetAddress':c['ad'].split(',')[0],'postalCode':c['cp'],'addressLocality':n,'addressCountry':'FR'}})
 def tout(D0):
   D=donnees(D0);L53=''.join(f'<li><a href="/fr/vivre-ici/communes/{slug(n)}/">{n}</a></li>' for n in D['com'])
-  P={'vivre':dict(t='Vivre dans la Plaine de l’Ain : mairies, marchés, sorties',d='Votre mairie, le marché, la déchèterie, les trains et les sorties, commune par commune : les 53 communes de la Plaine de l’Ain.',c=TETE+HOME.replace('@@53@@',L53)+PIED,js='home',at='',ph='pont',ld=None)}
+  P={'vivre':dict(t='Vivre dans la Plaine de l’Ain : mairies, marchés, sorties',d='Votre mairie, le marché, la déchèterie, les trains et les sorties, commune par commune : les 53 communes de la Plaine de l’Ain.',c=TETE+HOME.replace('<!--AG-->',BD.bloc('vivre',0,'sortir')).replace('@@53@@',L53)+PIED,js='home',at='',ph='pont',ld=None)}
   for n in D['com']:P['c:'+slug(n)]=commune(n,D)
   A=SITE+'accueil/';J='const D='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';'
   open(A+'vivre-data.js','w').write(J);b=r(ICI+'/vi/base.js')
