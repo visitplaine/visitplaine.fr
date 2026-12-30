@@ -47,7 +47,17 @@ body.in{background:#fbf9f5!important}
 .pe .s6b{padding:190px 0 0 30vw}.s6b figure{margin:0}.pe .s6b .q{padding:24px 0 0}
 .pe .s7{padding:190px 0 0 8vw;display:grid;grid-template-columns:48vw 26vw;gap:6vw;align-items:end}.s7>div{padding:0 0 30px}.s7 figcaption{padding:0}
 .pe .s8{padding:210px 8vw 0;display:grid;grid-template-columns:30vw 1fr}.pe h2{font-size:60px;padding-right:4vw;text-wrap:balance}.s8 dl{margin:0;grid-column:2}.s8 dl div{display:grid;grid-template-columns:170px 1fr}.s8 dl div:first-child{border:0;padding-top:0}.s8 dd{margin:0}.s8 .ln{grid-column:2}
-.pe .s9{padding:180px 8vw 0}.s9>.q{max-width:28em}.pe .recits article>div{display:grid;grid-template-columns:30vw 1fr;column-gap:0}.pe .recits .an{grid-row:1/9;font-size:60px}.pe .recits article>div>*:not(.an){grid-column:2}.pe .recits h3{margin-top:4px}}'''
+.pe .s9{padding:180px 8vw 0}.s9>.q{max-width:28em}.pe .recits article>div{display:grid;grid-template-columns:30vw 1fr;column-gap:0}.pe .recits .an{grid-row:1/9;font-size:60px}.pe .recits article>div>*:not(.an){grid-column:2}.pe .recits h3{margin-top:4px}}
+@media(max-width:899px){body.in{background:var(--p,#f6f2ec)!important}.pe{padding:0 12px 28px;display:grid;gap:12px}
+.pe section,.pe .s2,.pe .s3,.pe .s4,.pe .s5,.pe .s6,.pe .s6b,.pe .s7{margin:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pe section>figure{order:-1;margin:0;width:100%;position:relative}.pe section>figure img{aspect-ratio:4/3;object-fit:cover}.pe .s3 img,.pe .s4 img{aspect-ratio:1;object-position:50% 70%}
+.pe section>.q,.pe section>div{padding:20px 20px 24px;margin:0}.pe .s4 .q+.q{margin:12px 0 0}
+.pe section>figure figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 20px 12px;color:#fff;font-weight:500;background:linear-gradient(#0f0b0800,#0f0b08b8)}
+.pe .s1{margin:0 -12px;border-radius:0;position:relative;background:#28231d}.pe .s1 img{height:min(68svh,560px);max-height:none;aspect-ratio:auto;object-position:14% 0;filter:contrast(1.2) brightness(.74)}.pe .s1>figure:after{content:"";position:absolute;inset:0;background:linear-gradient(#0f0b0800 20%,#0f0b0899 52%,#0f0b08e6 80%,#0f0b08f2)}
+.pe .s1>div{position:absolute;left:0;right:0;bottom:0;padding:0 20px 22px;color:#fff}.pe h1{font-size:44px;font-weight:700;line-height:1.05;letter-spacing:-.005em;margin:0 0 10px}.pe .s1 .q{color:#fff;font-size:18px!important}.pe .s1 small{color:#e7e2d9;margin-top:10px;font-size:15px}.pe .s1 .fl{margin-top:4px}
+.pe .s5{display:grid;grid-template-columns:1fr 1fr;gap:0 2px}.s5 .p1,.s5 .p2{grid-column:auto;margin:0;border:0}.pe .s5>figure img{aspect-ratio:3/4}.pe .s5 .q{grid-column:1/-1}
+.pe .s6{background:#25150c}.pe .s6 .q{padding:20px 20px 26px}
+.pe .s8,.pe .s9{padding:26px 20px 20px;display:block}.pe .s9>.q,.pe .s9>div{padding:0}.pe .s9>div[style]{height:22px!important}.pe .s9 details{margin-top:18px}.pe h2{font-size:32px}.s8 dl{margin-top:16px}.pe .ln{margin-top:2px;gap:0 24px}.pe .ln .fl{margin-top:4px}}'''
 def page(i,lien,recits,audio,plan):
   t=lambda k:X[k][i]
   def f(n,a,sz,c='',cap=''):return f'<figure{" class="+c if c else ""}>{im(n,ALT[a][i],sz,a!="aub")}'+(f'<figcaption>{cap}</figcaption>' if cap else '')+'</figure>'
