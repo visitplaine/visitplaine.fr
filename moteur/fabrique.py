@@ -37,7 +37,7 @@ ADR=[a for a in ADR if a['statut']=='retenu' or not PUBLIC]
 CACHE|={k for k,t_ in(('manger','table'),('dormir','nuit')) if not any(a['type']==t_ for a in ADR)}
 police=lambda f,n,w,u:f"@font-face{{font-family:'{f}';font-weight:{w};font-display:swap;src:url(/fonts/{n}.woff2) format('woff2');unicode-range:{u}}}"
 LAT='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';EXT='U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'
-POL=''.join(police(*a) for a in(('Commissioner','commissioner-latin-1',400,LAT),('Commissioner','commissioner-latin-ext-0',400,EXT),('Commissioner','commissioner-latin-3','500 700',LAT),('Commissioner','commissioner-latin-ext-2','500 700',EXT),('Philosopher','philosopher-latin-400',400,LAT),('Philosopher','philosopher-latin-ext-400',400,EXT)))
+POL=''.join(police(*a) for a in(('Commissioner','commissioner-latin-1',400,LAT),('Commissioner','commissioner-latin-ext-0',400,EXT),('Commissioner','commissioner-latin-3','500 700',LAT),('Commissioner','commissioner-latin-ext-2','500 700',EXT),('Philosopher','philosopher-latin-400',400,LAT),('Philosopher','philosopher-latin-ext-400',400,EXT),('Philosopher','philosopher-latin-700',700,LAT)))
 def regles(x):
   # découpe une feuille en (sélecteur, contenu)
   x=re.sub(r'/\*.*?\*/','',x,flags=re.S);o=[];k=0

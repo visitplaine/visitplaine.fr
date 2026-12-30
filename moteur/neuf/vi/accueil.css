@@ -33,3 +33,6 @@ body{background:#fff!important}.w{--l:#e2dacd;--g:#6b6459;--or:#c4a265;font-size
 .w .w-l{font-size:16px}@media(min-width:1000px){.w .w-u{margin-left:calc((100% - 2*var(--m) - 5vw)/3 + 5vw)!important}.w-im.v img{transform:scale(1.28);transform-origin:0 38%}}
 #rep dd a{border:0;padding:13px 0;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:1px;text-underline-offset:5px}
 @media(min-width:1700px){.w-im.v img{transform:none;object-position:50% 58%}}
+/* premier écran : sombre et contrasté, comme les publications ; plus fort au téléphone */
+.w-im img{filter:contrast(1.2) brightness(.74)}.w-im.v img{filter:contrast(1.2)}.w-im:after{background:linear-gradient(#0f0b0899,#0f0b0800 18%),linear-gradient(#0f0b0800 30%,#0f0b0899 56%,#0f0b08d1 76%,#0f0b08eb)}.w h1{font-weight:700;font-size:38px;letter-spacing:-.005em}
+@media(min-width:1000px){.w-im img{filter:contrast(1.1) brightness(.8)}.w-im.v img{filter:contrast(1.1)}.w-im:after{background:linear-gradient(#0f0b0880,#0f0b0800 22%),linear-gradient(80deg,#0f0b08b3,#0f0b0800 56%),linear-gradient(#0f0b0800 42%,#0f0b0866 72%,#0f0b08b8)}.w h1{font-size:70px}}
