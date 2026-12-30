@@ -31,10 +31,12 @@ HIST=[
 ]
 def sources(i,S):return f'<p class="src">{HT["src"][i]} '+', '.join(f'<a href="{u}" target="_blank" rel="noopener" lang="fr">{n}</a>' for n,u in S)+'</p>'
 PHH=dict(perouges=('colline','ruelle','ciel-meximieux'),allymes=('neige','ciel-amberieu'),albarine=('brume',),ambronay=('portail',),dombes=('ciel-etangs',),chazey=('ciel-chazey',),bugey=('croix',),confluence=('ciel-conf',))
+B44=('Meximieux 1944, le récit et la marche','Meximieux 1944, the story and the walk','梅克西米约 1944：经过与路线')
 def recits(i,img,lien,LIEUX,cle=None):
-  if cle:return '<div class="recits court1">'+''.join(f'<article><div style="padding:30px 0"><p class="an">{d[i]}</p><h3>{t[i]}</h3><p>{x[i]}</p>{sources(i,S)}</div></article>' for k,ph,d,t,x,S in HIST if k==cle)+'</div>'
+  plus=lambda d:f'''<p style="margin-top:14px"><a class="plus" href="{lien(i,'m44')}">{B44[i]}</a></p>''' if '1944' in d[1] else ''
+  if cle:return '<div class="recits court1">'+''.join(f'<article><div style="padding:30px 0"><p class="an">{d[i]}</p><h3>{t[i]}</h3><p>{x[i]}</p>{plus(d)}{sources(i,S)}</div></article>' for k,ph,d,t,x,S in HIST if k==cle)+'</div>'
   vu={};o=''
   for k,_,d,t,x,S in HIST:
     n=vu.get(k,0);vu[k]=n+1
-    o+=f'<article><a href="{lien(i,k)}" tabindex="-1" aria-hidden="true">{img(PHH[k][n],"(max-width:900px) 100vw,58vw")}</a><div><p class="an">{d[i]}</p><h3>{t[i]}</h3><p>{x[i]}</p>{sources(i,S)}<a class="plus" href="{lien(i,k)}" lang="fr">{LIEUX[k]["nom"]}</a></div></article>'
+    o+=f'<article><a href="{lien(i,k)}" tabindex="-1" aria-hidden="true">{img(PHH[k][n],"(max-width:900px) 100vw,58vw")}</a><div><p class="an">{d[i]}</p><h3>{t[i]}</h3><p>{x[i]}</p>{plus(d)}{sources(i,S)}<a class="plus" href="{lien(i,k)}" lang="fr">{LIEUX[k]["nom"]}</a></div></article>'
   return f'<div class="recits">{o}</div>'

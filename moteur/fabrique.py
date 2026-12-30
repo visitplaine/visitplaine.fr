@@ -9,7 +9,8 @@ import lieux as VIEUX,trajet as TRAJ
 from histoire import HT,HIST,recits
 import portes as PORTES,vivre as VIVRE,tournages as TOURN,depuis as DEP,affaires as AFF,sorties as SORT,parc as PARC
 from blocs import *
-sys.path.insert(0,ICI+'/neuf');import fab as NEUF,fab2 as NEUF2,lang as LANG
+sys.path.insert(0,ICI+'/neuf');import fab as NEUF,fab2 as NEUF2,lang as LANG,m44 as M44
+from histoire import sources as SOURCES
 import blocs,photos as PHOTOS
 # pages en français seulement : clé, adresse, nom
 FR=dict(vivre=('vivre-ici','Vivre ici'),marches=('vivre-ici/marches','Les marchés'),commune=('vivre-ici/ma-commune','Ma commune'),sante=('vivre-ici/sante','Santé'),demarches=('vivre-ici/demarches','Démarches'),business=('business','Business'),parc=('business/parc-industriel','Le parc'),actus=('business/actualites','Actualités'),installer=('business/s-installer','S’installer'),rencontres=('business/rencontres','Rencontres'))
@@ -18,7 +19,7 @@ NOM['agenda']=('Sorties',)+tuple(NOM['agenda'][1:])
 SLUG['photos']=('photos-et-licences','photo-credits','photo-credits');NOM['photos']=('Photos et licences','Photo credits','图片与许可')
 for _k,_f in PORTES.F.items():SLUG['e:'+_k]=('entreprises/'+_k,'business/'+_k,'business/'+_k);NOM['e:'+_k]=(_f['nom'],)*3
 for _k,_s in(('lyon',('depuis-lyon','day-trip-from-lyon','day-trip-from-lyon')),('geneve',('depuis-geneve','day-trip-from-geneva','day-trip-from-geneva'))):SLUG[_k]=_s;NOM[_k]=DEP.T[_k]['nom']
-SLUG['histoire']=('histoire','history','history');NOM['histoire']=HT['nom']
+SLUG['histoire']=('histoire','history','history');NOM['histoire']=HT['nom'];SLUG['m44']=('meximieux-1944',)*3;NOM['m44']=M44.NOM
 R=os.path.dirname(ICI);URL='https://visitplaine.fr';PUBLIC='--public' in sys.argv;OUVERT=True  # Google peut afficher le site depuis le 29/12/2026
 CACHE={'mentions','confidentialite','plan','photos'}  # pages laissées hors de Google ; manger et dormir s'y ajoutent tant qu'elles n'ont aucune adresse
 ADR=json.load(open(R+'/../Visit Plaine - sélection/adresses.json')) if os.path.exists(R+'/../Visit Plaine - sélection/adresses.json') else []
@@ -178,6 +179,7 @@ for i in range(3):
   c+=mos(t(i,'portail',HT['t'][i],q3('Douze siècles, en onze récits.','Twelve centuries, in eleven stories.','十二个世纪，十一个故事。'),lien(i,'histoire'),'P',(6,1))+t(i,'fresque',SORT.X['aud'][i],SORT.X['audp'][i],lien(i,'agenda'),'P',(6,1)))+ciel(ITI['fait'][i]+('' if i==2 else '.'),dict(ambronay='Ambronay',perouges='Pérouges',chazey='Chazey-sur-Ain',allymes='Les Allymes',confluence='La confluence',bugey='Le Bugey'),lien,i)
   page(i,'voir',q3('Que voir dans la Plaine de l’Ain','What to see in the Plaine de l’Ain','法国安省平原景点'),m('dit'),c,'cloitre')
   page(i,'histoire',HT['titre'][i],HT['p'][i],haut(i,'abbatiale',HT['t'][i],q3('Douze siècles, de l’abbaye d’Ambronay à la bataille de Meximieux.','Twelve centuries, from Ambronay abbey to the battle of Meximieux.','十二个世纪，从昂布罗奈修道院到梅克西米约之战。'))+recits(i,img,lien,LIEUX),'abbatiale')
+  page(i,'m44',M44.TITRE[i],M44.DESC[i],M44.page(i,SOURCES),'ciel-meximieux')
   page(i,'itineraires',q3('Itinéraires d’un à trois jours dans la Plaine de l’Ain','One to three days in the Plaine de l’Ain, near Lyon','法国安省平原一至三日行程'),ITI['p'][i],haut(i,'route2',ITI['t'][i],q3('Des trajets courts. Suivez-les, ou coupez dedans.','Short drives. Follow them, or cut them down.','短途路线，可照走，也可删减。'))+parcours(i)+fin(i,TRAJ.X['t'][i],boite(lien(i,'venir'),n('venir'))),'route2')
   page(i,'agenda',q3('Sorties dans la Plaine de l’Ain','What’s on in the Plaine de l’Ain','法国安省平原活动'),q3('Fêtes, expositions, visites et sorties dans la Plaine de l’Ain.','Events, exhibitions, visits and days out in the Plaine de l’Ain.','法国安省平原的节庆、展览与活动。'),(f'<h1 class="tit" style="padding-top:clamp(36px,4vw,60px)">{q3("On sort ?","What’s on.","近期活动")}</h1>')+SORT.tuiles(i,date)+SORT.ecoute(i)+f'<p class="src" style="padding:24px var(--m) 48px">{SORT.X["src"][i]}</p>','galerie')
   for k,x,f_,a in(('manger','table','tarte','table'),('dormir','nuit','ruelle3','nuit')):
@@ -199,7 +201,7 @@ for i in range(3):
   for a,x in sorted(PHOTOS.P.items(),key=lambda z:leg(z[0],0)):c+=f'<div>{img(a,"(max-width:900px) 46vw,24vw",False,leg(a,i))}<h3>{leg(a,i)}</h3><p>{x["a"]}, <a href="{CC}">CC0</a><br><a href="https://commons.wikimedia.org/wiki/File:{quote(x["f"].replace(" ","_"))}" lang="fr">{html.escape(x["f"])}</a></p></div>'
   c+=f'</div></section><section class="sec pale"><h2>{q3("Vues du ciel et films","Aerial views and films","俯瞰图与影片")}</h2><div class="loi" style="margin-top:14px"><p>{q3("Images de l’IGN, BD ORTHO, sous Licence Ouverte 2.0, recadrées et éclaircies. Elles servent aussi aux films de la page d’accueil et de Business.","Images by IGN, France’s mapping agency (BD ORTHO), under Open Licence 2.0, cropped and brightened. The films on the home page are made from them.","图片来自法国国家地理院 IGN（BD ORTHO），开放许可 2.0，经裁剪与提亮。首页影片亦由此制作。")} <a href="{LO}">{q3("Texte de la Licence Ouverte","Open Licence","开放许可")}</a>, <a href="https://geoservices.ign.fr/bdortho">IGN</a></p></div></section>'
   page(i,'photos',n('photos'),q3('Chaque photo du site, son auteur et sa licence.','Every photo on the site, its author and licence.','本站每张图片的作者与许可。'),c)
-  page(i,'plan',n('plan'),m('desc'),f'<section class="sec"><h1>{n("plan")}</h1><ul class="plan">'+''.join(f'<li><a href="{lien(i,q)}"{" lang=fr" if q in LIEUX else ""}>{LIEUX[q]["nom"] if q in LIEUX else n(q)}</a></li>' for q in ['accueil','voir']+K+['histoire','itineraires','agenda','manger','dormir','selection','venir','lyon','geneve','agences','tournages']+(list(FR) if i==0 else [])+['entreprises']+['e:'+q for q in PORTES.F]+['photos','mentions','confidentialite'])+'</ul></section>')
+  page(i,'plan',n('plan'),m('desc'),f'<section class="sec"><h1>{n("plan")}</h1><ul class="plan">'+''.join(f'<li><a href="{lien(i,q)}"{" lang=fr" if q in LIEUX else ""}>{LIEUX[q]["nom"] if q in LIEUX else n(q)}</a></li>' for q in ['accueil','voir']+K+['histoire','m44','itineraires','agenda','manger','dormir','selection','venir','lyon','geneve','agences','tournages']+(list(FR) if i==0 else [])+['entreprises']+['e:'+q for q in PORTES.F]+['photos','mentions','confidentialite'])+'</ul></section>')
   for k in K:
     d=LIEUX[k];A=DUO.get(k)
     ld=lambda de:{'@context':'https://schema.org','@type':'TouristAttraction','name':d['nom'],'description':brut(de),'url':URL+lien(i,k),'image':f'{URL}/medias/{d["ph"]}-1920.webp','touristType':'International'}
