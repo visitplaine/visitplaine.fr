@@ -9,7 +9,7 @@ import lieux as VIEUX,trajet as TRAJ
 from histoire import HT,HIST,recits
 import portes as PORTES,vivre as VIVRE,tournages as TOURN,depuis as DEP,affaires as AFF,sorties as SORT,parc as PARC
 from blocs import *
-sys.path.insert(0,ICI+'/neuf');import fab as NEUF,fab2 as NEUF2
+sys.path.insert(0,ICI+'/neuf');import fab as NEUF,fab2 as NEUF2,lang as LANG
 import blocs,photos as PHOTOS
 # pages en français seulement : clé, adresse, nom
 FR=dict(vivre=('vivre-ici','Vivre ici'),marches=('vivre-ici/marches','Les marchés'),commune=('vivre-ici/ma-commune','Ma commune'),sante=('vivre-ici/sante','Santé'),demarches=('vivre-ici/demarches','Démarches'),business=('business','Business'),parc=('business/parc-industriel','Le parc'),actus=('business/actualites','Actualités'),installer=('business/s-installer','S’installer'),rencontres=('business/rencontres','Rencontres'))
@@ -67,9 +67,9 @@ OLD=ancien(open(ICI+'/style.css').read())
 for a,b in(('#0b4f8a','#28231d'),('#0c2233','#28231d'),('#526473','#665f55'),('#d5e0e9','#e7e2d9'),('#093f6f','#14110d'),('#e4eef6','#f8f5ef'),('#cfe1f0','#e7e2d9'),('#d3e3f1','#e7e2d9'),('#b9c8d5','#cfc8bb'),('#8fc3ee','#d8bb85'),('#9fb4c5','#a39c90'),('#0a1b2b','#28231d'),('#8ea3b5','#a39c90'),('rgba(6,24,40','rgba(26,21,16'),('#061828','#28231d'),('#ffb648','#ffffff')):OLD=OLD.replace(a,b)
 CSS=POL+BASE_+cadre(NCSS)+OLD+DANS
 open(R+'/style.css','w').write(CSS);os.makedirs(R+'/accueil',exist_ok=True)
-JS={x:open(f'{ICI}/neuf/{x}.js').read() for x in 'cvib'}
+JS={x:open(f'{ICI}/neuf/{x}.js').read() for x in 'cvib'};JS['v-en'],JS['v-zh']=(LANG.script(n,JS['v']) for n in(1,2))
 open(R+'/accueil/style.css','w').write(POL+NCSS)
-for x in 'cvib':open(f'{R}/accueil/{x}.js','w').write(JS[x])
+for x in JS:open(f'{R}/accueil/{x}.js','w').write(JS[x])
 open(R+'/accueil/cadre.js','w').write('(()=>{const D={};'+JS['c']+'})()')
 open(R+'/accueil/trains.json','w').write(open(ICI+'/neuf/trains.json').read())
 VER=hashlib.md5((CSS+NCSS+''.join(JS.values())).encode()).hexdigest()[:8]
@@ -98,12 +98,17 @@ def lien(i,k):
   return f'/{L[i]}/{SLUG[k][i] if k in SLUG else k}/'
 PAGES=[];TITRES=[]
 LG=((0,'fr','FR','Français'),(1,'en','EN','English'),(2,'zh','中文','中文'))
-def menus(i):
-  # menu des pages anglaises et chinoises : trois rubriques, des photos
-  l=lambda q:lien(i,q);n=lambda q:NOM[q][i];q3=lambda *a:a[i]
-  return ((q3('','Where to go','景点'),'ou',[(LIEUX[q]['nom'],l(q)) for q in LIEUX],(('ruelle',q3('','Rue du Prince, Pérouges','佩鲁日 Rue du Prince'),l('perouges')),('galerie',q3('','The upper cloister, Ambronay','昂布罗奈修道院回廊'),l('ambronay')))),
-  (q3('','Plan your trip','行程规划'),'venir',[(n(q),l(q)) for q in('venir','lyon','geneve','itineraires','agenda','histoire','voir')],(('colline',q3('','Pérouges from the fields','从田野看佩鲁日'),l('venir')),('tarte',q3('','The Pérouges galette','佩鲁日糖饼'),l('perouges')))),
-  (q3('','Work with us','合作'),'pro',[(n(q),l(q)) for q in('agences','tournages','entreprises')],(('ciel-parc',q3('','The industrial park from the air','俯瞰工业园'),l('entreprises')),('place',q3('','The lime tree square, Pérouges','佩鲁日椴树广场'),l('tournages')))))
+def menus(i):return LANG.menu(i,NEUF.MENU,vers(i))
+def vers(i):
+  # une adresse française vers la même page dans l'autre langue ; les pages des habitants mènent à l'agenda
+  T={f'/fr/{(SLUG[q][0] if q in SLUG else q)}/':q for q in list(SLUG)+list(LIEUX)}
+  def f(u):
+    u,s,a=u.partition('#')
+    r=f'/{L[i]}/' if u=='/fr/' else lien(i,'agenda') if u.startswith('/fr/vivre-ici/') else lien(i,T[u])
+    return r+s+a
+  return f
+def accueil(i):
+  a=ACC[0];f=vers(i);return dict(c=LANG.corps(i,a['c'],f),data=LANG.data(i,a['data'],f),js='v-'+L[i]+'.js')
 def habille(i,k,mo,interieur):
   alt=[lien(j,'entreprises' if j and mo=='b' and k in FR else k) for j in range(3)]
   if i==0:
@@ -112,16 +117,17 @@ def habille(i,k,mo,interieur):
     return NEUF.net(T_),NEUF.net(P_)
   n=lambda q:LIEUX[q]['nom'] if q in LIEUX else NOM[q][i];Q=lambda *K_:[(n(q),lien(i,q)) for q in K_]
   M_=menus(i);ex=('','castle, train, Pérouges','火车，佩鲁日')[i]
-  COL=((M_[0][0],Q('perouges','ambronay','allymes','albarine','confluence','chazey')),(M_[1][0],Q('venir','lyon','geneve','itineraires','agenda','histoire')),(M_[2][0],Q('agences','tournages','entreprises')))
+  COL=((M_[0][0],Q('perouges','ambronay','allymes','albarine','confluence','chazey')),(M_[3][0],Q('venir','lyon','geneve','itineraires','agenda','histoire')),(('','Work with us','合作')[i],Q('agences','tournages','entreprises')))
+  acc=f'/{L[i]}/';w=1 if k in('business','entreprises') or k[:2]=='e:' else 2 if k=='tournages' else 0
   bas=(('','Public domain photos, aerial views by IGN. Trains: SNCF open data.','图片属公有领域；俯瞰图：IGN；火车数据：SNCF。')[i],[(('','Write to us','联系我们')[i],'mailto:'+W)]+Q('mentions','confidentialite','photos','plan'))
-  return NEUF.tete(i,0,M_,(('','Plan your visit','规划行程')[i],lien(i,'venir')),ex,alt),NEUF.pied(i,0,COL,bas)
+  return NEUF.tete(i,w,M_,(('','Plan my visit','规划行程')[i],(acc if interieur else '')+'#sejour'),ex,alt,acc if interieur else ''),NEUF.pied(i,w,COL,bas,interieur)
 def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   l=L[i];n=lambda q:NOM[q][i];ch=lien(i,k);mo=monde(i,k);seul=k in FR
-  neuf=ACC.get({'accueil':0,'vivre':1,'business':2}.get(k,9)) if i==0 else None
-  if neuf:titre,desc,corps=neuf['t'],neuf['d'],neuf['c']
+  neuf=ACC.get({'accueil':0,'vivre':1,'business':2}.get(k,9)) if i==0 else accueil(i) if k=='accueil' else None
+  if neuf:titre,desc,corps=neuf.get('t') or titre,neuf.get('d') or desc,neuf['c']
   T_,P_=habille(i,k,mo,not neuf);TITRES.append((i,k,brut(titre).split(' | ')[0],ch,brut(desc)))
   sur=corps.lstrip().startswith('<section class="film')
-  SC_=f'<script>const D={neuf["data"]};</script><script src="/accueil/c.js?v={VER}"></script><script src="/accueil/{neuf["js"][0]}.js?v={VER}"></script>' if neuf else f'<script src="/accueil/cadre.js?v={VER}"></script>'
+  SC_=f'<script>const D={neuf["data"]};</script><script src="/accueil/c.js?v={VER}"></script><script src="/accueil/{neuf["js"][:-3]}.js?v={VER}"></script>' if neuf else f'<script src="/accueil/cadre.js?v={VER}"></script>'
   J=[{'@context':'https://schema.org','@type':'WebSite','name':'Visit Plaine','url':URL+'/','inLanguage':list(L)}]+([ld] if ld else [])
   if k!='accueil':J.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Visit Plaine','item':URL+lien(i,'accueil')},{'@type':'ListItem','position':2,'name':brut(titre).split(' | ')[0],'item':URL+ch}]})
   T=brut(titre)+('' if 'Visit Plaine' in titre else ' | Visit Plaine')

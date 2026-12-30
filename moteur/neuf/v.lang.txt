@@ -1,0 +1,515 @@
+'Découvrir '+n.replace(/^L’/,'l’').replace(/^Les /,'les ')
+---
+'See '+n
+---
+'探索 '+n
+===
+'Reprendre le défilement':'Arrêter le défilement'
+---
+'Play the slideshow':'Pause the slideshow'
+---
+'继续播放':'暂停播放'
+===
+'Le matin, les rues et une part de galette.'
+---
+'In the morning, the lanes and a slice of galette.'
+---
+'上午，漫步小巷，尝一块糖饼。'
+===
+'À 11 min de route. Une marche dans le parc.'
+---
+'11 min by car. A walk in the park.'
+---
+'驾车 11 分钟。在园林里散步。'
+===
+'À 14 min. L’église peinte, puis le bord de l’eau.'
+---
+'14 min away. The painted church, then the water’s edge.'
+---
+'驾车 14 分钟。先看彩绘教堂，再到水边。'
+===
+'Le matin, le cloître de l’abbaye.'
+---
+'In the morning, the abbey cloister.'
+---
+'上午，参观修道院回廊。'
+===
+'À 22 min de route. La forteresse, à pied. Horaires à vérifier l’hiver.'
+---
+'22 min by car. The fortress, on foot. Check opening times in winter.'
+---
+'驾车 22 分钟。步行上要塞。冬季请先确认开放时间。'
+===
+'À 26 min. La vallée, puis la cascade.'
+---
+'26 min away. The valley, then the waterfall.'
+---
+'驾车 26 分钟。先游河谷，再看瀑布。'
+===
+'Le matin, au bord des étangs.'
+---
+'In the morning, by the ponds.'
+---
+'上午，在池塘边。'
+===
+'À 37 min de route. Les vignes du cerdon.'
+---
+'37 min by car. The cerdon vineyards.'
+---
+'驾车 37 分钟。Cerdon 葡萄园。'
+===
+'Une demi-journée à Pérouges'
+---
+'Half a day in Pérouges'
+---
+'佩鲁日半日游'
+===
+'Faites le tour des rues, prenez une part de galette au sucre, rentrez par le train du soir.'
+---
+'Walk the lanes, have a slice of sugar galette, take an evening train back.'
+---
+'逛逛小巷，尝一块糖饼，傍晚乘火车返回。'
+===
+'Une journée, de Pérouges à la rivière'
+---
+'One day, from Pérouges to the river'
+---
+'一日游：从佩鲁日到河边'
+===
+'Deux jours dans la Plaine de l’Ain'
+---
+'Two days in the Plaine de l’Ain'
+---
+'安省平原两日游'
+===
+'Trois jours dans la Plaine de l’Ain'
+---
+'Three days in the Plaine de l’Ain'
+---
+'安省平原三日游'
+===
+.replace(/ 1 /,' 1er ')
+---
+.trim()
+---
+.trim()
+===
+'Une journée':'Une demi-journée')+' à Pérouges, sans voiture'
+---
+'One day':'Half a day')+' in Pérouges, no car needed'
+---
+'佩鲁日一日游':'佩鲁日半日游')+'，无需开车'
+===
+'Départ de Genève':'Départ de Lyon Part-Dieu'
+---
+'Leave Geneva':'Leave Lyon Part-Dieu'
+---
+'从日内瓦出发':'从里昂 Part-Dieu 站出发'
+===
+'Ambérieu. On change pour Meximieux-Pérouges':'Meximieux-Pérouges. 20 minutes à pied'
+---
+'Ambérieu. Change for Meximieux-Pérouges':'Meximieux-Pérouges. Then a 20-minute walk'
+---
+'Ambérieu。换乘前往 Meximieux-Pérouges':'Meximieux-Pérouges。步行 20 分钟'
+===
+'Vous entrez dans la cité'
+---
+'You walk into the old town'
+---
+'走进古城'
+===
+'Le train du retour part d’Ambérieu':'Le train du retour, à Meximieux-Pérouges'
+---
+'Your train back, from Ambérieu':'Your train back, from Meximieux-Pérouges'
+---
+'从 Ambérieu 乘返程火车':'从 Meximieux-Pérouges 乘返程火车'
+===
+'La rue des Rondes fait le tour de la cité.',arr?'vers '+hm(arr):'En arrivant','venelle','Les rues'
+---
+'Rue des Rondes goes all the way round the old town.',arr?'around '+hm(arr):'On arrival','venelle','The lanes'
+---
+'沿 rue des Rondes 可绕古城一圈。',arr?'约 '+hm(arr):'抵达后','venelle','小巷'
+===
+'Au beurre et au sucre, encore tiède.',d?'À midi':'Ensuite','galette','La galette'
+---
+'Butter and sugar, still warm.',d?'At noon':'Next','galette','The galette'
+---
+'黄油与糖，趁热吃。',d?'中午':'接着','galette','糖饼'
+===
+'Côté sud, on voit toute la colline.','Avant de repartir','colline','La vue'
+---
+'From the south, you see the whole hill.','Before you leave','colline','The view'
+---
+'从南侧可看到整座山丘。','返程之前','colline','远景'
+===
++', en voiture'
+---
++', by car'
+---
++'，驾车'
+===
+'Sans voiture, on reste à Pérouges. '+(d>1?'Pour la suite, il en faut une. ':'Pour voir la rivière le même jour, il en faut une. ')
+---
+'Without a car, you stay in Pérouges. '+(d>1?'For the rest, you need one. ':'To see the river the same day, you need one. ')
+---
+'不开车可留在佩鲁日。'+(d>1?'后面的行程需要驾车。':'若想当天去河边，则需要驾车。')
+===
+'Voir le programme en voiture'
+---
+'See the plan by car'
+---
+'查看驾车行程'
+===
+m.match(/(\d+) min/)
+---
+m.match(/(\d+) min/)
+---
+m.match(/(\d+) 分钟/)
+===
+'rentrez par le train du soir','rentrez quand vous voulez'
+---
+'take an evening train back','head back when you like'
+---
+'傍晚乘火车返回','随时返回'
+===
+,'vers '+hm(h)
+---
+,'around '+hm(h)
+---
+,'约 '+hm(h)
+===
+'Soleil de '+s[0]+' à '+s[1]+'.'
+---
+'Sunrise '+s[0]+', sunset '+s[1]+'.'
+---
+'日出 '+s[0]+'，日落 '+s[1]+'。'
+===
+DJ(0)+'. '+t
+---
+DJ(0)+'. '+t
+---
+DJ(0)+'。'+t
+===
+DJ(0)+' : '+q.max+'°, '+q.c+'. '+t
+---
+DJ(0)+': '+q.max+'°, '+q.c+'. '+t
+---
+DJ(0)+'：'+q.max+'°，'+q.c+'。'+t
+===
+v=ch?'Genève':'Lyon'
+---
+v=ch?'Geneva':'Lyon'
+---
+v=ch?'日内瓦':'里昂'
+===
+'Choisissez une date.'
+---
+'Choose a date.'
+---
+'请选择日期。'
+===
+el('h3','La route'),el('div',m,'x'),el('p','de '+v+' à '+D.l[K[0]].n+', sans bouchon.')
+---
+el('h3','The drive'),el('div',m,'x'),el('p','from '+v+' to '+D.l[K[0]].n+', without traffic.')
+---
+el('h3','驾车'),el('div',dr(m),'x'),el('p','从'+v+'到 '+D.l[K[0]].n+'，不含堵车。')
+===
+'Itinéraire du jour '+(i+1):'Ouvrir l’itinéraire'
+---
+'Directions, day '+(i+1):'Open directions'
+---
+'第 '+(i+1)+' 天路线':'打开路线'
+===
+ch?', Suisse':', France'
+---
+ch?', Switzerland':', France'
+---
+ch?', 瑞士':', 法国'
+===
+'Le train, aller et retour'
+---
+'The train, there and back'
+---
+'往返火车'
+===
+n+' adulte'+(n>1?'s':'')+', plein tarif'+(n>1?', soit '+eur(p*2)+' chacun':'')+'.'
+---
+n+' adult'+(n>1?'s':'')+', full fare'+(n>1?', '+eur(p*2)+' each':'')+'.'
+---
+n+' 位成人，全价'+(n>1?'，每人 '+eur(p*2):'')+'。'
+===
+'Les horaires de ce jour ne sont pas encore publiés.':'Pas de train direct ce jour-là.'
+---
+'The timetable for that day is not out yet.':'No direct train that day.'
+---
+'当天时刻表尚未公布。':'当天没有直达火车。'
+===
+'Je pars de '+(ch?'Genève':'Lyon Part-Dieu')
+---
+'I leave '+(ch?'Geneva':'Lyon Part-Dieu')
+---
+'去程，'+(ch?'日内瓦':'里昂 Part-Dieu')+'发车'
+===
+'Je rentre, de '+(ch?'Ambérieu':'Meximieux-Pérouges')
+---
+'I come back, from '+(ch?'Ambérieu':'Meximieux-Pérouges')
+---
+'返程，'+(ch?'Ambérieu':'Meximieux-Pérouges')+' 发车'
+===
+'De Genève, on change à Ambérieu.'
+---
+'From Geneva, change at Ambérieu.'
+---
+'从日内瓦出发，在 Ambérieu 换乘。'
+===
+'Acheter les billets'
+---
+'Buy the tickets'
+---
+'购买车票'
+===
+bo('Partager'
+---
+bo('Share'
+---
+bo('分享'
+===
+'Notre visite dans la Plaine de l’Ain'
+---
+'Our visit to the Plaine de l’Ain'
+---
+'我们的安省平原之行'
+===
+'Dans mon agenda'
+---
+'Add to calendar'
+---
+'加入日历'
+===
+'Imprimer'
+---
+'Print'
+---
+'打印'
+===
+'Prochain train de Lyon à '+
+---
+'Next train from Lyon at '+
+---
+'里昂下一班火车 '+
+===
+'aujourd’hui':'demain')+', '+
+---
+'today':'tomorrow')+', '+
+---
+'今天':'明天')+'，'+
+===
+NB+'min')
+---
+NB+'min')
+---
+NB+'分钟')
+===
+//Visit Plaine//FR
+---
+//Visit Plaine//EN
+---
+//Visit Plaine//ZH
+===
+'Train de '+a[0]+(b?'\\, retour à '+b[0]:'')+'. '
+---
+'Train at '+a[0]+(b?'\\, back at '+b[0]:'')+'. '
+---
+'火车 '+a[0]+(b?'，返程 '+b[0]:'')+'。'
+===
+visitplaine.fr/fr/
+---
+visitplaine.fr/en/
+---
+visitplaine.fr/zh/
+===
+'Les horaires ne répondent pas. Réessayez dans un instant.'
+---
+'The timetable is not answering. Please try again in a moment.'
+---
+'时刻表暂时无法读取，请稍后再试。'
+===
+'aria-label','Mes envies')
+---
+'aria-label','My list')
+---
+'aria-label','我的收藏')
+===
+'Mes envies, '+gar.length+(gar.length>1?' lieux':' lieu')
+---
+'My list, '+gar.length+(gar.length>1?' places':' place')
+---
+'我的收藏，'+gar.length+' 处'
+===
+'Gardé':'Garder'
+---
+'Saved':'Save'
+---
+'已收藏':'收藏'
+===
+'Fermer'
+---
+'Close'
+---
+'关闭'
+===
+el('h2','Mes envies')
+---
+el('h2','My list')
+---
+el('h2','我的收藏')
+===
+'Touchez le cœur d’un lieu, il viendra ici.'
+---
+'Tap the heart on a place and it will appear here.'
+---
+'点一下景点的爱心，就会出现在这里。'
+===
+'Voir les lieux'
+---
+'See the places'
+---
+'查看景点'
+===
+el('button','Retirer','lk')
+---
+el('button','Remove','lk')
+---
+el('button','移除','lk')
+===
+'Retirer '+
+---
+'Remove '+
+---
+'移除 '+
+===
+'Ouvrir l’itinéraire','bt'),p=el('button','Partager ma liste'
+---
+'Open directions','bt'),p=el('button','Share my list'
+---
+'打开路线','bt'),p=el('button','分享收藏'
+===
+'Mes envies dans la Plaine de l’Ain'
+---
+'My list for the Plaine de l’Ain'
+---
+'我的安省平原收藏'
+===
+['De Lyon en voiture',l.r[0]],['De Genève',l.r[1]],['Entrée',l.e]
+---
+['From Lyon by car',l.r[0]],['From Geneva',l.r[1]],['Entry',l.e]
+---
+['从里昂驾车',dr(l.r[0])],['从日内瓦',dr(l.r[1])],['门票',l.e]
+===
+'Voir la page'
+---
+'See the page'
+---
+'查看详情'
+===
+'Y aller'
+---
+'Directions'
+---
+'前往'
+===
+'À côté : '
+---
+'Nearby: '
+---
+'附近：'
+===
+'Rien d’annoncé à ces dates pour l’instant.'
+---
+'Nothing announced for these dates yet.'
+---
+'这些日期暂无活动。'
+===
+d.append('Toute',el('strong','l’année'))
+---
+d.append('All',el('strong','year'))
+---
+d.append('全年',el('strong','开放'))
+===
+d.append('Le',el('strong','mercredi'))
+---
+d.append('Every',el('strong','Wed'))
+---
+d.append('每周',el('strong','三'))
+===
+d.append('Jusqu’au',el('strong',jour(e.b,{day:'numeric'})),jour(e.b,{month:'long'}))
+---
+d.append('Until',el('strong',jour(e.b,{day:'numeric'})),jour(e.b,{month:'long'}))
+---
+d.append('至 '+jour(e.b,{month:'short'}),el('strong',jour(e.b,{day:'numeric'})))
+===
+e.d+(e.d.endsWith('.')?'':'.')+(e.px?' '+e.px+'.':'')
+---
+e.d+(e.d.endsWith('.')?'':'.')+(e.px?' '+e.px+'.':'')
+---
+e.d+'。'+(e.px?e.px+'。':'')
+===
+f:'<p><b>Une carte d’identité, et c’est tout.</b></p><p>Bienvenue chez vous.</p>'
+---
+f:'<p><b>An identity card, and that is all.</b></p><p>Welcome home.</p>'
+---
+f:'<p><b>只需身份证。</b></p>'
+===
+<b>Une carte d’identité ou un passeport en cours de validité.</b></p><p>Pas de visa.</p>
+---
+<b>A valid identity card or passport.</b></p><p>No visa.</p>
+---
+<b>有效身份证或护照。</b></p><p>无需签证。</p>
+===
+<b>Un passeport, sans visa jusqu’à 90 jours.</b></p><p>Il doit avoir moins de dix ans et rester valable trois mois après votre départ. Vérifiez votre cas sur le site officiel, ${FV}.</p>
+---
+<b>A passport, and no visa for up to 90 days.</b></p><p>It must be less than ten years old and valid for three months after you leave. Check your own case on the official site, ${FV}.</p>
+---
+<b>护照即可，90 天内免签。</b></p><p>护照签发须在十年以内，且离境后至少还有三个月有效期。请在官方网站 ${FV} 核实您的情况。</p>
+===
+<b>Un passeport et un visa de court séjour.</b></p><p>La demande se fait avant le départ, sur le site officiel, ${FV}.</p>
+---
+<b>A passport and a short-stay visa.</b></p><p>Apply before you travel, on the official site, ${FV}.</p>
+---
+<b>护照和短期签证。</b></p><p>请在出发前通过官方网站 ${FV} 申请。</p>
+===
+<b>À vérifier selon votre pays.</b></p><p>Le site officiel ${FV} vous répond en quelques questions.</p>
+---
+<b>It depends on your country.</b></p><p>The official site, ${FV}, will tell you in a few questions.</p>
+---
+<b>视国家而定。</b></p><p>官方网站 ${FV} 可以为您查询。</p>
+===
+:'Aujourd’hui')
+---
+:'Today')
+---
+:'今天')
+===
+'Température la plus haute de la journée.'
+---
+'Highest temperature of the day, in Celsius.'
+---
+'当日最高气温（摄氏度）。'
+===
+L[0].max+'°, '+L[0].c
+---
+L[0].max+'°, '+L[0].c
+---
+L[0].max+'°，'+L[0].c
+===
+'La météo ne répond pas pour l’instant.'
+---
+'The weather is not answering right now.'
+---
+'天气暂时无法读取。'
+===
+d.append(jour(e.a,{weekday:'long'}),el('strong',jour(e.a,{day:'numeric'})),jour(e.a,{month:'long'}))
+---
+d.append(jour(e.a,{weekday:'long'}),el('strong',jour(e.a,{day:'numeric'})),jour(e.a,{month:'long'}))
+---
+d.append(jour(e.a,{month:'short'}),el('strong',jour(e.a,{day:'numeric'})),jour(e.a,{weekday:'long'}))

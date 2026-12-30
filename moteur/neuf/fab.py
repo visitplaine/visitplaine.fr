@@ -41,6 +41,7 @@ V=C['villes']
 def france(c):
   t=lambda k,n,dx,dy,a='end':f'<circle class="v" cx="{V[k][0]}" cy="{V[k][1]}" r="1.6"/><text x="{V[k][0]+dx}" y="{V[k][1]+dy}" text-anchor="{a}">{n}</text>'
   return f'<svg class="{c}" viewBox="0 0 150 124" role="img" aria-label="La Plaine de l’Ain sur la carte de France, à l’est, entre Lyon et Genève"><path d="{C["france"]}"/>{t("paris","Paris",-4,3)}{t("lyon","Lyon",-4,4)}{t("geneve","Genève",7,-2,"start")}<circle class="nous" cx="{V["nous"][0]}" cy="{V["nous"][1]}" r="4.200"/></svg>'
+vfr=lambda s,l:s.replace('Genève<',('Genève','Geneva','日内瓦')[l]+'<').replace('La Plaine de l’Ain sur la carte de France, à l’est, entre Lyon et Genève',('La Plaine de l’Ain sur la carte de France, à l’est, entre Lyon et Genève','The Plaine de l’Ain on a map of France, between Lyon and Geneva','安省平原在法国地图上的位置，里昂与日内瓦之间')[l])
 # ---- le haut de page : cinq vues, une phrase chacune
 HAUT=(('drone','Pérouges','Une cité médiévale à 32 minutes de Lyon en train.','perouges','50% 40%'),('cloitre','Ambronay','Un cloître gothique dans une abbaye de l’an 800.','ambronay','50% 60%'),('charabotte','L’Albarine','Une vallée à remonter jusqu’en haut de la cascade.','albarine','50% 60%'),('neige','Les Allymes','Une forteresse du XIVe siècle, l’hiver aussi.','allymes','50% 50%'),('choeur','Saint-Maurice','Une église peinte, là où l’Ain rejoint le Rhône.','confluence','50% 40%'))
 vues=''.join(f'<div class="vue{" on" if i==0 else ""}" style="--o:{o}">{im(p,"","max(100vw,140vh)",i>0)}</div>' for i,(p,_,_,_,o) in enumerate(HAUT))
@@ -55,17 +56,18 @@ lien=lambda n,u,c='':f'<a href="{u.split(":")[0] if u[0]=="#" else u}"{" data-va
 def panneau(n,k,ls,ph):
   return f'<div class="pan" id="m-{k}" hidden><div class="dans"><div class="lg"><p>{n}</p><ul>{"".join("<li>"+lien(a,u)+"</li>" for a,u in ls)}</ul></div>{"".join(f"""<a class="mi" href="{u.split(":")[0] if u[0]=="#" else u}"{" data-va="+u.split(":")[1] if u[0]=="#" and ":" in u else ""}>{im(p,"","300px")}<span>{t}</span></a>""" for p,t,u in ph)}</div></div>'
 MON=(('Visiter','/fr/'),('Vivre ici','/fr/vivre-ici/'),('Business','/fr/business/'))
+MONS=(MON,(('Visit','/en/'),('Business','/en/business/'),('Film shoots','/en/film-shoots/')),(('旅游','/zh/'),('商务','/zh/business/'),('影视拍摄','/zh/film-shoots/')))
 # ---- les mots de l'en-tête et du pied, en trois langues
 TX=(dict(ch='Chercher',q='Que cherchez-vous ?',m='Menu',a='Visit Plaine, accueil',p='Les trois parties du site',i='La Plaine de l’Ain, en France, entre Lyon et Genève.',s='Aller au contenu'),
-dict(ch='Search',q='What are you looking for?',m='Menu',a='Visit Plaine, home',p='',i='The Plaine de l’Ain, in France, between Lyon and Geneva.',s='Skip to content'),
-dict(ch='搜索',q='您在找什么？',m='菜单',a='Visit Plaine 首页',p='',i='法国安省平原，位于里昂与日内瓦之间。',s='跳到正文'))
-mondes=lambda c,i=0,ici=True:f'<nav class="{c}" aria-label="{TX[0]["p"]}">'+''.join(f'<a href="{u}"{(" aria-current=page" if ici else " aria-current=true") if j==i else ""}>{n}</a>' for j,(n,u) in enumerate(MON))+'</nav>'
+dict(ch='Search',q='What are you looking for?',m='Menu',a='Visit Plaine, home',p='The three parts of the site',i='The Plaine de l’Ain, in France, between Lyon and Geneva.',s='Skip to content'),
+dict(ch='搜索',q='您在找什么？',m='菜单',a='Visit Plaine 首页',p='网站三大板块',i='法国安省平原，位于里昂与日内瓦之间。',s='跳到正文'))
+mondes=lambda c,i=0,ici=True,l=0:f'<nav class="{c}" aria-label="{TX[l]["p"]}">'+''.join(f'<a href="{u}"{(" aria-current=page" if ici else " aria-current=true") if j==i else ""}>{n}</a>' for j,(n,u) in enumerate(MONS[l]))+'</nav>'
 def langues(l,alt):
   return '<div class="lang">'+''.join(f'<a href="{u}" lang="{a}" hreflang="{a}"{" aria-current=true" if j==l else ""}>{n}</a>' for j,(a,n,u) in enumerate(zip(('fr','en','zh'),('FR','EN','中文'),alt)))+'</div>'
 # l : langue ; i : Visiter, Vivre ici ou Business ; base : adresse de l'accueil quand on est sur une page intérieure
 def tete(l,i,MENU,bt,ex,alt,base=''):
   t=TX[l];X=langues(l,alt)
-  h=f"""<header class="tete" id="tete"><div class="fine">{mondes("mondes",i,not base) if l==0 else "<span></span>"}{X}</div>
+  h=f"""<header class="tete" id="tete"><div class="fine">{mondes("mondes",i,not base,l)}{X}</div>
 <div class="barre"><a class="logo" href="/{("fr","en","zh")[l]}/" aria-label="{t["a"]}">{OIS}<span>Visit Plaine</span></a>
 <nav class="rub" aria-label="{t["m"]}">{"".join(f'<button aria-expanded="false" aria-controls="m-{k}">{n}</button>' for n,k,_,_ in MENU)}</nav>
 <button class="loupe" aria-label="{t["ch"]}" aria-expanded="false" aria-controls="cherche">{LOUPE}</button><a class="bt" href="{bt[1]}">{bt[0]}</a><button class="burger" aria-label="{t["m"]}" aria-expanded="false" aria-controls="tiroir"><i></i><i></i></button></div>
@@ -127,7 +129,7 @@ faq=f'''<section class="sec" id="questions"><div class="tt"><h2>Questions fréqu
 portes=f'''<section class="portes"><a href="vivre.html">{im("argis","Le village d’Argis","50vw")}<span class="enc"><b>Vivre ici</b><small>Votre commune, les marchés, les services</small></span></a><a href="business.html">{im("ciel-parc","Le parc industriel vu du ciel","50vw")}<span class="enc"><b>Business</b><small>S’installer, recruter, se rencontrer</small></span></a><a href="{B}tournages/">{im("place","La place du Tilleul, à Pérouges","50vw")}<span class="enc"><b>Tourner un film</b><small>Les décors, et ce qu’on peut y faire</small></span></a></section>'''
 col=lambda h,Q:f'<div><h3>{h}</h3><ul>{"".join("<li>"+lien(a,u)+"</li>" for a,u in Q)}</ul></div>'
 def pied(l,i,COL,bas,base=False):
-  return f'<footer class="pied"><div class="g">{OIS}<p class="n">Visit Plaine</p><p>{TX[l]["i"]}</p>{france("fr2")}</div>'+''.join(col(h,Q) for h,Q in COL)+f'<div class="src"><p>{bas[0]}</p><p>'+' '.join(f'<a href="{u}">{n}</a>' for n,u in bas[1])+'</p></div></footer>'+(mondes('bas3',i,not base) if l==0 else '')
+  return f'<footer class="pied"><div class="g">{OIS}<p class="n">Visit Plaine</p><p>{TX[l]["i"]}</p>{vfr(france("fr2"),l)}</div>'+''.join(col(h,Q) for h,Q in COL)+f'<div class="src"><p>{bas[0]}</p><p>'+' '.join(f'<a href="{u}">{n}</a>' for n,u in bas[1])+'</p></div></footer>'+mondes('bas3',i,not base,l)
 COLFR=(('Visiter',(('Où aller','/fr/#ou'),('Que faire','/fr/#faire'),('Agenda','/fr/agenda/'),('Itinéraires',B+'itineraires/'),('Histoire',B+'histoire/'),('Comment venir',B+'venir/'),('Depuis Lyon',B+'depuis-lyon/'),('Depuis Genève',B+'depuis-geneve/'))),
 ('Vivre ici',(('Ma commune','/fr/vivre-ici/'),('Les marchés',B+'vivre-ici/marches/'),('Les 53 mairies',B+'vivre-ici/ma-commune/'),('Santé',B+'vivre-ici/sante/'),('Démarches',B+'vivre-ici/demarches/'))),
 ('Business',(('S’installer',B+'business/s-installer/'),('La carte du parc',B+'business/parc-industriel/'),('Les entreprises',B+'entreprises/'),('Actualités',B+'business/actualites/'),('Rencontres',B+'business/rencontres/'),('Tournages',B+'tournages/'),('Agences de voyage',B+'agences/'))))
