@@ -68,8 +68,8 @@ $('.loupe').onclick=()=>{menu(null);chercher()};
 function carte(o,f){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','262 92 696 420');s.setAttribute('role','img');s.setAttribute('aria-label','Carte des 53 communes de la Plaine de l’Ain');D.carte.forEach(([n,d])=>{const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',d);p.dataset.c=n;if(f){p.onclick=()=>f(n)}s.append(p)});allume(s,o);return s}
 function allume(s,o){s.querySelectorAll('path').forEach(p=>p.classList.toggle('on',p.dataset.c==o));const p=s.querySelector('.on');p&&s.append(p)}
 // ---- en-tete et menu
-const T=$('#tete'),M=$('#menu'),BM=$$('[aria-controls=menu]');let av=0,ouv=null;
-function defile(){const y=scrollY;T.classList.toggle('bas',y>60);T.classList.toggle('blanc',y>60||!!ouv||document.body.classList.contains('clair'));if(!ouv)T.classList.toggle('cache',y>av&&y>420);av=y}
+const T=$('#tete'),M=$('#menu'),BM=$$('[aria-controls=menu]');let ouv=null;
+const NAPPE=$('.w-s');function defile(){const y=scrollY,p=NAPPE?NAPPE.getBoundingClientRect().top<T.offsetHeight:y>60;T.classList.toggle('bas',y>60);T.classList.toggle('blanc',p||!!ouv||document.body.classList.contains('clair'));}
 addEventListener('scroll',defile,{passive:true});
 function menu(b){const m=!b||b==ouv?null:b;ouv=m;BM.forEach(x=>x.setAttribute('aria-expanded',x==m));M.hidden=!m;document.body.style.overflow=m?'hidden':'';if(m)remplis(m.dataset.v||'com');defile()}
 BM.forEach(b=>b.onclick=()=>menu(b));addEventListener('keydown',e=>{if(e.key=='Escape'&&ouv){const b=ouv;menu(null);b.focus()}});M.addEventListener('click',e=>{if(e.target.closest('a,[data-f]'))menu(null)});
