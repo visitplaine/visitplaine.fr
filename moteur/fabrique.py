@@ -8,7 +8,7 @@ if '--ancien' not in sys.argv:sys.argv+=['--cartes','--neuves']  # dessin en car
 ICI=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,ICI)
 from textes import *
 import lieux as VIEUX,trajet as TRAJ
-from histoire import HT,HIST,recits
+from histoire import HT,HIST,recits,frise
 import portes as PORTES,vivre as VIVRE,tournages as TOURN,depuis as DEP,affaires as AFF,sorties as SORT,parc as PARC
 from blocs import *
 sys.path.insert(0,ICI+'/neuf');import fab as NEUF,fab2 as NEUF2,lang as LANG,m44 as M44
@@ -256,7 +256,7 @@ for i in range(3):
   c+=mos(t(i,'portail',HT['t'][i],q3('Douze siècles, en onze récits.','Twelve centuries, in eleven stories.','十二个世纪，十一个故事。'),lien(i,'histoire'),'P',(6,1))+t(i,'fresque',SORT.X['aud'][i],SORT.X['audp'][i],lien(i,'agenda'),'P',(6,1)))+(VS2.carte([ACC[0]['c']],i,vers(i)) if NEUVES else '')+('' if NEUVES else ciel(ITI['fait'][i]+('' if i==2 else '.'),dict(ambronay='Ambronay',perouges='Pérouges',chazey='Chazey-sur-Ain',allymes='Les Allymes',confluence='La confluence',bugey='Le Bugey'),lien,i))
   if NEUVES:page(i,'voir',q3('Où aller dans la Plaine de l’Ain : onze lieux, avec l’utile','Where to go in the Plaine de l’Ain, near Lyon: eleven places','法国安省平原去哪里：十一处景点与实用信息'),q3('Pérouges, Ambronay, les Allymes, l’Albarine et sept autres lieux : horaires, prix, parking, toilettes, avec ou sans voiture.','Pérouges, Ambronay, Les Allymes, the Albarine and seven more places: opening times, prices, parking, toilets, with or without a car.','佩鲁日、Ambronay、Les Allymes、Albarine 河谷等十一处景点：开放时间、价格、停车、卫生间，自驾或不开车。'),UT.voir(i),'perouges')
   else:page(i,'voir',q3('Que voir dans la Plaine de l’Ain','What to see in the Plaine de l’Ain','法国安省平原景点'),m('dit'),c,'cloitre')
-  page(i,'histoire',HT['titre'][i],HT['p'][i],haut(i,'abbatiale',HT['t'][i],q3('Douze siècles, de l’abbaye d’Ambronay à la bataille de Meximieux.','Twelve centuries, from Ambronay abbey to the battle of Meximieux.','十二个世纪，从昂布罗奈修道院到梅克西米约之战。'))+recits(i,img,lien,LIEUX),'abbatiale')
+  page(i,'histoire',HT['titre'][i],HT['p'][i],frise(i,HT['t'][i],q3('Douze siècles, de l’abbaye d’Ambronay à la bataille de Meximieux.','Twelve centuries, from Ambronay abbey to the battle of Meximieux.','十二个世纪，从昂布罗奈修道院到梅克西米约之战。'),img,lien,LIEUX,leg),'abbatiale')
   page(i,'m44',M44.TITRE[i],M44.DESC[i],M44.page(i,SOURCES),'meximieux-ville')
   if NEUVES:page(i,'weekend',SEM.WT[i],SEM.WD[i],SEM.weekend(i,boite,lien(i,'venir')),'perouges-noel');page(i,'phone',SEM.PT[i],SEM.PD[i],SEM.phone(i),'pont');page(i,'balades',BAL.T[i],BAL.D[i],BAL.page(i,lien),'blyes-pont')
   if NEUVES:page(i,'itineraires',q3('Que faire en une journée à Pérouges et dans la Plaine de l’Ain','A day trip to Pérouges from Lyon: half a day, a day or a weekend','佩鲁日与法国安省平原：半日、一日与周末行程'),q3('Une demi-journée, une journée ou un week-end, en train ou en voiture : les heures, les adresses, le plan et le train du retour.','Half a day, a day or a weekend, by train or by car: the times, the addresses, the map and the train back.','半天、一天或周末，乘火车或自驾：时刻、地址、地图与回程火车。'),UT.itineraires(i),'colline')
