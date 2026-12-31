@@ -185,6 +185,10 @@ if NEUVES:
   CAD_I=CAD2.vivre(ENTIER[0,'accueil']['c'],VI2.NOMS,VI2.slug)
   VER=hashlib.md5((VER+''.join(open(f'{R}/accueil/{x}').read() for x in('visiter.css','visiter.js','visiter-en.js','visiter-zh.js','visiter-trains.js','business.css','business.js','business-data.js'))).encode()).hexdigest()[:8]
 ICO=('<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>','<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5h-15a.5.5 0 0 1-.5-.5z"/><path d="M9.8 20v-6h4.4v6"/>','<path d="M5 20V5.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5V20M14 10h4.5a.5.5 0 0 1 .5.5V20M3 20h18M8 9h3M8 12.5h3M8 16h3"/>','<rect x="3" y="7" width="12.5" height="10.5" rx="1.5"/><path d="M15.5 11l5.5-3v8.5l-5.5-3"/>')
+# mesure des visites : sans identifiant, ni bandeau ni script, et la page Confidentialité dit « pas de cookie »
+MES=os.environ.get('MESURE') or json.load(open(ICI+'/neuf/ut/mesure.json'))['id']
+if MES:
+  assert re.fullmatch(r'G-[A-Z0-9]+',MES);MJS=open(ICI+'/neuf/ut/mesure.js',encoding='utf-8').read().replace('__ID__',MES);MCSS=open(ICI+'/neuf/ut/mesure.css',encoding='utf-8').read().replace('\n','');open(R+'/accueil/mesure.js','w').write(MJS);MVER=hashlib.md5(MJS.encode()).hexdigest()[:8]
 BARRE,CLAIR=(open(f'{ICI}/neuf/ut/{x}.css').read().replace('\n','') for x in('barre','photos-claires'))
 def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   l=L[i];n=lambda q:NOM[q][i];ch=lien(i,k);mo=monde(i,k);seul=k in FR
@@ -217,6 +221,7 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   # la barre du bas : trois icônes au trait, et le voile léger des photos (Visiter et Tournages seulement)
   h=re.sub(r'(<nav class="bas3"[^>]*>)(.*?)</nav>',lambda m_:m_[1]+''.join(re.sub(r'>([^<]+)<',lambda t_:f'><svg viewBox="0 0 24 24" aria-hidden="true">{ICO[j_ if j_!=1 or i==0 else 3]}</svg><span>{t_[1]}</span><',a_) for j_,a_ in enumerate(re.findall(r'<a .*?</a>',m_[2])))+'</nav>',h,flags=re.S)
   h=h.replace('</head>','<style>'+BARRE+(CLAIR if (mo=='v' or k=='tournages') and k not in('business','parc','entreprises','seminaires','installer','actus','rencontres') and k[:2]!='e:' else '')+'</style></head>',1)
+  if MES:h=h.replace('</head>','<style>'+MCSS+'</style></head>',1).replace('</body></html>',f'<script src="/accueil/mesure.js?v={MVER}" defer></script></body></html>')
   d=R+ch;os.makedirs(d,exist_ok=True);open(d+'index.html','w').write(h);PAGES.append((i,k))
 K=list(LIEUX)
 COM_=dict(perouges='Pérouges',ambronay='Ambronay',chazey='Chazey-sur-Ain',allymes='Ambérieu-en-Bugey',bugey='Lagnieu',albarine='Argis',confluence='Saint-Maurice-de-Gourdans',dombes='Villars-les-Dombes')
@@ -278,8 +283,8 @@ for i in range(3):
     t_,d_,_,_=DEP.textes(i,q,LIEUX,duree);page(i,q,t_,d_,DEP.depuis(i,q,LIEUX,duree,lien),'colline')
   s=SEL;page(i,'selection',q3('Comment on choisit nos adresses','How we choose our addresses','我们如何挑选推荐'),s['p'][i],haut(i,'fromagerie',s['t'][i],s['p'][i])+'<section class="sec"><div class="liste regles">'+''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in s['r'][i])+'</div></section>'+fin(i,s['e'][i],boite('mailto:'+W,m('f4'))),'fromagerie')
   mention=f'<a href="{lien(i,"photos")}">{q3("Voir chaque photo, son auteur et sa licence.","See every photo, its author and licence.","查看每张图片的作者与许可。")}</a>'
-  for k,X in(('mentions',MENT),('confidentialite',CONF)):
-    page(i,k,n(k),X[i][0][1],f'<section class="sec"><h1>{n(k)}</h1><div class="loi">'+''.join(f'<h2>{a}</h2><p>{b.replace(W,f"<a href=mailto:{W}>{W}</a>").replace("{PH}",mention)}</p>' for a,b in X[i])+'</div></section>')
+  for k,X in(('mentions',MENT),('confidentialite',tuple(m_+c_[1:] for m_,c_ in zip(CONFM,CONF)) if MES else CONF)):
+    page(i,k,n(k),X[i][0][1].split('</p>')[0],f'<section class="sec"><h1>{n(k)}</h1><div class="loi">'+''.join(f'<h2>{a}</h2><p>{b.replace(W,f"<a href=mailto:{W}>{W}</a>").replace("{PH}",mention)}</p>' for a,b in X[i])+'</div></section>')
   # Photos et licences : chaque image, son auteur, sa licence, sa page d'origine
   CC='https://creativecommons.org/publicdomain/zero/1.0/'+q3('deed.fr','deed.en','deed.zh-hans');LO='https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf'
   c=f'<section class="sec"><h1>{n("photos")}</h1><div class="loi"><p>{q3("Chaque photo ci-dessous a été placée par son auteur dans le domaine public (licence CC0) : on peut la copier, la modifier et la publier, sans demander et sans payer. On cite quand même l’auteur, par respect. Licences vérifiées le 29 décembre 2026 sur la page d’origine de chaque photo. Nous avons retouché la lumière, les couleurs et le grain.","Each photo below was placed in the public domain by its author (CC0): anyone may copy, change and publish it, without asking or paying. We name the author all the same, out of respect. Licences checked on 29 December 2026 on each photo’s original page. We adjusted light, colour and grain.","以下每张照片均由作者以 CC0 许可置于公有领域：可自由复制、修改与发布，无需征求同意或付费。出于尊重，我们仍注明作者。许可已于 2026 年 12 月 29 日在原始页面核实。我们调整了光线、色彩与颗粒。")} <a href="{CC}">{q3("Texte de la licence CC0","CC0 licence","CC0 许可")}</a></p><h2>{q3("Une photo vous pose problème ?","Is a photo a problem for you?","对某张照片有异议？")}</h2><p>{q3("Écrivez à","Write to","请致函")} <a href="mailto:{W}?subject=Photo">{W}</a>{q3(" en indiquant la photo. On la retire le temps de vérifier."," and tell us which one. We take it down while we check.","，并注明照片。核实期间我们会先将其撤下。")}</p></div><div class="cre">'
