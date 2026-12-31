@@ -1,6 +1,6 @@
 # Les cartes dessinées de la page Balades, depuis OpenStreetMap (licence ODbL, citée en bas de page).
 # python3 moteur/plans.py [dossier des données]  ->  medias/balade-*.svg et moteur/neuf/plans.json
-# Un trait seulement quand le parcours est établi : Meximieux 1944 et la rue des Rondes. Jamais de trait inventé.
+# Un trait seulement quand le parcours est établi : Meximieux 1944, la rue des Rondes et la boucle de la Coulée Verte. Jamais de trait inventé.
 import json,math,heapq,os,sys,urllib.request,urllib.parse
 O=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else '/tmp/'
 W,H=600,520
@@ -18,7 +18,7 @@ def anneaux(x):
       else:break
     R.append(r)
   return R
-Z=dict(mex2='45.9000,5.1740,45.9120,5.2020',blyes2='45.8340,5.2250,45.8580,5.2600',leyment2='45.9080,5.2900,45.9300,5.3230')
+Z=dict(mex2='45.9000,5.1740,45.9120,5.2020',blyes2='45.8340,5.2250,45.8580,5.2600',leyment2='45.9080,5.2900,45.9300,5.3230',mex4='45.8990,5.1780,45.9240,5.2160',fetan4='45.9000,5.1840,45.9320,5.2370')
 def charge(f):
   if not os.path.exists(O+f+'.json'):
     b=Z[f];q=f'[out:json][timeout:40];(way["building"]({b});way["highway"]({b});way["waterway"]({b});nwr["natural"~"water|wood|scrub"]({b});nwr["landuse"="forest"]({b});way["railway"="rail"]({b}););out geom;'
@@ -84,7 +84,15 @@ if __name__=='__main__':
   nom=lambda n:[[(a['lat'],a['lon']) for a in x['geometry']] for x in M if x['type']=='way' and x.get('tags',{}).get('name')==n]
   v=[q for G in nom('Place Vaugelas') for q in G];gare,vau,mon,ste=(45.901738,5.19319),(sum(a for a,_ in v)/len(v),sum(b for _,b in v)/len(v)),(45.9049123,5.1920508),(45.9073113,5.1930363)
   tm=chemin(g,gare,vau)+chemin(g,vau,mon)+chemin(g,mon,ste);print('Meximieux 1944 :',round(lng(tm)),'m')
+  # la boucle de la Coulée Verte : onze repères, reliés par les vraies rues et les vrais sentiers
+  N=charge('mex4');gn=graphe(N);RP=[(45.90176,5.19316),(45.90365,5.19243),(45.90479,5.19033),(45.91129,5.18871),(45.9124,5.19356),(45.91465,5.19629),(45.91433,5.19678),(45.90693,5.19544),(45.90618,5.19461),(45.90365,5.19243),(45.90176,5.19316)]
+  cv=[];[cv.extend(chemin(gn,a,b)) for a,b in zip(RP,RP[1:])];print('Coulisses de Meximieux :',round(lng(cv)),'m')
+  # l'étang de Fétan et le point de vue de Villieu, aller et retour depuis la gare
+  F=charge('fetan4');gf=graphe(F);RF=[(45.90176, 5.19316), (45.92564, 5.21858), (45.92391, 5.21861)]
+  cf=[];[cf.extend(chemin(gf,a,b)) for a,b in zip(RF,RF[1:])];print('Étang de Fétan, aller :',round(lng(cf)),'m')
   P=dict(
+   fetan=carte('fetan',F,(45.9140,5.2060),3000,[cf],[(gare,1),((45.91572,5.20216),2),((45.92478,5.21170),3),((45.9239544,5.2186516),4)],[((45.9215,5.2250),'Villieu',0,0,'middle'),((45.9065,5.1950),'Meximieux',-14,0,'end')]),
+   coulisses=carte('coulisses',N,(45.9082,5.1926),1640,[cv],[(gare,1),((45.9069,5.1893),2),((45.91433,5.19678),3),(vau,4)],[((45.9105,5.1967),'La Coulée Verte',14,0,'start')]),
    m44=carte('m44',M,(45.9045,5.1926),900,[tm],[(gare,1),(vau,2),(mon,3),(ste,4)]),
    aubepin=carte('aubepin',M,(45.9060,5.1834),300,(),(),[((45.9059,5.1839),'lac',0,0,'middle'),((45.9058,5.1831),'ru',-22,0,'end')]),
    perouges=carte('perouges',M,(45.9033,5.1797),330,nom('Rue des Rondes'),[((45.9030,5.1809),1),((45.90385,5.1796),2),((45.90343,5.17955),3)]),

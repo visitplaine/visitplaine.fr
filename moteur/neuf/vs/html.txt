@@ -36,7 +36,7 @@ Marcher, pédaler|Walk and cycle|步行与骑行
 Que cherchez-vous ?|What are you looking for?|您在找什么？
 Trois journées toutes faites|Three days out, ready to go|三条现成行程
 Un week-end à la française|A French weekend|法式周末
-Cinq balades|Five easy walks|五条散步路线
+Sept balades|Seven easy walks|七条散步路线
 Questions|Questions|常见问题
 France, entre Lyon et Genève|France, between Lyon and Geneva|法国，里昂与日内瓦之间
 La Plaine de l’Ain|The Plaine de l’Ain|法国安省平原
