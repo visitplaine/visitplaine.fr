@@ -205,15 +205,18 @@ def seminaires():
   L=(('Château de Joyeux','Joyeux','Un monument historique, avec de la place dehors.',(('Réunir','25 à table, 50 debout, 400 dehors'),('Prix','Sur devis')),'Voir la fiche',fi+'equipement/espace-de-reception-du-chateau-de-joyeux/'),
   ('Château de Saint-Sorlin','Saint-Sorlin-en-Bugey','On loue tout le château, surtout le week-end.',(('Réunir','25 personnes'),('Dormir','69 à 77 lits'),('Prix','1 990 à 2 150 € la nuit, le château entier'),('Manger','21 à 25 € le repas')),'Voir la fiche',fi+'gites-collectifs/gite-de-groupe-au-chateau/'),
   ('Abbaye de Saint-Rambert','Saint-Rambert-en-Bugey','Une maison d’accueil, dans la vallée de l’Albarine.',(('Réunir','40 personnes, en deux salles'),('Dormir','28 chambres'),('Prix','30 à 50 € la nuit, 69 € avec les repas')),'Appeler 04 74 36 31 99','tel:0474363199'),
-  ('Salle de la cité, à Pérouges','Pérouges','Dans les murs du village médiéval.',(('Réunir','100 personnes'),('Prix','350 € la journée, 40 € de chauffage')),'Appeler la mairie, 04 74 61 01 58','tel:0474610158'))
+  ('Salle de la cité, à Pérouges','Pérouges','Dans les murs du village médiéval.',(('Réunir','100 personnes'),('Prix','350 € la journée, 40 € de chauffage')),'Appeler la mairie, 04 74 61 01 58','tel:0474610158'),
+  # ajoutés le 31/12/2026, avec les chiffres qu'ils publient eux-mêmes
+  ('Bô Hôtels, à Ambronay','Ambronay','Un hôtel récent, avec piscine de mai à mi-octobre.',(('Réunir','60 personnes en conférence, 28 en classe'),('Dormir','69 chambres, dès 89 €'),('Prix','Grande salle à 300 € la journée')),'Appeler 04 28 87 05 10','tel:0428870510'),
+  ('Golf de la Sorelle','Villette-sur-Ain','Une demeure du 15e siècle au milieu d’un golf, juste à côté de la Plaine de l’Ain.',(('Réunir','19 personnes, plus en privatisant'),('Dormir','14 chambres, dès 109 €'),('Prix','Salle sur devis')),'Appeler 04 74 35 47 27','tel:0474354727'))
   dl=lambda X:'<dl>'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in X)+'</dl>'
   a=lambda t,u:f'<a class="plus" href="{u}"'+(' target="_blank" rel="noopener"' if u[0]=='h' else '')+f'>{t}</a>'
-  h=f'''<div class="u smr">{tete("vignes","Réunir son équipe","Deux abbayes, deux châteaux, une cité médiévale.")}
+  h=f'''<div class="u smr">{tete("vignes","Réunir son équipe","Abbayes, châteaux, cité médiévale, golf.")}
 <section class="smg">{img("cloitre","(max-width:999px) 100vw,56vw",False,"Le cloître de l’abbaye d’Ambronay")}<div><h2>Abbaye d’Ambronay</h2><p>On travaille dans l’abbaye, on marche dans le cloître, on dort sur place.</p>{dl((("Réunir","6 à 136 personnes, neuf salles"),("Dormir","13 chambres, 25 personnes"),("Prix","Sur devis")))}<p class="sml">{a("Appeler 04 74 38 74 00","tel:0474387400")}{a("Voir l’abbaye","/fr/ambronay/")}</p></div></section>
 <section class="smq">'''+''.join(f'<article><h2>{n}</h2><p>{p}</p>{dl(X)}<p class="sml">{a(t,u)}</p></article>' for n,c,p,X,t,u in L)+f'''</section>
 <section class="smg sme">{img("mollon-eau","(max-width:999px) 100vw,56vw",False,"L’eau claire de l’Ain, à Mollon")}<div><h2>Entre deux réunions</h2><ul><li><a href="/fr/perouges/"><b>1 heure</b><span>Pérouges avec un guide, dès 7 € par personne</span></a></li><li><a href="/fr/ambronay/"><b>2 heures</b><span>Une énigme à résoudre dans l’abbaye, dès 92 € par équipe</span></a></li><li><a href="/fr/voir/#a-faire"><b>Demi-journée</b><span>L’Ain en canoë, de mai à début octobre</span></a></li></ul></div></section>
 <section class="smf"><h2>Tout faire organiser</h2><p>Le service séminaires de l’office de tourisme trouve la salle, les chambres et l’activité.</p><a class="b" href="tel:0967127084">Appeler 09 67 12 70 84</a><p class="smn">Une salle plus grande, ou plus simple ? <a class="plus" href="/fr/vivre-ici/salles/">Louer une salle</a></p></section>
-{SRC("Nous n’avons pas encore essayé ces lieux. Les chiffres sont ceux qu’ils publient, relevés le 30 décembre 2026.")}</div>'''
+{SRC("Nous n’avons pas encore essayé ces lieux. Les chiffres sont ceux publiés par les lieux et l’office de tourisme, relevés les 30 et 31 décembre 2026.")}</div>'''
   return feuille('base','p-seminaires')+h
 def salles():
   return util('salles',['salles'],f'''<div class="u sa_">{tete("meximieux-ville","Louer une salle","")}<div class="outil carte_"><div class="ch ga_" role="group" aria-label="Combien serez-vous ?"></div></div>{LX}
