@@ -89,9 +89,25 @@ B53=''
 def lx(L,i):
   # un lieu dans l'autre langue ; les adresses restent en français
   return L if not i else [{**x,**{k:TD.t(x[k],i,k!='a') for k in('n','s','a','lg') if x.get(k)},**({'u':TD.lien(x['u'],i)} if x.get('u') else {}),'i':[[TD.t(a,i),TD.t(b,i)] for a,b in x.get('i',[])]} for x in L]
+def fixe(L):
+  # la même liste, écrite dans la page : lisible sans script, et par les moteurs de recherche. lieux.js la remplace.
+  J=('lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche');e=lambda x:str(x).replace('&','&amp;').replace('<','&lt;');hh=lambda x:f'{int(x)} h'+(f' {round(x%1*60):02d}' if x%1 else '');o=''
+  for x in L:
+    H=[(J[k],' et '.join(f'{hh(a)} à {hh(b)}' for a,b in v)) for k,v in enumerate(x.get('h') or []) if v]
+    p=[x.get('s'),x.get('px'),x.get('a'),', '.join(f'{a} {b}' for a,b in H)]+[f'{a} : {b}'.rstrip('.') for a,b in x.get('i',[]) if not(x.get('s') and b.rstrip('.')==x['s'])]+[x.get('t')]
+    o+=f'<li><b>{e(x["n"])}</b>, {e(x["c"])}. '+' '.join(e(q).rstrip('.')+'.' for q in p if q)+'</li>'
+  return '<ul class="fixl_">'+o+'</ul><noscript><style>.fixl_{max-height:none!important}</style></noscript>'
+def fixe_dem():
+  e=lambda x:str(x).replace('&','&amp;').replace('<','&lt;');li=lambda t,L:f'<p>{t} : {e(" ; ".join(y.rstrip(".") for y in L))}.</p>' if L else ''
+  return '<div class="fixl_">'+''.join(f'<h2>{e(x["n"])}</h2>{li("Les étapes",x.get("e"))}{li("Les pièces",x.get("p"))}' for x in VV['dem'])+'</div>'
+FIXE=dict(marches='marches',dechets='dech',demarches='fs',sante='sante',loisirs='loisirs',famille='enfance',installer='offres',boites='boites',salles='salles')
 def util(nom,cles,corps,css=('base','lieux'),sup='',extra='',i=0):
   js=ecrit(f'u-{nom}{SUF[i]}.js','(()=>{'+js_(r('commun.js')+r('lieux.js'),i)+'const V='+json.dumps({k:lx(VV[k],i) if i else VV[k] for k in cles},ensure_ascii=False,separators=(',',':'))+';\n'+extra+js_(r(f'p-{nom}.js'),i)+'})();')
-  return feuille(*css,'p-'+nom)+TD.html(corps,i)+f'<script src="{B53}" defer></script>{sup}<script src="{js}" defer></script>'
+  corps=TD.html(corps,i)
+  if nom in FIXE and not i:
+    assert corps.count(LX)==1,nom;corps=corps.replace(LX,LX[:-6]+fixe(VV[FIXE[nom]])+'</div>')
+    if nom=='demarches':z='aria-live="polite"></div>\n<section class="fs_"';assert corps.count(z)==1;corps=corps.replace(z,'aria-live="polite">'+fixe_dem()+'</div>\n<section class="fs_"')
+  return feuille(*css,'p-'+nom)+corps+f'<script src="{B53}" defer></script>{sup}<script src="{js}" defer></script>'
 OUTIL='<div class="outil carte_"></div>';LX='<div class="bloc lx_"></div>'
 SRC=lambda x:f'<p class="src">{x} Une erreur ? <a class="plus" href="mailto:contact@visitplaine.fr?subject=Une%20erreur">Écrivez-nous</a>.</p><div class="bas_"></div>'
 def marches():

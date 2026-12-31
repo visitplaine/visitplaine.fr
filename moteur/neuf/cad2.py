@@ -63,7 +63,7 @@ def vivre(v,noms,slug):
   t=re.sub(r'<a class="bt".*?</a>','',t).replace('château, train, galette','mairie, marché, passeport')
   x=(t+'@@@'+p+'@@@'+n).replace('href="#haut" aria-current="page">Visiter','href="/fr/">Visiter').replace('href="/fr/vivre-ici/">Vivre ici','href="#haut" aria-current="page">Vivre ici')
   t,p,n=x.split('@@@');li=lambda *a:'<ul>'+''.join(f'<li><a href="{u}">{y}</a></li>' for u,y in a)+'</ul>'
-  p=re.sub(r'(</p></div>).*?(?=<div class="src">)',lambda m:m[1]+'<div>'+li(('/fr/vivre-ici/','Ma commune'),('/fr/agenda/','L’agenda'),('/fr/vivre-ici/marches/','Les marchés'),('/fr/vivre-ici/demarches/','Les démarches'),('/fr/vivre-ici/sante/','La santé'),('/fr/vivre-ici/salles/','Louer une salle'),('/fr/plan-du-site/','Plan du site'))+'</div><div>'+li(('/fr/','Visiter'),('/fr/business/','Business'))+'</div>',p,count=1,flags=re.S)
+  p=re.sub(r'(</p></div>).*?(?=<div class="src">)',lambda m:m[1]+'<div>'+li(('/fr/vivre-ici/','Ma commune'),('/fr/agenda/','L’agenda'),('/fr/vivre-ici/marches/','Les marchés'),('/fr/vivre-ici/demarches/','Les démarches'),('/fr/vivre-ici/sante/','La santé'),('/fr/vivre-ici/salles/','Louer une salle'),('/fr/vivre-ici/loisirs/','Piscine, cinéma, livres'),('/fr/plan-du-site/','Plan du site'))+'</div><div>'+li(('/fr/','Visiter'),('/fr/business/','Business'))+'</div>',p,count=1,flags=re.S)
   return t+p+n
 
 def index(X,slug):
