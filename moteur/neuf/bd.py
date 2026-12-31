@@ -14,13 +14,12 @@ ONG=dict(visiter='gwf',vivre='wfg',business='egw')
 def bloc(part,i=0,ident='agenda'):
   t=TX[i];ag=UT.TD.lien('/fr/agenda/',i);C=[]
   for e in UT.evs(i):
-    if e['genre']=='Vie locale':C.append([e['fin']]);continue
-    C.append([e['fin'],e['debut'],e.get('js') or 0,e['id'],e['titre'],e['commune'],1 if e.get('gratuit') else 0,1 if e.get('enfants') else 0])
+    C.append([e['fin'],e['debut'],e.get('js') or 0,e['id'],e['titre'],e['commune'],1 if e.get('gratuit') else 0,1 if e.get('enfants') else 0,e.get('une_phrase',''),e.get('v',0),1 if e['genre']=='Vie locale' else 0])
   D=dict(e=C,p=[[a,UT.TYP(b),UT.TYP(c)] for a,b,c in PRO] if not i else [],t=t['js'],a=ag,b='/fr/business/s-installer/#recruter')
   js=UT.ecrit('u-dates'+UT.SUF[i]+'.js','(()=>{const X='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';\n'+r('dates.js')+'})();')
   css=UT.ecrit('u-dates.css',r('dates.css'))
   B=''.join(f'<button data-o="{k}">{t[k]}</button>' for k in ONG[part])
   a,b=t['v'].split('#')
-  return f'''<link rel="stylesheet" href="{css}"><section class="bd_" id="{ident}"><div class="bd_h"><h2>{t["h"]}</h2><div class="bd_o" role="group" aria-label="{t["q"]}">{B}</div></div>
+  return f'''<link rel="stylesheet" href="{css}"><section class="bd_" id="{ident}" data-p="{dict(visiter="v",vivre="h").get(part,"")}"><div class="bd_h"><h2>{t["h"]}</h2><div class="bd_o" role="group" aria-label="{t["q"]}">{B}</div></div>
 <div class="bd_c"><a class="bd_u" data-fin="2027-06-29" href="{ag}?q=2027-06&amp;c=Saint-Maurice-de-R%C3%A9mens"><span class="bd_p">{im("remens-parc",t["a"],"(max-width:900px) 92vw,50vw",True)}</span><small>{t["d"]}</small><b lang="fr">{t["n"]}</b><span class="bd_q">{t["p"].replace("& ","&amp; ")}</span></a>
-<div><div class="bd_l" aria-live="polite"></div><a class="bd_v" href="{ag}"><span>{a}<span class="bd_n"></span>{b}</span></a></div></div></section><script src="{js}" defer></script>'''
+<div><div class="bd_l" aria-live="polite"></div><a class="bd_v" href="{ag}{dict(visiter="?p=v",vivre="?p=h").get(part,"")}"><span>{a}<span class="bd_n"></span>{b}</span></a></div></div></section><script src="{js}" defer></script>'''

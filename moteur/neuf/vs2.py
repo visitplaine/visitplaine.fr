@@ -98,6 +98,13 @@ D=('Pérouges à 32 minutes de Lyon en train, l’abbaye d’Ambronay, le châte
 LANGUES=(('fr','FR','fr'),('en','EN','en'),('zh','中文','zh'))
 def langues(i):
   return ''.join(f'<a href="{"#haut" if j==i else "/"+l+"/"}" lang="{l}"'+(' aria-current="true"' if j==i else f' hreflang="{l}"')+f'>{n}</a>' for j,(l,n,_) in enumerate(LANGUES))
+def marcher(i,vers):
+  # quatre balades sur sept, de la plus courte à la plus longue ; la liste complète est sur la page Balades
+  import balades as BL
+  u=vers(i)('/fr/balades/') if i else '/fr/balades/';V=dict(BL.ORDRE)
+  t=(('Où marcher','À pied depuis la gare, au bord d’un étang, dans un bois.','Voir les sept balades'),('Where to walk','From the station, by a pond, through a wood.','See all seven walks'),('去哪散步','从火车站出发，沿着池塘，穿过树林。','查看全部七条路线'))[i]
+  l=''.join(f'<a href="{u}#{k}"><b>{BL.B[V[k]][3][i].replace("，",",").split(",")[0]}</b><span>{BL.B[V[k]][2][i]}</span></a>' for k in('m44','aubepin','coulisses','fetan'))
+  return f'<section class="o man mar" id="marcher"><div class="ph">{im("villieu-etang",BL.ALT["villieu-etang"][i],"(max-width:900px) 92vw,50vw",True)}</div><div><h2>{t[0]}</h2><p>{t[1]}</p><div class="mli">{l}</div><a class="li" href="{u}">{t[2]}</a></div></section>'
 def tout(H,vers,trajets):
   # H : la page actuelle dans les trois langues (pour la carte et les passeports) ; vers(i) traduit une adresse française
   O={};A=SITE+'/accueil/'
@@ -108,7 +115,7 @@ def tout(H,vers,trajets):
     if i:
       h=h.replace('href="/fr/business/"','href="/fr/entreprises/"').replace('href="/fr/vivre-ici/"','href="/fr/tournages/"').replace('>Vivre ici<','>Tournages<')
       f=vers(i);h=re.sub(r'(href|data-[lg])="(/fr/[^"]*)"',lambda m:f'{m[1]}="{f(m[2])}"',traduit(h.replace('@@LG@@','<!--LG-->'),i)).replace('<!--LG-->','@@LG@@')
-    h=h.replace('@C@','/fr/vivre-ici/communes/').replace('@@LG@@',langues(i)).replace('<!--AG-->',BD.bloc('visiter',i)).replace('">What to see</a><a','">See</a><a').replace('">Where to eat</a><a','">Eat</a><a').replace('">Where to sleep</a><a','">Sleep</a><a');n='visiter'+('' if i==0 else '-'+l)
+    h=h.replace('@C@','/fr/vivre-ici/communes/').replace('@@LG@@',langues(i)).replace('<!--BAL-->',marcher(i,vers)).replace('<!--AG-->',BD.bloc('visiter',i)).replace('">What to see</a><a','">See</a><a').replace('">Where to eat</a><a','">Eat</a><a').replace('">Where to sleep</a><a','">Sleep</a><a');n='visiter'+('' if i==0 else '-'+l)
     open(A+n+'.js','w').write(f"const S='/{l}/';\n"+script(i))
     O[i,'accueil']=dict(t=T[i],d=D[i],c=h,at='',ph='ruelle',ld=None,css='visiter',sc=('visiter-trains',n))
   return O

@@ -99,6 +99,8 @@ body{background:#fff}html{scroll-padding-top:0!important}main{--p:20px;font-weig
 .sc img{filter:contrast(1.06) saturate(.86)}.sc:after{background:linear-gradient(#0f0b0899,#0f0b0800 18%),linear-gradient(#0f0b0800 30%,#0f0b0899 54%,#0f0b08d1 74%,#0f0b08eb)}.tx h1,main .tx p{font-weight:700;font-size:38px;letter-spacing:-.005em;line-height:1.06}
 @media(min-width:700px){.tx h1,main .tx p{font-size:54px}}
 @media(min-width:1000px){.sc img{filter:saturate(.9)}.sc:after{background:linear-gradient(#0f0b0880,#0f0b0800 22%),linear-gradient(80deg,#0f0b08b3,#0f0b0800 56%),linear-gradient(#0f0b0800 42%,#0f0b0866 72%,#0f0b08b8)}.tx h1,main .tx p{font-size:70px;line-height:1.04;max-width:10.4em}}
+.mar .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;display:block}.mli{margin:0 0 12px}.mli a{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:baseline;padding:14px 0;border-top:1px solid var(--l);font-size:17px;min-height:52px}.mli a:last-child{border-bottom:1px solid var(--l)}.mli b{font-weight:600}
+@media(max-width:699px){.ve a{font-size:15.5px}}@media(max-width:359px){.ve a{font-size:14px}}@media(min-width:1000px){.ve{grid-template-columns:repeat(5,1fr)}.mar .ph{order:0}.mar{grid-template-columns:1.25fr 1fr}}
 
 /* équilibre des typos : Philosopher pour le logo et les grands titres (h1, h2), Commissioner pour tout le reste */
 body :is(h3,.h3,.bento .v,.ch label,.tu>span,#tiroir .liste>a,.liste b,.tr b,.hr b,.ga b,.agc b,.crt p:first-child,.sel p,.bd_u b,.bd_r i,.bd_r b,#rep dd b,#lb,#cd b,.w-e li a,.w-u b,.w-f b,.tu_ b,ol.tr b){font-family:Commissioner,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important;line-height:1.2!important}
