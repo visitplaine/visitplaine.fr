@@ -219,8 +219,8 @@ def seminaires():
   # cinq lieux choisis : une grande photo quand elle montre le lieu, jamais la photo de la ville à la place
   fi='https://www.perouges-bugey-seminaires.com/'
   L=(('Château de Joyeux','Joyeux','Un monument historique, avec de la place dehors.',(('Réunir','25 à table, 50 debout, 400 dehors'),('Prix','Sur devis')),'Voir la fiche',fi+'equipement/espace-de-reception-du-chateau-de-joyeux/'),
-  ('Château de Saint-Sorlin','Saint-Sorlin-en-Bugey','On loue tout le château, surtout le week-end.',(('Réunir','25 personnes'),('Dormir','69 à 77 lits'),('Prix','1 990 à 2 150 € la nuit, le château entier'),('Manger','21 à 25 € le repas')),'Voir la fiche',fi+'gites-collectifs/gite-de-groupe-au-chateau/'),
-  ('Abbaye de Saint-Rambert','Saint-Rambert-en-Bugey','Une maison d’accueil, dans la vallée de l’Albarine.',(('Réunir','40 personnes, en deux salles'),('Dormir','28 chambres'),('Prix','30 à 50 € la nuit, 69 € avec les repas')),'Appeler 04 74 36 31 99','tel:0474363199'),
+  ('Château de Saint-Sorlin','Saint-Sorlin-en-Bugey','Un grand gîte dans le parc du château, ouvert le week-end et pendant les vacances.',(('Réunir','50 personnes, ou des salles de 25'),('Dormir','20 chambres, 77 lits'),('Prix','1 990 à 2 150 € la nuit, le gîte entier')),'Voir la fiche',fi+'gites-collectifs/gite-de-groupe-au-chateau/'),
+  ('Abbaye de Saint-Rambert','Saint-Rambert-en-Bugey','Une maison d’accueil, dans la vallée de l’Albarine.',(('Réunir','Groupes de 10 à 60 personnes'),('Dormir','28 chambres, de 30 à 50 € la nuit'),('Prix','Salle de 72 à 147 € la journée')),'Appeler 04 74 36 31 99','tel:0474363199'),
   ('Salle de la cité, à Pérouges','Pérouges','Dans les murs du village médiéval.',(('Réunir','100 personnes'),('Prix','350 € la journée, 40 € de chauffage')),'Appeler la mairie, 04 74 61 01 58','tel:0474610158'),
   # ajoutés le 31/12/2026, avec les chiffres qu'ils publient eux-mêmes
   ('Bô Hôtels, à Ambronay','Ambronay','Un hôtel récent, avec piscine de mai à mi-octobre.',(('Réunir','60 personnes en conférence, 28 en classe'),('Dormir','69 chambres, dès 89 €'),('Prix','Grande salle à 300 € la journée')),'Appeler 04 28 87 05 10','tel:0428870510'),
