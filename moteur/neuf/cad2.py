@@ -59,11 +59,11 @@ def vivre(v,noms,slug):
   t=re.sub(r'<nav class="rub".*?</nav>',f'<nav class="rub" aria-label="Vivre ici"><button aria-expanded="false" aria-controls="m-com">Ma commune {BAS}</button><a href="/fr/agenda/">Sortir</a><a href="/fr/vivre-ici/marches/">Les marchés</a><button aria-expanded="false" aria-controls="m-bes">Il me faut {BAS}</button></nav>',t,flags=re.S)
   t=re.sub(r'<div class="pan" id="m-ou".*?(?=<div class="pan" id="cherche")',f'<div class="pan" id="m-com" hidden><ul class="com53">{L}</ul></div><div class="pan" id="m-bes" hidden><div class="mn">{BS}</div></div>\n',t,flags=re.S)
   k=t.index('id="tiroir"');k=t.index('>',k)+1;lg=t.index('<div class="lg">',k)
-  t=t[:k]+'<div class="liste">'+f'<details><summary>Ma commune {BAS}</summary><div><ul class="com53">{L}</ul></div></details>'+''.join(f'<a href="{u}">{x} {DR}</a>' for u,x in(('/fr/agenda/','Sortir'),('/fr/vivre-ici/marches/','Les marchés'),('/fr/vivre-ici/demarches/','Les papiers'),('/fr/vivre-ici/sante/','La santé'),('/fr/vivre-ici/#besoins','Il me faut')))+'</div>'+t[lg:]
+  t=t[:k]+'<div class="liste">'+f'<details><summary>Ma commune {BAS}</summary><div><ul class="com53">{L}</ul></div></details>'+''.join(f'<a href="{u}">{x} {DR}</a>' for u,x in(('/fr/agenda/','Sortir'),('/fr/vivre-ici/marches/','Les marchés'),('/fr/vivre-ici/demarches/','Les papiers'),('/fr/vivre-ici/sante/','La santé'),('/fr/vivre-ici/salles/','Louer une salle'),('/fr/vivre-ici/#besoins','Il me faut')))+'</div>'+t[lg:]
   t=re.sub(r'<a class="bt".*?</a>','',t).replace('château, train, galette','mairie, marché, passeport')
   x=(t+'@@@'+p+'@@@'+n).replace('href="#haut" aria-current="page">Visiter','href="/fr/">Visiter').replace('href="/fr/vivre-ici/">Vivre ici','href="#haut" aria-current="page">Vivre ici')
   t,p,n=x.split('@@@');li=lambda *a:'<ul>'+''.join(f'<li><a href="{u}">{y}</a></li>' for u,y in a)+'</ul>'
-  p=re.sub(r'(</p></div>).*?(?=<div class="src">)',lambda m:m[1]+'<div>'+li(('/fr/vivre-ici/','Ma commune'),('/fr/agenda/','L’agenda'),('/fr/vivre-ici/marches/','Les marchés'),('/fr/vivre-ici/demarches/','Les démarches'),('/fr/vivre-ici/sante/','La santé'),('/fr/plan-du-site/','Plan du site'))+'</div><div>'+li(('/fr/','Visiter'),('/fr/business/','Business'))+'</div>',p,count=1,flags=re.S)
+  p=re.sub(r'(</p></div>).*?(?=<div class="src">)',lambda m:m[1]+'<div>'+li(('/fr/vivre-ici/','Ma commune'),('/fr/agenda/','L’agenda'),('/fr/vivre-ici/marches/','Les marchés'),('/fr/vivre-ici/demarches/','Les démarches'),('/fr/vivre-ici/sante/','La santé'),('/fr/vivre-ici/salles/','Louer une salle'),('/fr/plan-du-site/','Plan du site'))+'</div><div>'+li(('/fr/','Visiter'),('/fr/business/','Business'))+'</div>',p,count=1,flags=re.S)
   return t+p+n
 
 def index(X,slug):

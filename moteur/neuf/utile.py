@@ -166,7 +166,7 @@ def pratique(k,i=0):
   return feuille('base','lieux')+f'<section class="u pra_"><div class="bloc">{o}</div></section>'
 
 # ---- Business : offres, entreprises hors du parc, salles
-PRO=json.load(open(U+'pro.json',encoding='utf-8'));VV.update(offres=PRO['offres'],tfb=PRO['communes'],salles=PRO['salles'],boites=PRO['boites'])
+PRO=json.load(open(U+'pro.json',encoding='utf-8'));VV.update(offres=PRO['offres'],tfb=PRO['communes'],salles=[x for x in PRO['salles'] if not x.get('sel')],boites=PRO['boites'])
 TE=lambda t:f'<a class="b cl" href="tel:{re.sub(chr(92)+"s","",t)}">{t}</a>'
 def installer():
   E=(('Dites ce qu’il vous faut','Surface, atelier ou bureau, puissance électrique, salariés, camions par jour. La communauté de communes ou le parc vous répond.'),
@@ -200,11 +200,25 @@ def boites():
 <section class="bloc"><div class="carte_"><h3>Votre entreprise n’y est pas ?</h3><p style="margin:8px 0 0">Dites-nous son nom, son métier et son adresse. C’est gratuit.</p><div class="bs"><a class="b" href="mailto:contact@visitplaine.fr?subject=Mon%20entreprise">Nous écrire</a></div></div></section>
 {SRC("Registre Sirene, 30 décembre 2026 : entreprises de dix salariés et plus, hors commerces de détail et services publics. L’effectif est celui déclaré en 2024.")}</div>''')
 def seminaires():
-  return util('seminaires',['salles'],f'''<div class="u se_">{tete("cloitre2","Réunir son équipe","")}<div class="outil carte_"><div class="ch ga_" role="group" aria-label="Combien êtes-vous ?"></div></div><div class="bloc lx_"></div>
-<section class="bloc"><h2>Entre deux réunions</h2><div class="d3"><div class="carte_"><h3>Une heure</h3><p style="margin:8px 0 0">Pérouges avec un guide, dès 7 € par personne. On marche, on parle, on goûte la galette.</p><div class="bs"><a class="b cl" href="/fr/perouges/">Pérouges</a></div></div><div class="carte_"><h3>Deux heures</h3><p style="margin:8px 0 0">Une énigme à résoudre à l’abbaye d’Ambronay. Par équipes de quatre à huit, dès 92 €.</p><div class="bs"><a class="b cl" href="/fr/ambronay/">Ambronay</a></div></div><div class="carte_"><h3>Une demi-journée</h3><p style="margin:8px 0 0">Descendre l’Ain en canoë, de mai à début octobre. 12 à 40 € par personne.</p><div class="bs"><a class="b cl" href="/fr/voir/#a-faire">À faire</a></div></div></div></section>
-<section class="bloc d2"><div class="carte_"><h3>Tout faire organiser</h3><p style="margin:8px 0 0">Le service séminaires de l’office de tourisme trouve la salle, les chambres et l’activité. En 2025, ses journées commençaient à 35 € par personne.</p><div class="bs"><a class="b" href="tel:0967127084">Appeler 09 67 12 70 84</a></div></div><div class="carte_"><h3>Venir à plusieurs</h3><p style="margin:8px 0 0">Meximieux est à 32 minutes de Lyon Part-Dieu en train. L’aéroport de Lyon est à une demi-heure en voiture.</p><div class="bs"><a class="b cl" href="/fr/venir/">Les trajets</a></div></div></section>
-<section class="bloc"><div class="carte_"><h3>Ce qu’on n’a pas encore fait</h3><p style="margin:8px 0 0">Essayer ces salles. Les chiffres sont ceux que les lieux publient. Les hôtels et les restaurants arriveront quand ils nous auront donné leur accord.</p></div></section>
-{SRC("Sites des lieux, des mairies et catalogue 2025 de l’office de tourisme, relevé du 30 décembre 2026.")}</div>''')
+  # cinq lieux choisis : une grande photo quand elle montre le lieu, jamais la photo de la ville à la place
+  fi='https://www.perouges-bugey-seminaires.com/'
+  L=(('Château de Joyeux','Joyeux','Un monument historique, avec de la place dehors.',(('Réunir','25 à table, 50 debout, 400 dehors'),('Prix','Sur devis')),'Voir la fiche',fi+'equipement/espace-de-reception-du-chateau-de-joyeux/'),
+  ('Château de Saint-Sorlin','Saint-Sorlin-en-Bugey','On loue tout le château, surtout le week-end.',(('Réunir','25 personnes'),('Dormir','69 à 77 lits'),('Prix','1 990 à 2 150 € la nuit, le château entier'),('Manger','21 à 25 € le repas')),'Voir la fiche',fi+'gites-collectifs/gite-de-groupe-au-chateau/'),
+  ('Abbaye de Saint-Rambert','Saint-Rambert-en-Bugey','Une maison d’accueil, dans la vallée de l’Albarine.',(('Réunir','40 personnes, en deux salles'),('Dormir','28 chambres'),('Prix','30 à 50 € la nuit, 69 € avec les repas')),'Appeler 04 74 36 31 99','tel:0474363199'),
+  ('Salle de la cité, à Pérouges','Pérouges','Dans les murs du village médiéval.',(('Réunir','100 personnes'),('Prix','350 € la journée, 40 € de chauffage')),'Appeler la mairie, 04 74 61 01 58','tel:0474610158'))
+  dl=lambda X:'<dl>'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in X)+'</dl>'
+  a=lambda t,u:f'<a class="plus" href="{u}"'+(' target="_blank" rel="noopener"' if u[0]=='h' else '')+f'>{t}</a>'
+  h=f'''<div class="u smr">{tete("vignes","Réunir son équipe","Deux abbayes, deux châteaux, une cité médiévale.")}
+<section class="smg">{img("cloitre","(max-width:999px) 100vw,56vw",False,"Le cloître de l’abbaye d’Ambronay")}<div><h2>Abbaye d’Ambronay</h2><p>On travaille dans l’abbaye, on marche dans le cloître, on dort sur place.</p>{dl((("Réunir","6 à 136 personnes, neuf salles"),("Dormir","13 chambres, 25 personnes"),("Prix","Sur devis")))}<p class="sml">{a("Appeler 04 74 38 74 00","tel:0474387400")}{a("Voir l’abbaye","/fr/ambronay/")}</p></div></section>
+<section class="smq">'''+''.join(f'<article><h2>{n}</h2><p>{p}</p>{dl(X)}<p class="sml">{a(t,u)}</p></article>' for n,c,p,X,t,u in L)+f'''</section>
+<section class="smg sme">{img("mollon-eau","(max-width:999px) 100vw,56vw",False,"L’eau claire de l’Ain, à Mollon")}<div><h2>Entre deux réunions</h2><ul><li><a href="/fr/perouges/"><b>1 heure</b><span>Pérouges avec un guide, dès 7 € par personne</span></a></li><li><a href="/fr/ambronay/"><b>2 heures</b><span>Une énigme à résoudre dans l’abbaye, dès 92 € par équipe</span></a></li><li><a href="/fr/voir/#a-faire"><b>Demi-journée</b><span>L’Ain en canoë, de mai à début octobre</span></a></li></ul></div></section>
+<section class="smf"><h2>Tout faire organiser</h2><p>Le service séminaires de l’office de tourisme trouve la salle, les chambres et l’activité.</p><a class="b" href="tel:0967127084">Appeler 09 67 12 70 84</a><p class="smn">Une salle plus grande, ou plus simple ? <a class="plus" href="/fr/vivre-ici/salles/">Louer une salle</a></p></section>
+{SRC("Nous n’avons pas encore essayé ces lieux. Les chiffres sont ceux qu’ils publient, relevés le 30 décembre 2026.")}</div>'''
+  return feuille('base','p-seminaires')+h
+def salles():
+  return util('salles',['salles'],f'''<div class="u sa_">{tete("meximieux-ville","Louer une salle","")}<div class="outil carte_"><div class="ch ga_" role="group" aria-label="Combien serez-vous ?"></div></div>{LX}
+<section class="bloc"><div class="carte_"><h3>Avant de réserver</h3><p style="margin:8px 0 0">Le prix peut changer pour un habitant ou une association. Demandez-le à la mairie, avec la date et l’heure de fin.</p></div></section>
+{SRC("Sites des lieux et des mairies, relevé du 30 décembre 2026.")}</div>''')
 
 def decors(i=0):
   D=(('place','Une cité médiévale','Pérouges','La mairie, et chaque propriétaire','/fr/perouges/'),('cloitre','Une abbaye','Ambronay','L’abbaye, 04 74 38 74 00','/fr/ambronay/'),('allymes-mur','Une forteresse','Ambérieu-en-Bugey, aux Allymes','L’association du château, 04 74 38 06 07','/fr/allymes/'),('ciel-parc','Des usines, de grandes allées','Saint-Vulbas','Le parc, 04 74 61 53 78, et l’entreprise','/fr/business/parc-industriel/'),('ciel-remens','Une fausse ville, des pistes','Saint-Maurice-de-Rémens','Transpolis, 04 74 34 00 22','/fr/entreprises/transpolis/'),('vignes','Des vignes en coteau','Montagnieu, Saint-Sorlin','Le vigneron','/fr/bugey/'))

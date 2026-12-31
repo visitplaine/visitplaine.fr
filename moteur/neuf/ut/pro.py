@@ -1,3 +1,4 @@
+# le tri du 31/12/2026 (cinq lieux pour Business, le reste dans Vivre ici) est fait à la main dans pro.json : ne pas relancer sans le reporter
 # relevé business du 30/12/2026 -> pro.json (aucun courriel, aucune personne)
 import json,re,os,collections
 I=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(os.path.dirname(I)))
@@ -9,7 +10,6 @@ def o(n,g,s,px,i,c='Saint-Vulbas',t=PP,la=PI['lat'],lo=PI['lon'],a=None):return 
 O=[
 o('Bureau de La Pampa','bureau','16 m²','216 € par mois',[['Pour qui','Une entreprise de moins de trois ans.'],['La première année','216 € par mois, charges comprises.'],['Loyer','56 € par mois la première année, 112 € la deuxième, 196 € la troisième. HT.'],['Charges','160 € par mois. Internet, réunions, secrétariat compris.'],['Caution','420 €.'],['Réponse','Environ une semaine, puis un comité sous vingt jours.']],t='04 74 40 30 30',a='270 allée des Lilas'),
 o('Atelier de La Pampa','atelier','140 m²','371 € par mois',[['Pour qui','Une entreprise de moins de trois ans.'],['La première année','371 € par mois, charges comprises, hors énergie.'],['Loyer','261 € par mois la première année, 523 € la deuxième, 915 € la troisième. HT.'],['Charges','110 € par mois, plus l’électricité et le gaz.'],['Caution','1 960 €.']],t='04 74 40 30 30',a='270 allée des Lilas'),
-o('Une place à LAB01','bureau','Bureaux partagés','20 € les 10 h',[['Services','Salle de réunion et adresse d’entreprise.'],['Ouvert','Mardi et jeudi de 9 h à 17 h, mercredi de 9 h à 20 h 30. À confirmer.'],['Où','Près de la gare.']],c='Ambérieu-en-Bugey',t=None,la=None,lo=None,a='48 rue Gustave Noblemaire'),
 o('Une adresse au parc','bureau','Sans local','60 € par mois',[['Quoi','Domicilier son entreprise.'],['Engagement','Trois mois.']]),
 o('Patagonia, bureau','bureau','55 m²','750 € par mois',[['Loyer','9 000 € par an, HT.'],['Charges','2 200 € par an.']]),
 o('Bureaux de 97 m²','bureau','97 m²','1 083 € par mois',[['Loyer','13 000 € par an, HT.'],['Charges','1 800 € par an, et 600 € de taxe foncière.']]),

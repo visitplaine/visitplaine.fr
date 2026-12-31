@@ -27,7 +27,7 @@ if NEUVES:
   import semaine as SEM;SLUG['weekend']=('un-week-end','french-weekend','french-weekend');NOM['weekend']=SEM.WN;SLUG['phone']=('votre-telephone','your-phone','your-phone');NOM['phone']=SEM.PN
   import balades as BAL;SLUG['balades']=('balades','walks','walks');NOM['balades']=BAL.N
   import per2 as PER2,vi2 as VI2,vs2 as VS2,bu2 as BU2,cad2 as CAD2,utile as UT
-  for _k,_n in(('dechets','Bacs et déchèteries'),('loisirs','Piscine, cinéma, livres'),('famille','Crèches et écoles'),('transports','Sans voiture'),('seminaires','Séminaires')):FR[_k]=('business/seminaires' if _k=='seminaires' else 'vivre-ici/'+_k,_n);SLUG[_k]=(FR[_k][0],)*3;NOM[_k]=(_n,)*3
+  for _k,_n in(('dechets','Bacs et déchèteries'),('loisirs','Piscine, cinéma, livres'),('famille','Crèches et écoles'),('transports','Sans voiture'),('salles','Louer une salle'),('seminaires','Séminaires')):FR[_k]=('business/seminaires' if _k=='seminaires' else 'vivre-ici/'+_k,_n);SLUG[_k]=(FR[_k][0],)*3;NOM[_k]=(_n,)*3
   for _n in VI2.NOMS:FR['c:'+VI2.slug(_n)]=('vivre-ici/communes/'+VI2.slug(_n),_n);SLUG['c:'+VI2.slug(_n)]=('vivre-ici/communes/'+VI2.slug(_n),)*3;NOM['c:'+VI2.slug(_n)]=(_n,)*3
 ENTIER={}  # pages au dessin complet : elles apportent leur en-tête et leur pied
 R=os.path.dirname(ICI);URL='https://visitplaine.fr';PUBLIC='--public' in sys.argv;OUVERT=True  # Google peut afficher le site depuis le 29/12/2026
@@ -123,7 +123,7 @@ def monde(i,k):
   if i:return 'v'
   if NEUVES and k=='tournages':return 'b'
   if NEUVES and k=='agenda':return 'v'  # l'agenda est le même pour tous : il reste dans Visiter, comme en anglais et en chinois
-  if k in('agenda','vivre','marches','commune','sante','demarches','dechets','loisirs','famille','transports') or k[:2]=='c:':return 'i'
+  if k in('agenda','vivre','marches','commune','sante','demarches','dechets','loisirs','famille','transports','salles') or k[:2]=='c:':return 'i'
   if k in('business','seminaires','parc','actus','entreprises','installer','rencontres') or k[:2]=='e:':return 'b'
   return 'v'
 _o=lambda t,x,u,n:f'<div class="ouv"><dt>{t}</dt><dd>{x} <a href="{u}" target="_blank" rel="noopener">{n}</a></dd></div>'
@@ -317,6 +317,7 @@ if NEUVES:
   z('loisirs','Piscines, cinémas et bibliothèques de la Plaine de l’Ain','Ouvert ou fermé, prix et adresses : les piscines, les cinémas et les bibliothèques de la Plaine de l’Ain.',UT.loisirs(),'biblio')
   z('famille','Crèches, écoles, collèges et lycées de la Plaine de l’Ain','Les écoles des 53 communes, les crèches, et votre collège de secteur.',UT.famille(),'leyment-bois')
   z('transports','Trains, cars et minibus de la Plaine de l’Ain : les horaires','Les cars qui passent dans votre commune, les trains vers Lyon et le minibus Touquan, avec les prix.',UT.transports(),'argis')
+  z('salles','Louer une salle dans la Plaine de l’Ain : prix et tailles','Onze salles à louer pour une fête, une association ou une réunion, de 20 à 1 200 personnes, avec les prix publiés.',UT.salles(),'meximieux-ville')
 if not NEUVES:z('commune','Votre mairie : horaires et téléphone des 53 communes','Horaires, téléphone et vue du ciel de chacune des 53 communes de la Plaine de l’Ain.',VIVRE.communes(lien),'ciel-lagnieu')
 z('sante','Se soigner dans la Plaine de l’Ain : pharmacies, garde, urgences','Les pharmacies les plus proches, les maisons de santé, les laboratoires et la garde du soir dans la Plaine de l’Ain.',UT.sante() if NEUVES else VIVRE.sante(lien),'passerelle')
 z('demarches','Carte d’identité, passeport, carte grise : les démarches pas à pas','Les pièces à emporter, le prix, le délai et la mairie la plus proche, pour dix démarches dans la Plaine de l’Ain.',UT.demarches() if NEUVES else VIVRE.demarches(lien),'mairie')
@@ -325,7 +326,7 @@ ENTIER.pop('parc',None) if NEUVES else None
 z('parc','Parc industriel de la Plaine de l’Ain : la carte des entreprises','Le PIPA bâtiment par bâtiment : 244 établissements à Saint-Vulbas, Blyes et Sainte-Julie, leur métier, leur taille, leur adresse.',UT.parc() if NEUVES else PARC.page(lien),'ciel-parc')
 z('actus','Actualités des entreprises de la Plaine de l’Ain','Safran, EDF, Transpolis, Ligne Roset : ce qui se prépare dans les entreprises de la Plaine de l’Ain.',AFF.actus(lien),'ciel-parc')
 z('installer','S’installer dans la Plaine de l’Ain : locaux, terrains, prix, impôts','Bureaux, ateliers, entrepôts et terrains avec leur prix, les impôts des 53 communes, les aides et les étapes.',UT.installer() if NEUVES else AFF.installer(lien),'ciel-vulbas')
-if NEUVES:z('seminaires','Séminaire près de Lyon : les salles de la Plaine de l’Ain','Abbayes, châteaux et salles pour réunir de 6 à 1 200 personnes dans la Plaine de l’Ain, avec les prix publiés.',UT.seminaires(),'cloitre')
+if NEUVES:z('seminaires','Séminaire près de Lyon : abbayes et châteaux de la Plaine de l’Ain','Deux abbayes, deux châteaux et une salle dans la cité de Pérouges pour réunir son équipe, avec les prix publiés.',UT.seminaires(),'cloitre')
 z('rencontres','Rencontres entre entreprises de la Plaine de l’Ain','Rencontrer un voisin de zone, un fournisseur ou une école dans la Plaine de l’Ain.',AFF.rencontres(lien),'place')
 # Racine : choisit la langue du visiteur ; adresses courtes /china, /france, /english
 def saut(vers,js='',racine=False):return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Visit Plaine</title>{"" if OUVERT and PUBLIC else "<meta name=robots content=noindex>"}<link rel="canonical" href="{URL}{vers}"><link rel="icon" href="/icone.svg">{js}<noscript><meta http-equiv="refresh" content="0;url={vers}"></noscript></head><body style="font:18px/2 sans-serif;padding:40px"><a href="/en/">English</a><br><a href="/zh/">中文</a><br><a href="/fr/">Français</a></body></html>'
@@ -348,7 +349,7 @@ for i,l in enumerate(L):
     j=open(f"{R}/accueil/visiter{('','-en','-zh')[i]}.js").read();a_=j.index('IX=[[')+3;Y=[[t_,(f'/{l}/'+u) if u[0]!='/' else u,w_,g_] for t_,u,g_,w_ in ast.literal_eval(j[a_:j.index(']]',a_)+2])];X=Y+X
   if NEUVES and i==0:
     X=[x for x in X if '/fr/business/?q=' not in x[1]];qu=__import__('urllib.parse').parse.quote
-    X+=[[e[0],'/fr/business/parc-industriel/?q='+qu(e[0]),e[2]+' entreprise parc','Business'] for e in json.load(open(ICI+'/neuf/parc2.json'))['e']]+[[x['n'],'/fr/entreprises/?q='+qu(x['n']),x['m']+' entreprise '+x['c'],'Business'] for x in UT.PRO['boites']]+[[x['n'],'/fr/business/seminaires/','salle séminaire réunion '+x['c'],'Business'] for x in UT.PRO['salles']]
+    X+=[[e[0],'/fr/business/parc-industriel/?q='+qu(e[0]),e[2]+' entreprise parc','Business'] for e in json.load(open(ICI+'/neuf/parc2.json'))['e']]+[[x['n'],'/fr/entreprises/?q='+qu(x['n']),x['m']+' entreprise '+x['c'],'Business'] for x in UT.PRO['boites']]+[[x['n'],'/fr/business/seminaires/' if x.get('sel') else '/fr/vivre-ici/salles/','salle séminaire réunion '+x['c'],'Business' if x.get('sel') else 'Vivre ici'] for x in UT.PRO['salles']]
   X+=[[t_,u,d_,('Page','Page','页面')[i]] for j,k,t_,u,d_ in TITRES if j==i and k not in CACHE]
   if NEUVES:X=[[z.replace('/fr/vivre-ici/ma-commune/','/fr/vivre-ici/#commune') if isinstance(z,str) else z for z in x] for x in X]
   json.dump(X,open(f'{R}/accueil/recherche-{l}.json','w'),ensure_ascii=False,separators=(',',':'))
