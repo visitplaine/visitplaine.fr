@@ -3,7 +3,7 @@
 import json,re,os,collections
 I=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(os.path.dirname(I)))
 D=json.load(open(R+'/../Visit Plaine - recherche/utilité - 2026-12-30/business.json'))
-S='/private/tmp/claude-501/s/061901221153/scratchpad/moi/et53.json'
+S=R+'/../Visit Plaine - recherche/utilité - 2026-12-30/et53.json'
 A,B=D['A_ou_s_installer'],D['B_s_installer'];fr=lambda n:f'{n:,}'.replace(',','\u00a0')
 Z={z['nom']+z['commune']:z for z in A['zones']};PI=next(z for z in A['zones'] if 'PIPA' in z['nom']);CC='04 74 61 96 40';PP='04 74 61 53 78'
 def o(n,g,s,px,i,c='Saint-Vulbas',t=PP,la=PI['lat'],lo=PI['lon'],a=None):return dict(n=n,g=g,c=c,s=s,px=px,i=i,t=t,la=la,lo=lo,**({'a':a} if a else {}))
