@@ -79,7 +79,8 @@ def rangs(i,lien,K):return '<div class="liste fab">'+''.join(f'<a href="{lien(i,
 CORPS=('Bonjour,\n\nEntreprise et commune :\nCe que nous faisons, en une phrase :\nSite internet :\n\nJe joins 3 photos. J’ai le droit de les utiliser et j’autorise Visit Plaine à les publier avec ces informations.\nOui / Non :\n\nPersonne à contacter (ne sera pas publiée) :\n','Hello,\n\nCompany and town:\nWhat we do, in one sentence:\nWebsite:\n\nI attach 3 photos. I have the right to use them and I allow Visit Plaine to publish them with this information.\nYes / No:\n\nContact person (will not be published):\n','您好，\n\n企业名称与市镇：\n一句话介绍业务：\n网站：\n\n附上 3 张照片。我有权使用这些照片，并授权 Visit Plaine 将其与上述信息一同发布。\n是 / 否：\n\n联系人（不会公开）：\n')
 from blocs import img,haut,t,mos,film,duo
 VUE={'Briord':'ciel-briord','Lagnieu':'ciel-lagnieu','Saint-Maurice-de-Rémens':'ciel-remens','Ambérieu-en-Bugey':'ciel-amberieu'}
-vue=lambda k:'ciel-vulbas' if k=='edf-bugey' else VUE.get(F[k]['ville'],'ciel-parc')
+SOL={'edf-bugey':'sault-rhone','biomerieux':'vulbas-ruisseau','boehringer-ingelheim':'porche','k-line':'blyes-bois','opmobility':'route','verallia':'lagnieu-automne'}
+vue=lambda k:SOL[k] if k in SOL else VUE.get(F[k]['ville'],'ciel-parc')
 def noms(i,lien,K,h='',cl=''):return f'<section class="noms {cl}">'+(f'<h2>{h}</h2>' if h else '')+''.join(f'<a href="{lien(i,"e:"+k)}"><b lang="fr">{F[k]["nom"]}</b><span>{F[k]["metier"][i]}<br><span lang="fr">{F[k]["ville"]}</span></span></a>' for k in K)+'</section>'
 def ajouter(i):
   T=(('Votre entreprise n’y est pas ?','Une phrase, trois photos, votre accord. On écrit la fiche, vous la relisez, on la met en ligne.','Envoyer mes trois photos'),('Is your company missing?','One sentence, three photos, your consent. We write the page, you read it, we put it online.','Send my three photos'),('您的企业不在其中？','一句话、三张照片和您的授权。我们撰写，您审阅，然后发布。','发送三张照片'))[i]

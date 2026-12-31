@@ -100,4 +100,4 @@ section.s{padding:var(--v) var(--m) 0}.tt{display:flex;align-items:flex-end;just
 @media(max-width:700px){.lig{padding:4px 18px}.lig a{grid-template-columns:1fr;padding:15px 0;gap:3px}.lig span{display:none}.lig a[href^=tel] span{display:block;color:var(--n);font-weight:600}.mom{grid-template-columns:1fr}.po{grid-template-columns:1fr;gap:16px}.po .v{display:grid;grid-template-columns:112px 1fr;column-gap:16px;align-content:center}.po .v .im{aspect-ratio:1;border-radius:var(--p);grid-row:1/3}.po .v h3{margin:0;align-self:end}.po .v p{align-self:start}.te{margin-bottom:0}.fr2{display:none}.tr li{grid-template-columns:86px 1fr}.hors a{display:block}.haut{height:clamp(360px,56svh,480px)}.mot{bottom:24px}.tel{display:grid}}
 @media(min-width:701px){.lig a{grid-template-columns:5fr 6fr 150px}.lig span{text-align:right}}
 /* premier écran : sombre et contrasté, comme les publications */
-.mot h1{font-weight:700;letter-spacing:-.005em}.haut>.im img{filter:contrast(1.18) brightness(.78)}
+.mot h1{font-weight:700;letter-spacing:-.005em}.haut>.im img{filter:brightness(.82) saturate(.88)}

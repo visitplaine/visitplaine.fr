@@ -96,9 +96,9 @@ body{background:#fff}html{scroll-padding-top:0!important}main{--p:20px;font-weig
 .tete.blanc:not(.ouvert){background:#fff}.pied{margin-top:0}main img{background:#e8e1d6}.sc img{background:none}
 @media(max-width:699px),(min-width:1000px){main{--p:var(--m)}}.man .tb{justify-content:flex-start;gap:30px}.per>img{object-position:22% 30%}@media(min-width:1000px){.per>img{object-position:50% 26%}}@media(min-width:1700px){.per>img{object-position:50% 6%}}
 /* premier écran : sombre et contrasté, comme les publications ; plus fort au téléphone */
-.sc img{filter:contrast(1.22)}.sc:after{background:linear-gradient(#0f0b0899,#0f0b0800 18%),linear-gradient(#0f0b0800 30%,#0f0b0899 54%,#0f0b08d1 74%,#0f0b08eb)}.tx h1,main .tx p{font-weight:700;font-size:38px;letter-spacing:-.005em;line-height:1.06}
+.sc img{filter:contrast(1.06) saturate(.86)}.sc:after{background:linear-gradient(#0f0b0899,#0f0b0800 18%),linear-gradient(#0f0b0800 30%,#0f0b0899 54%,#0f0b08d1 74%,#0f0b08eb)}.tx h1,main .tx p{font-weight:700;font-size:38px;letter-spacing:-.005em;line-height:1.06}
 @media(min-width:700px){.tx h1,main .tx p{font-size:54px}}
-@media(min-width:1000px){.sc img{filter:contrast(1.1)}.sc:after{background:linear-gradient(#0f0b0880,#0f0b0800 22%),linear-gradient(80deg,#0f0b08b3,#0f0b0800 56%),linear-gradient(#0f0b0800 42%,#0f0b0866 72%,#0f0b08b8)}.tx h1,main .tx p{font-size:70px;line-height:1.04;max-width:10.4em}}
+@media(min-width:1000px){.sc img{filter:saturate(.9)}.sc:after{background:linear-gradient(#0f0b0880,#0f0b0800 22%),linear-gradient(80deg,#0f0b08b3,#0f0b0800 56%),linear-gradient(#0f0b0800 42%,#0f0b0866 72%,#0f0b08b8)}.tx h1,main .tx p{font-size:70px;line-height:1.04;max-width:10.4em}}
 
 /* équilibre des typos : Philosopher pour le logo et les grands titres (h1, h2), Commissioner pour tout le reste */
 body :is(h3,.h3,.bento .v,.ch label,.tu>span,#tiroir .liste>a,.liste b,.tr b,.hr b,.ga b,.agc b,.crt p:first-child,.sel p,.bd_u b,.bd_r i,.bd_r b,#rep dd b,#lb,#cd b,.w-e li a,.w-u b,.w-f b,.tu_ b,ol.tr b){font-family:Commissioner,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important;line-height:1.2!important}
@@ -109,4 +109,4 @@ body :is(.bd_r i,.w-u b){font-size:25px!important;font-weight:500!important}body
 body .bd_r i small{font-weight:400!important}
 @media(min-width:1000px){body :is(h3,.h3,.bento .v,.liste b,.ch label,.crt p:first-child){font-size:20px!important}body :is(.tu>span,.w-e li a){font-size:18px!important}body :is(.bd_r b,.ga b,.agc b,.w-f b){font-size:20px!important}body :is(#rep dd b,#cd b,#lb){font-size:24px!important}body .bd_u b{font-size:27px!important}body .bd_r i{font-size:30px!important}body .hr b{font-size:42px!important}body .tu_ b{font-size:34px!important}body .ven div.tr b{font-size:66px!important}}
 /* les photos avec du texte dessus, plus bas dans la page */
-.pl>img,.w-p>img{filter:contrast(1.18) brightness(.8)}.pl>div{background:linear-gradient(#0f0b0800,#0f0b08b8 40%,#0f0b08eb)}.w-p>div{background:linear-gradient(#0f0b0800,#0f0b08b8 42%,#0f0b08eb)!important}
+.pl>img,.w-p>img{filter:brightness(.86) saturate(.88)}.pl>div{background:linear-gradient(#0f0b0800,#0f0b08b8 40%,#0f0b08eb)}.w-p>div{background:linear-gradient(#0f0b0800,#0f0b08b8 42%,#0f0b08eb)!important}

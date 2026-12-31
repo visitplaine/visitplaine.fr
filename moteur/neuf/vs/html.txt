@@ -198,7 +198,7 @@ Que voir|What to see|看什么
 Où manger|Where to eat|去哪吃
 Où dormir|Where to sleep|住哪里
 Voir Pérouges|See Pérouges|了解佩鲁日
-Des rues en galets, une place, un vieux tilleul. On en fait le tour en une heure. Prévoyez-en deux.|Cobbled streets, a square, an old lime tree. You can see it all in an hour. Allow two.|卵石小街、一座广场、一棵老椴树。一小时能走完，请留两小时。
+Des rues en galets, une place et son vieux tilleul. On en fait le tour en une heure, mais prévoyez-en deux.|Cobbled streets, a square and its old lime tree. You can see it all in an hour, but allow two.|卵石小街、一座广场、一棵老椴树。一小时能走完，请留两小时。
 Vous avez combien de temps ?|How long do you have?|您有多少时间？
 Combien de temps|How long|停留时间
 Demi-journée|Half a day|半天

@@ -55,7 +55,7 @@ body :is(.bd_r i,.w-u b){font-size:25px!important;font-weight:500!important}body
 body .bd_r i small{font-weight:400!important}
 @media(min-width:1000px){body :is(h3,.h3,.bento .v,.liste b,.ch label,.crt p:first-child){font-size:20px!important}body :is(.tu>span,.w-e li a){font-size:18px!important}body :is(.bd_r b,.ga b,.agc b,.w-f b){font-size:20px!important}body :is(#rep dd b,#cd b,#lb){font-size:24px!important}body .bd_u b{font-size:27px!important}body .bd_r i{font-size:30px!important}body .hr b{font-size:42px!important}body .tu_ b{font-size:34px!important}body .ven div.tr b{font-size:66px!important}}
 /* les photos avec du texte dessus, plus bas dans la page */
-.pl>img,.w-p>img{filter:contrast(1.18) brightness(.8)}.pl>div{background:linear-gradient(#0f0b0800,#0f0b08b8 40%,#0f0b08eb)}.w-p>div{background:linear-gradient(#0f0b0800,#0f0b08b8 42%,#0f0b08eb)!important}
+.pl>img,.w-p>img{filter:brightness(.86) saturate(.88)}.pl>div{background:linear-gradient(#0f0b0800,#0f0b08b8 40%,#0f0b08eb)}.w-p>div{background:linear-gradient(#0f0b0800,#0f0b08b8 42%,#0f0b08eb)!important}
 
 /* pages intérieures : même équilibre des typos, mêmes photos sombres sous le texte */
 body :is(h4,dt,summary,legend,th,time,td a,.gros,.an,.somme,.somme .nb,.pe .q,.pe .q *,.temps,.gd,a>b,button>b,div>b,.span2,.loi h2,.jr h2,.res h4 span,span>h2,.noms a>b){font-family:Commissioner,system-ui,sans-serif!important;letter-spacing:-.01em}
@@ -70,13 +70,13 @@ body main :is(a>b){font-weight:600!important;font-size:18px!important}body main 
 body .pe .q{font-weight:400!important;font-size:21px!important;line-height:1.45!important;letter-spacing:-.005em!important}@media(min-width:900px){body .pe .q{font-size:27px!important;line-height:1.4!important}}
 /* la photo du haut */
 .film h1,.court h1,.tetiere h1{font-weight:700!important;letter-spacing:-.005em!important;line-height:1.05!important;font-size:38px!important;text-wrap:balance}
-.film>img,.tetiere>img{filter:contrast(1.2) brightness(.74)}
+.film>img,.tetiere>img{filter:brightness(.82) saturate(.86)}
 .film:after,.tetiere:after{content:"";position:absolute!important;inset:0!important;z-index:0;pointer-events:none;height:auto!important;width:auto!important;}.film>div,.tetiere>div{z-index:1}
-@media(min-width:1000px){.film h1,.court h1,.tetiere h1{font-size:66px!important}.film>img,.tetiere>img{filter:contrast(1.12) brightness(.8)}}
+@media(min-width:1000px){.film h1,.court h1,.tetiere h1{font-size:66px!important}.film>img,.tetiere>img{filter:brightness(.88) saturate(.9)}}
 :lang(zh) :is(.film h1,.court h1,.tetiere h1){letter-spacing:.02em!important;line-height:1.25!important}
 .noms.s a+a{margin-top:10px}
 /* photos courtes : le titre est plus haut, le voile monte avec lui */
 html body main .film.film.film:after{background:linear-gradient(#0f0b0899,#0f0b0800 22%),linear-gradient(#0f0b0800 22%,#0f0b08cc 58%,#0f0b08f2)!important}
-html body main .tetiere.tetiere.tetiere:after{background:linear-gradient(#0f0b088c,#0f0b0873 20%,#0f0b08cc 50%,#0f0b08e6)!important}.tetiere>img{filter:contrast(1.2) brightness(.7)!important}
+html body main .tetiere.tetiere.tetiere:after{background:linear-gradient(#0f0b088c,#0f0b0873 20%,#0f0b08cc 50%,#0f0b08e6)!important}.tetiere>img{filter:brightness(.78) saturate(.86)!important}
 @media(min-width:1000px){html body main .film.film.film:after{background:linear-gradient(#0f0b08c7,#0f0b0880 20%,#0f0b0800 38%),linear-gradient(80deg,#0f0b08b8,#0f0b0800 62%),linear-gradient(#0f0b0800 30%,#0f0b0899 70%,#0f0b08cc)!important}
-html body main .tetiere.tetiere.tetiere:after{background:linear-gradient(#0f0b0880,#0f0b0800 30%),linear-gradient(80deg,#0f0b08d1 12%,#0f0b0833 72%),linear-gradient(#0f0b0800 20%,#0f0b0880)!important}.tetiere>img{filter:contrast(1.14) brightness(.76)!important}}
+html body main .tetiere.tetiere.tetiere:after{background:linear-gradient(#0f0b0880,#0f0b0800 30%),linear-gradient(80deg,#0f0b08d1 12%,#0f0b0833 72%),linear-gradient(#0f0b0800 20%,#0f0b0880)!important}.tetiere>img{filter:brightness(.84) saturate(.9)!important}}

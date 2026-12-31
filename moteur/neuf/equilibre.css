@@ -7,4 +7,4 @@ body :is(.bd_r i,.w-u b){font-size:25px!important;font-weight:500!important}body
 body .bd_r i small{font-weight:400!important}
 @media(min-width:1000px){body :is(h3,.h3,.bento .v,.liste b,.ch label,.crt p:first-child){font-size:20px!important}body :is(.tu>span,.w-e li a){font-size:18px!important}body :is(.bd_r b,.ga b,.agc b,.w-f b){font-size:20px!important}body :is(#rep dd b,#cd b,#lb){font-size:24px!important}body .bd_u b{font-size:27px!important}body .bd_r i{font-size:30px!important}body .hr b{font-size:42px!important}body .tu_ b{font-size:34px!important}body .ven div.tr b{font-size:66px!important}}
 /* les photos avec du texte dessus, plus bas dans la page */
-.pl>img,.w-p>img{filter:contrast(1.18) brightness(.8)}.pl>div{background:linear-gradient(#0f0b0800,#0f0b08b8 40%,#0f0b08eb)}.w-p>div{background:linear-gradient(#0f0b0800,#0f0b08b8 42%,#0f0b08eb)!important}
+.pl>img,.w-p>img{filter:brightness(.86) saturate(.88)}.pl>div{background:linear-gradient(#0f0b0800,#0f0b08b8 40%,#0f0b08eb)}.w-p>div{background:linear-gradient(#0f0b0800,#0f0b08b8 42%,#0f0b08eb)!important}

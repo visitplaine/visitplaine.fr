@@ -45,7 +45,7 @@ def tout(page,D,t):
   cat=[(k,D['f'][k],sum(e[1]==k for e in D['e'])) for k in range(len(D['f']))]; cat.sort(key=lambda x:-x[2])
   FIL='<button data-v="" aria-pressed="true">Tous</button>'+''.join(f'<button data-v="{k}" aria-pressed="false">{n} <small>{c}</small></button>' for k,n,c in cat)
   OU='<dl class="dist"><dt>Lyon</dt><dd>35 min</dd><dt>Genève</dt><dd>1 h 30</dd></dl><p class="pt">Depuis le parc, <span class="nw">selon son site</span></p>'
-  colline=im('colline',1000,80); cour=im('cour',1200,78); galette=im('galette',1000,80); vulbas=im('ciel-vulbas',1300,78)
+  colline=im('lagnieu-parc',1000,80); cour=im('cour',1200,78); galette=im('galette',1000,80); vulbas=im('ciel-vulbas',1300,78)
   B=f'''<a class="saut" href="#contenu">Aller au contenu</a>
   <header class="tete" id="tete">
   <div class="fine"><div><a href="{V}/fr/">Visiter</a><a href="{V}/fr/vivre-ici/">Vivre ici</a><a href="#haut" aria-current="page">Business</a></div><div><a href="#haut" lang="fr" aria-current="true">FR</a><a href="{V}/en/business/" lang="en" hreflang="en">EN</a><a href="{V}/zh/business/" lang="zh" hreflang="zh">中文</a></div></div>

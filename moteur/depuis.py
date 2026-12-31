@@ -15,7 +15,7 @@ geneve=dict(nom=('Depuis Genève','From Geneva','从日内瓦出发'),
  desc=('De Genève à Pérouges : {m} en train avec un changement, {p}, ou environ {c} en voiture. Idées d’étapes en chemin.','Geneva to Pérouges: {m} by train with one change, {p}, or about {c} by car. Ideas for stops on the way.','从日内瓦到佩鲁日：乘火车 {m}，换乘一次，{p}；驾车约 {c}。附沿途停留建议。'),
  h=('Pérouges depuis Genève','Pérouges from Geneva','从日内瓦到佩鲁日'),
  p=('En voiture, ou en train avec un seul changement.','By car, or by train with a single change.','驾车，或乘火车仅需换乘一次。'),
- e=((('En train','Un changement à Ambérieu, puis descendez à Meximieux - Pérouges. {m} de trajet, {p} l’aller.'),('Monter au château','Vingt minutes de la gare à la porte de la cité.'),('En voiture','Ambronay et son cloître sont à environ {a} de Genève, avant Pérouges.'),('Le retour','Le dernier train pratique pour Genève part vers {s}. Vérifiez l’heure du jour.')),
+ e=((('En train','Un changement à Ambérieu, puis descendez à Meximieux - Pérouges. {m} de trajet, {p} l’aller.'),('Monter à la cité','Vingt minutes de la gare à la porte de la cité.'),('En voiture','Ambronay et son cloître sont à environ {a} de Genève, avant Pérouges.'),('Le retour','Le dernier train pratique pour Genève part vers {s}. Vérifiez l’heure du jour.')),
     (('By train','One change at Ambérieu, then get off at Meximieux - Pérouges. {m} on board, {p} one way.'),('From the station to the town','Twenty minutes from the station to the town gate.'),('By car','Ambronay and its cloister are about {a} from Geneva, before Pérouges.'),('Going back','The last handy train to Geneva leaves around {s}. Check the time on the day.')),
     (('乘火车','在 Ambérieu 换乘，到 Meximieux - Pérouges 下车。车程 {m}，单程 {p}。'),('最后步行。','从车站到古城门二十分钟。'),('驾车','Ambronay 修道院回廊距日内瓦约 {a}，在佩鲁日之前。'),('返程','回日内瓦的末班合适火车约 {s} 发车，请当天核对时间。')))))
 S=dict(et=('Pas à pas','Step by step','分步指南'),au=('Avec une voiture','With a car','驾车前往'),aup=('Temps de route sans bouchon.','Driving times without traffic.','不堵车的驾车时间。'),
@@ -30,7 +30,7 @@ def depuis(i,k,LIEUX,duree,lien):
   w=val(i,k,LIEUX,duree);_,_,h,p=textes(i,k,LIEUX,duree);d=duree(i)
   Q=('ambronay','allymes','albarine','chazey','confluence') if k=='lyon' else ('ambronay','bugey','albarine','allymes','chazey')
   tps=lambda q:VERS[q][3] if k=='lyon' else LIEUX[q]['route'][1]
-  PH=('route2','porte','tarte','archives2') if k=='lyon' else ('route','porte','cloitre','archives2')
-  o=haut(i,'colline',h,p)
+  PH=('loyes-vue','porte','tarte','archives2') if k=='lyon' else ('allymes-vue','porte','cloitre','archives2')
+  o=haut(i,'perouges-lierre' if k=='lyon' else 'albarine',h,p)
   for n,((a,b),ph) in enumerate(zip(T[k]['e'][i],PH)):o+=duo(i,ph,a,b.format(**w),n%2==1)
   Q=sorted(Q,key=tps);return o+f'<p class="src" style="padding:26px var(--m)">{S["pr"][i]} <a href="{lien(i,"perouges")}">{S["v"][i]}</a></p><h2 class="tit">{S["au"][i]}</h2>'+mos(''.join(t(i,LIEUX[q].get('petit',LIEUX[q]['ph']),LIEUX[q]['nom'],LIEUX[q]['sous'][i],lien(i,q),c,(g,1),haut=d(tps(q)),nom=True) for q,(g,c) in zip(Q,((7,'P'),(5,''),(4,''),(4,''),(4,'')))),'min(38vw,480px)')+f'<section class="fin"><h2>{S["b"][i]}</h2><p>{S["aup"][i]}</p><a class="bt" href="{lien(i,"venir")}?a=perouges">{S["b"][i]}</a></section>'
