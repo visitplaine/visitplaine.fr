@@ -194,14 +194,15 @@ CPT=os.environ.get('COMPTE') or json.load(open(ICI+'/neuf/ut/compte.json'))['cod
 if CPT:
   assert re.fullmatch(r'[a-z0-9-]+',CPT) and not MES;CJS=open(ICI+'/neuf/ut/compte.js',encoding='utf-8').read().replace('__CODE__',CPT);open(R+'/accueil/compte.js','w').write(CJS);CVER=hashlib.md5(CJS.encode()).hexdigest()[:8]
 BARRE,CLAIR=(open(f'{ICI}/neuf/ut/{x}.css').read().replace('\n','') for x in('barre','photos-claires'))
-# les réseaux, sous la phrase du pied de page, sur toutes les pages : de simples liens, rien n'est chargé chez eux
-RES=(('Instagram','https://www.instagram.com/visitplaine/','<rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><path d="M16.6 7.4h.01"/>'),
- ('Facebook','https://www.facebook.com/profile.php?id=61598111497275','<path d="M15.8 4h-1.9a3.4 3.4 0 0 0-3.4 3.4V20M7.6 11.6h7.2"/>'),
- ('TikTok','https://www.tiktok.com/@visitplaine','<path d="M13.2 4v11.4a3.9 3.9 0 1 1-3.9-3.9M13.2 4c.3 2.9 2.2 4.8 5 5"/>'),
- ('YouTube','https://www.youtube.com/@VisitPlaine','<rect x="3" y="6" width="18" height="12.4" rx="3.6"/><path d="M10.4 9.6v5.2l4.4-2.6z"/>'),
- ('LinkedIn','https://www.linkedin.com/company/visitplaine/','<path d="M6.2 10v8.4M6.2 6h.01M10.6 18.4V10M10.6 13.6a3.5 3.5 0 0 1 7 0v4.8"/>'))
-RCSS=open(ICI+'/neuf/ut/reseaux.css',encoding='utf-8').read().replace('\n','')
-def reseaux(i):return f'<div class="rs" role="group" aria-label="{("Nos réseaux","Follow us","关注我们")[i]}">'+''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></a>' for n,u,d in RES)+'</div>'
+# un seul pied de page pour tout le site (ut/pied.css) ; les réseaux, sous la phrase du pied de page, sur toutes les pages : de simples liens, rien n'est chargé chez eux
+# vrais logos pleins, une seule couleur : c'est ce que font 31 des 32 grands sites à logos relevés le 01/01/2027. Le cadre (viewBox) équilibre leur poids à l'œil
+RES=(('Instagram','https://www.instagram.com/visitplaine/','-1.5 -1.5 27 27','<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1.1" y="1.1" width="21.8" height="21.8" rx="6.2"/><circle cx="12" cy="12" r="5.1"/></g><circle cx="18.4" cy="5.6" r="1.45"/>'),
+ ('Facebook','https://www.facebook.com/profile.php?id=61598111497275','-1.5 -1.5 27 27','<path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>'),
+ ('TikTok','https://www.tiktok.com/@visitplaine','-1.5 -1.5 27 27','<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>'),
+ ('YouTube','https://www.youtube.com/@VisitPlaine','0 0 24 24','<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>'),
+ ('LinkedIn','https://www.linkedin.com/company/visitplaine/','-2.2 -2.2 28.4 28.4','<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>'))
+RCSS=open(ICI+'/neuf/ut/pied.css',encoding='utf-8').read().replace('\n','')
+def reseaux(i):return f'<div class="rs" role="group" aria-label="{("Nos réseaux","Follow us","关注我们")[i]}">'+''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="{v}" aria-hidden="true">{d}</svg></a>' for n,u,v,d in RES)+'</div>'
 def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   l=L[i];n=lambda q:NOM[q][i];ch=lien(i,k);mo=monde(i,k);seul=k in FR
   neuf=ACC.get({'accueil':0,'vivre':1,'business':2}.get(k,9)) if i==0 else accueil(i) if k=='accueil' else None
@@ -211,7 +212,7 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   if ent:titre,desc,corps,photo,ld=ent['t'],ent['d'],ent['c'],ent['ph'] if os.path.exists(f"{R}/medias/partage-{ent['ph']}.jpg") else photo,ent['ld'] or ld;TITRES[-1]=(i,k,titre,ch,desc)
   sur=corps.lstrip().startswith('<section class="film') or 'class="tetiere"' in corps
   SC_=f'<script>const D={neuf["data"]};</script><script src="/accueil/c.js?v={VER}"></script><script src="/accueil/{neuf["js"][:-3]}.js?v={VER}"></script>' if neuf else f'<script src="/accueil/cadre.js?v={VER}"></script>'
-  J=[{'@context':'https://schema.org','@type':'WebSite','name':'Visit Plaine','url':URL+'/','inLanguage':list(L),'sameAs':[u for _,u,_ in RES]}]+(ld if isinstance(ld,list) else [ld] if ld else [])
+  J=[{'@context':'https://schema.org','@type':'WebSite','name':'Visit Plaine','url':URL+'/','inLanguage':list(L),'sameAs':[x[1] for x in RES]}]+(ld if isinstance(ld,list) else [ld] if ld else [])
   if k!='accueil':
     pere='voir' if k in LIEUX else 'seminaires' if k[:2]=='s:' else 'entreprises' if k[:2]=='e:' else 'vivre' if mo=='i' and k not in('vivre','agenda') else 'business' if mo=='b' and k!='business' else None
     F_=[('Visit Plaine',lien(i,'accueil'))]+([(n(pere),lien(i,pere))] if pere and not(i and pere in FR) else [])+[(NOM[k][i] if k in NOM else LIEUX[k]['nom'],ch)]

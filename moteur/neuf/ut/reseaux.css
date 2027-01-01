@@ -1,5 +1,0 @@
-.pied .rs{display:flex;flex-wrap:wrap;gap:0 4px;margin:10px 0 0 -11px}
-.pied .rs a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#28231d;transition:background .2s}
-.pied .rs a:hover{background:#28231d12}
-.pied .rs a:focus-visible{outline:2px solid #28231d;outline-offset:-2px}
-.pied .rs svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
