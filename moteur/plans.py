@@ -78,7 +78,12 @@ def carte(nom,E,c,haut,trait=(),pts=(),noms=()):
       elif h:C['rue']+=d(G)
   open(f'medias/balade-{nom}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*2} {H*2}" width="{W*2}" height="{H*2}"><style>{CSS}</style><rect width="100%" height="100%" fill="#ebe4d7"/>'+''.join(f'<path class="{a}" d="{b}"/>' for a,b in C.items() if b)+'</svg>')
   r=lambda q:[round(v,1) for v in f(q,1)]
-  return dict(trait=['M'+' '.join('%g,%g'%tuple(r(q)) for q in G) for G in trait],pts=[r(q)+[n] for q,n in pts],noms=[[r(q)[0]+a,r(q)[1]+b,n,an] for q,n,a,b,an in noms])
+  R,T,j=[0],[0],0
+  if len(trait)==1:
+    G=trait[0]
+    for u,v in zip(G,G[1:]):T.append(T[-1]+dist(u,v))
+    for q,_ in pts[1:]:i=min(range(j+1,len(G)),key=lambda z:dist(G[z],q));R.append(round(T[i]-T[j]));j=i
+  return dict(**(dict(geo=[[round(q[0],5),round(q[1],5)] for q,_ in pts]) if pts else {}),**(dict(metres=R) if len(trait)==1 and pts else {}),trait=['M'+' '.join('%g,%g'%tuple(r(q)) for q in G) for G in trait],pts=[r(q)+[n] for q,n in pts],noms=[[r(q)[0]+a,r(q)[1]+b,n,an] for q,n,a,b,an in noms])
 if __name__=='__main__':
   M,B,L=charge('mex2'),charge('blyes2'),charge('leyment2');g=graphe(M)
   nom=lambda n:[[(a['lat'],a['lon']) for a in x['geometry']] for x in M if x['type']=='way' and x.get('tags',{}).get('name')==n]
