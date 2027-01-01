@@ -30,3 +30,5 @@
 .agp .salles h3+p{color:var(--g);font-size:16px;margin-top:5px}.agp .films{margin-top:12px}.agp .fil_{border-top:1px solid var(--l);padding:14px 0}.agp .fil_ b{display:block;font-weight:600;font-size:18px;margin-bottom:9px}.agp .sea{display:flex;flex-wrap:wrap;gap:8px}.agp .sea a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;background:var(--f);color:inherit;text-decoration:none;font-size:15px;white-space:nowrap}
 @media(min-width:900px){.agp .fil_{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:center}.agp .fil_ b{margin:0}}
 .agp .salles .b{margin-top:14px}.agp .salles .tous{width:100%;margin-top:4px}
+.agp sup{font-size:.62em;line-height:0;vertical-align:.5em}
+@media(min-width:900px){.agp .outil .quand{flex-wrap:wrap;overflow:visible;margin:0;padding:0}.agp .outil{align-items:start}}@media(min-width:900px) and (max-width:1699px){.u.agp .outil{grid-template-columns:minmax(0,1fr)}.agp .fls{max-width:520px}}

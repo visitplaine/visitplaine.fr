@@ -68,7 +68,7 @@ def semaine(i):
   x=SXT[i];C=json.loads(r('cinema.json'));a,m,j=map(int,C['releve'].split('-'))
   q=(f"{'1er' if j==1 else j} {'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()[m-1]} {a}",f"{j} {'January February March April May June July August September October November December'.split()[m-1]} {a}",f'{a} 年 {m} 月 {j} 日')[i]
   S={k:{a:(b[i] if isinstance(b,list) else b) for a,b in v.items()} for k,v in json.loads(r('semaine.json')).items()};J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
-  js=f"const SEMAINE={J(S)},CINE={J(C['seances'])},SX={{et:{J(x['et'])},res:{J(x['res'])},autres:{x['a']}}};\n"+r('semaine.js')
+  js=f"const SEMAINE={J(S)},CINE={J(C['seances'])},SX={{rel:{J(C['releve'])},et:{J(x['et'])},res:{J(x['res'])},autres:{x['a']}}};\n"+r('semaine.js')
   b=f'''<nav class="aller_" aria-label="{x['dans']}"><a href="#semaine">{x['nav'][0]}</a><a href="#cinema">{x['nav'][1]}</a><a href="#dates">{x['nav'][2]}</a></nav>
 <section class="bloc sec s_sem" id="semaine"><h2>{x['s']}</h2><div class="belles"></div></section>
 <section class="bloc sec" id="cinema"><h2>{x['c']}</h2><div class="salles"><div class="carte_"><h3>L’Horloge</h3><p>{x['h']} <span class="cin_">{x['t']}</span></p><div class="films"></div><button class="b cl tous"></button><a class="b cl prog" hidden href="https://www.cinehorloge.fr/cinema/cette-semaine/" target="_blank" rel="noopener">{x['p']}</a></div><div class="carte_"><h3>Ciné Festival</h3><p>Ambérieu-en-Bugey, 3 avenue de Verdun{'。' if i==2 else '.'}</p><a class="b cl" href="https://www.cinefestival.fr/seances/" target="_blank" rel="noopener">{x['v']}</a></div></div></section>
