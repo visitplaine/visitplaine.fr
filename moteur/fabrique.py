@@ -189,6 +189,10 @@ ICO=('<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1
 MES=os.environ.get('MESURE') or json.load(open(ICI+'/neuf/ut/mesure.json'))['id']
 if MES:
   assert re.fullmatch(r'G-[A-Z0-9]+',MES);MJS=open(ICI+'/neuf/ut/mesure.js',encoding='utf-8').read().replace('__ID__',MES);MCSS=open(ICI+'/neuf/ut/mesure.css',encoding='utf-8').read().replace('\n','');open(R+'/accueil/mesure.js','w').write(MJS);MVER=hashlib.md5(MJS.encode()).hexdigest()[:8]
+# compteur sans cookie : sans code, ni script ni paragraphe dans Confidentialité
+CPT=os.environ.get('COMPTE') or json.load(open(ICI+'/neuf/ut/compte.json'))['code']
+if CPT:
+  assert re.fullmatch(r'[a-z0-9-]+',CPT) and not MES;CJS=open(ICI+'/neuf/ut/compte.js',encoding='utf-8').read().replace('__CODE__',CPT);open(R+'/accueil/compte.js','w').write(CJS);CVER=hashlib.md5(CJS.encode()).hexdigest()[:8]
 BARRE,CLAIR=(open(f'{ICI}/neuf/ut/{x}.css').read().replace('\n','') for x in('barre','photos-claires'))
 def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   l=L[i];n=lambda q:NOM[q][i];ch=lien(i,k);mo=monde(i,k);seul=k in FR
@@ -222,6 +226,8 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   h=re.sub(r'(<nav class="bas3"[^>]*>)(.*?)</nav>',lambda m_:m_[1]+''.join(re.sub(r'>([^<]+)<',lambda t_:f'><svg viewBox="0 0 24 24" aria-hidden="true">{ICO[j_ if j_!=1 or i==0 else 3]}</svg><span>{t_[1]}</span><',a_) for j_,a_ in enumerate(re.findall(r'<a .*?</a>',m_[2])))+'</nav>',h,flags=re.S)
   h=h.replace('</head>','<style>'+BARRE+(CLAIR if (mo=='v' or k=='tournages') and k not in('business','parc','entreprises','seminaires','installer','actus','rencontres') and k[:2]!='e:' else '')+'</style></head>',1)
   if MES:h=h.replace('</head>','<style>'+MCSS+'</style></head>',1).replace('</body></html>',f'<script src="/accueil/mesure.js?v={MVER}" defer></script></body></html>')
+  if CPT and k=='confidentialite':h=h.replace('</head>','<style>.loi button[data-compte]{font:600 16px/1.3 Commissioner,system-ui,sans-serif;text-align:center;min-height:46px;padding:10px 20px;border:1px solid #28231d;border-radius:26px;background:#fff;color:#28231d;cursor:pointer}.loi button[data-compte]:hover{background:#f3eee6}.loi button[hidden]{display:none}</style></head>',1)
+  if CPT:h=h.replace('</body></html>',f'<script src="/accueil/compte.js?v={CVER}" defer></script></body></html>')
   d=R+ch;os.makedirs(d,exist_ok=True);open(d+'index.html','w').write(h);PAGES.append((i,k))
 K=list(LIEUX)
 COM_=dict(perouges='Pérouges',ambronay='Ambronay',chazey='Chazey-sur-Ain',allymes='Ambérieu-en-Bugey',bugey='Lagnieu',albarine='Argis',confluence='Saint-Maurice-de-Gourdans',dombes='Villars-les-Dombes')
@@ -283,7 +289,7 @@ for i in range(3):
     t_,d_,_,_=DEP.textes(i,q,LIEUX,duree);page(i,q,t_,d_,DEP.depuis(i,q,LIEUX,duree,lien),'colline')
   s=SEL;page(i,'selection',q3('Comment on choisit nos adresses','How we choose our addresses','我们如何挑选推荐'),s['p'][i],haut(i,'fromagerie',s['t'][i],s['p'][i])+'<section class="sec"><div class="liste regles">'+''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in s['r'][i])+'</div></section>'+fin(i,s['e'][i],boite('mailto:'+W,m('f4'))),'fromagerie')
   mention=f'<a href="{lien(i,"photos")}">{q3("Voir chaque photo, son auteur et sa licence.","See every photo, its author and licence.","查看每张图片的作者与许可。")}</a>'
-  for k,X in(('mentions',MENT),('confidentialite',tuple(m_+c_[1:] for m_,c_ in zip(CONFM,CONF)) if MES else CONF)):
+  for k,X in(('mentions',MENT),('confidentialite',tuple(m_+c_[1:] for m_,c_ in zip(CONFM,CONF)) if MES else tuple(m_+c_[1:] for m_,c_ in zip(CONFC,CONF)) if CPT else CONF)):
     page(i,k,n(k),X[i][0][1].split('</p>')[0],f'<section class="sec"><h1>{n(k)}</h1><div class="loi">'+''.join(f'<h2>{a}</h2><p>{b.replace(W,f"<a href=mailto:{W}>{W}</a>").replace("{PH}",mention)}</p>' for a,b in X[i])+'</div></section>')
   # Photos et licences : chaque image, son auteur, sa licence, sa page d'origine
   CC='https://creativecommons.org/publicdomain/zero/1.0/'+q3('deed.fr','deed.en','deed.zh-hans');LO='https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf'
