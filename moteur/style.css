@@ -1,4 +1,6 @@
-:root{--b:#0b4f8a;--n:#0c2233;--g:#526473;--l:#d5e0e9;--m:clamp(18px,4vw,64px);--t:'Philosopher','Songti SC','Noto Serif SC',serif}
+:root{--b:#0b4f8a;--n:#0c2233;--g:#526473;--l:#d5e0e9;--m:max(4.6vw,calc((100vw - 1560px)/2));--t:'Philosopher','Songti SC','Noto Serif SC',serif}
+/* même marge que l'en-tête et le pied de page (neuf/vs/style.css) */
+@media(max-width:1100px){:root{--m:28px}}@media(max-width:700px){:root{--m:18px}}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.5 Commissioner,'PingFang SC','Noto Sans SC',sans-serif;color:var(--n);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;border-radius:0}img,video{display:block;width:100%;height:100%;object-fit:cover}[hidden]{display:none!important}
