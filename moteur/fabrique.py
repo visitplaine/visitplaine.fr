@@ -194,6 +194,14 @@ CPT=os.environ.get('COMPTE') or json.load(open(ICI+'/neuf/ut/compte.json'))['cod
 if CPT:
   assert re.fullmatch(r'[a-z0-9-]+',CPT) and not MES;CJS=open(ICI+'/neuf/ut/compte.js',encoding='utf-8').read().replace('__CODE__',CPT);open(R+'/accueil/compte.js','w').write(CJS);CVER=hashlib.md5(CJS.encode()).hexdigest()[:8]
 BARRE,CLAIR=(open(f'{ICI}/neuf/ut/{x}.css').read().replace('\n','') for x in('barre','photos-claires'))
+# les réseaux, sous la phrase du pied de page, sur toutes les pages : de simples liens, rien n'est chargé chez eux
+RES=(('Instagram','https://www.instagram.com/visitplaine/','<rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><path d="M16.6 7.4h.01"/>'),
+ ('Facebook','https://www.facebook.com/profile.php?id=61598111497275','<path d="M15.8 4h-1.9a3.4 3.4 0 0 0-3.4 3.4V20M7.6 11.6h7.2"/>'),
+ ('TikTok','https://www.tiktok.com/@visitplaine','<path d="M13.2 4v11.4a3.9 3.9 0 1 1-3.9-3.9M13.2 4c.3 2.9 2.2 4.8 5 5"/>'),
+ ('YouTube','https://www.youtube.com/@VisitPlaine','<rect x="3" y="6" width="18" height="12.4" rx="3.6"/><path d="M10.4 9.6v5.2l4.4-2.6z"/>'),
+ ('LinkedIn','https://www.linkedin.com/company/visitplaine/','<path d="M6.2 10v8.4M6.2 6h.01M10.6 18.4V10M10.6 13.6a3.5 3.5 0 0 1 7 0v4.8"/>'))
+RCSS=open(ICI+'/neuf/ut/reseaux.css',encoding='utf-8').read().replace('\n','')
+def reseaux(i):return f'<div class="rs" role="group" aria-label="{("Nos réseaux","Follow us","关注我们")[i]}">'+''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></a>' for n,u,d in RES)+'</div>'
 def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   l=L[i];n=lambda q:NOM[q][i];ch=lien(i,k);mo=monde(i,k);seul=k in FR
   neuf=ACC.get({'accueil':0,'vivre':1,'business':2}.get(k,9)) if i==0 else accueil(i) if k=='accueil' else None
@@ -203,7 +211,7 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   if ent:titre,desc,corps,photo,ld=ent['t'],ent['d'],ent['c'],ent['ph'] if os.path.exists(f"{R}/medias/partage-{ent['ph']}.jpg") else photo,ent['ld'] or ld;TITRES[-1]=(i,k,titre,ch,desc)
   sur=corps.lstrip().startswith('<section class="film') or 'class="tetiere"' in corps
   SC_=f'<script>const D={neuf["data"]};</script><script src="/accueil/c.js?v={VER}"></script><script src="/accueil/{neuf["js"][:-3]}.js?v={VER}"></script>' if neuf else f'<script src="/accueil/cadre.js?v={VER}"></script>'
-  J=[{'@context':'https://schema.org','@type':'WebSite','name':'Visit Plaine','url':URL+'/','inLanguage':list(L)}]+(ld if isinstance(ld,list) else [ld] if ld else [])
+  J=[{'@context':'https://schema.org','@type':'WebSite','name':'Visit Plaine','url':URL+'/','inLanguage':list(L),'sameAs':[u for _,u,_ in RES]}]+(ld if isinstance(ld,list) else [ld] if ld else [])
   if k!='accueil':
     pere='voir' if k in LIEUX else 'seminaires' if k[:2]=='s:' else 'entreprises' if k[:2]=='e:' else 'vivre' if mo=='i' and k not in('vivre','agenda') else 'business' if mo=='b' and k!='business' else None
     F_=[('Visit Plaine',lien(i,'accueil'))]+([(n(pere),lien(i,pere))] if pere and not(i and pere in FR) else [])+[(NOM[k][i] if k in NOM else LIEUX[k]['nom'],ch)]
@@ -224,7 +232,8 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
   if l=='fr':h=''.join(x if n%2 else re.sub(r'(?<=[\w»)’]) (?=[:;?!»](?:\s|$))','\u00a0',x).replace('« ','«\u00a0') for n,x in enumerate(re.split(r'(<script.*?</script>|<style.*?</style>|<[^>]+>)',h,flags=re.S)))
   # la barre du bas : trois icônes au trait, et le voile léger des photos (Visiter et Tournages seulement)
   h=re.sub(r'(<nav class="bas3"[^>]*>)(.*?)</nav>',lambda m_:m_[1]+''.join(re.sub(r'>([^<]+)<',lambda t_:f'><svg viewBox="0 0 24 24" aria-hidden="true">{ICO[j_ if j_!=1 or i==0 else 3]}</svg><span>{t_[1]}</span><',a_) for j_,a_ in enumerate(re.findall(r'<a .*?</a>',m_[2])))+'</nav>',h,flags=re.S)
-  h=h.replace('</head>','<style>'+BARRE+(CLAIR if (mo=='v' or k=='tournages') and k not in('business','parc','entreprises','seminaires','installer','actus','rencontres') and k[:2]!='e:' else '')+'</style></head>',1)
+  h,n_=re.subn(r'(<footer class="pied"><div><a class="logo".*?</p>)(?=</div>)',lambda m_:m_[1]+reseaux(i),h,flags=re.S);assert n_==1,(i,k,n_)
+  h=h.replace('</head>','<style>'+BARRE+RCSS+(CLAIR if (mo=='v' or k=='tournages') and k not in('business','parc','entreprises','seminaires','installer','actus','rencontres') and k[:2]!='e:' else '')+'</style></head>',1)
   if MES:h=h.replace('</head>','<style>'+MCSS+'</style></head>',1).replace('</body></html>',f'<script src="/accueil/mesure.js?v={MVER}" defer></script></body></html>')
   if CPT and k=='confidentialite':h=h.replace('</head>','<style>.loi button[data-compte]{font:600 16px/1.3 Commissioner,system-ui,sans-serif;text-align:center;min-height:46px;padding:10px 20px;border:1px solid #28231d;border-radius:26px;background:#fff;color:#28231d;cursor:pointer}.loi button[data-compte]:hover{background:#f3eee6}.loi button[hidden]{display:none}</style></head>',1)
   if CPT:h=h.replace('</body></html>',f'<script src="/accueil/compte.js?v={CVER}" defer></script></body></html>')
