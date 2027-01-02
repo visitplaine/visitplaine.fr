@@ -35,6 +35,7 @@ ENTIER={}  # pages au dessin complet : elles apportent leur en-tête et leur pie
 R=os.path.dirname(ICI);URL='https://visitplaine.fr';PUBLIC='--public' in sys.argv;OUVERT=True  # Google peut afficher le site depuis le 29/12/2026
 CACHE={'mentions','confidentialite','plan','photos'}  # pages laissées hors de Google ; manger et dormir s'y ajoutent tant qu'elles n'ont aucune adresse
 ADR=json.load(open(R+'/../Visit Plaine - sélection/adresses.json')) if os.path.exists(R+'/../Visit Plaine - sélection/adresses.json') else []
+ADR=[a for a in ADR if a.get('accord_du_lieu')]  # jamais un lieu nommé en ligne sans son accord écrit
 ADR=[a for a in ADR if a['statut']=='retenu' or not PUBLIC]
 CACHE|={k for k,t_ in(('manger','table'),('dormir','nuit')) if not any(a['type']==t_ for a in ADR)}
 police=lambda f,n,w,u:f"@font-face{{font-family:'{f}';font-weight:{w};font-display:swap;src:url(/fonts/{n}.woff2) format('woff2');unicode-range:{u}}}"
