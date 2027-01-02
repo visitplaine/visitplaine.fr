@@ -138,7 +138,7 @@ def lien(i,k):
   if NEUVES and k=='commune':return '/fr/vivre-ici/#commune'
   if k=='accueil' or (i and k in FR):return f'/{L[i]}/'
   return f'/{L[i]}/{SLUG[k][i] if k in SLUG else k}/'
-PAGES=[];TITRES=[]
+PAGES=[];TITRES=[];RECH=json.load(open(ICI+'/recherche.json',encoding='utf-8'))
 LG=((0,'fr','FR','Français'),(1,'en','EN','English'),(2,'zh','中文','中文'))
 def menus(i):return LANG.menu(i,NEUF.MENU,vers(i))
 def vers(i):
@@ -219,6 +219,8 @@ def page(i,k,titre,desc,corps,photo='perouges',ld=None):
     F_=[('Visit Plaine',lien(i,'accueil'))]+([(n(pere),lien(i,pere))] if pere and not(i and pere in FR) else [])+[(NOM[k][i] if k in NOM else LIEUX[k]['nom'],ch)]
     J.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':p_+1,'name':brut(a_),'item':URL+b_} for p_,(a_,b_) in enumerate(F_)]})
   T=brut(titre)+('' if 'Visit Plaine' in titre or len(brut(titre))>50 else ' | Visit Plaine')
+  # ce que Google affiche : les mots que les gens tapent (moteur/recherche.json) ; rien ne change sur la page
+  if ch in RECH:T,desc=RECH.pop(ch)
   desc=bref(brut(desc))
   alt='' if seul else ''.join(f'<link rel="alternate" hreflang="{"zh-Hans" if a=="zh" else a}" href="{URL}{lien(j,k)}">' for j,a in enumerate(L))+f'<link rel="alternate" hreflang="x-default" href="{URL}{lien(1,k)}">'
   h=f"""<!doctype html><html lang="{'zh-Hans' if l=='zh' else l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{'<meta name="robots" content="max-image-preview:large">' if OUVERT and PUBLIC and k not in CACHE else '<meta name="robots" content="noindex,follow">'}<title>{T}</title><meta name="description" content="{html.escape(brut(desc))}"><link rel="canonical" href="{URL}{ch}">{alt}<meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="Visit Plaine"><meta property="og:title" content="{html.escape(T)}"><meta property="og:description" content="{html.escape(brut(desc))}"><meta property="og:url" content="{URL}{ch}"><meta property="og:image" content="{URL}/medias/partage-{photo}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{('fr_FR','en_GB','zh_CN')[i]}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icone.svg"><link rel="preload" href="/fonts/philosopher-latin-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{'/accueil' if neuf else ''}/style.css?v={VER}"><script type="application/ld+json">{json.dumps(J,ensure_ascii=False)}</script></head><body class="{f'p{dict(v=0,i=1,b=2)[mo]}' if neuf else 'in sur' if sur else 'in'}"><a class="saut" href="#contenu">{NEUF.TX[i]['s']}</a>
