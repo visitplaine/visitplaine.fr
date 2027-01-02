@@ -5,7 +5,7 @@ if(!Q.has('c')){try{const x=localStorage.commune;if(x&&T.ici&&0)c=x}catch(e){}}
 const w=PA.getDay()||7,PER={auj:[PA,PA],we:[w>5?PA:plus(PA,6-w),plus(PA,7-w)],sem:[PA,plus(PA,6)]};
 function borne(){if(PER[q])return PER[q].map(iso);if(/^\d{4}-\d\d$/.test(q)){const[a,m]=q.split('-');return[q+'-01',iso(new Date(+a,+m,0))].map((x,i)=>!i&&x<IS?IS:x)}return[IS,'2099-12-31']}
 const MO=[...new Set(L.filter(e=>!long(e)).map(e=>(e.debut<IS?IS:e.debut).slice(0,7)))].sort();
-const bt=(z,v,t,k)=>{const b=h('button','',t);b.dataset.v=v;b.onclick=()=>{k(v);n=14;va()};$(z).append(b)};
+const bt=(z,v,t,k)=>{const b=h('button','',t);b.dataset.v=v;b.onclick=()=>{k(v);n=14;va();const r=b.parentNode;if(r.scrollWidth>r.clientWidth)r.scrollTo({left:b.offsetLeft-r.offsetLeft-24,behavior:'smooth'})};$(z).append(b)};
 [['tout',T.tout],['auj',T.auj],['we',T.we],['sem',T.sem]].forEach(([v,t])=>bt('.quand',v,t,x=>q=x));MO.forEach(m=>bt('.quand',m,Maj(f(m+'-15',{month:'long'}))+(m.slice(0,4)!=IS.slice(0,4)&&+m.slice(0,4)>PA.getFullYear()+1?' '+m.slice(0,4):''),x=>q=x));
 const qui=e=>!p||(p=='v'?e.v:!e.v),S=$('#agc'),SG=$('#agg');
 [['v',T.v],['h',T.ha],['',T.to]].forEach(([v,t])=>bt('.qui',v,t,x=>{p=x;g=c='';choix()}));
@@ -20,7 +20,7 @@ const u=new URLSearchParams();if(p)u.set('p',p);if(q!='tout')u.set('q',q);if(g)u
 const[a,b]=borne(),F=L.filter(e=>va_(e)&&e.debut<=b&&e.fin>=a),J={},lo=F.filter(long);F.filter(e=>!long(e)).forEach(e=>{(e.js||jours(e)).filter(s=>s>=a&&s<=b&&!(s==IS&&e.fin>IS&&fini(e,HM))).forEach(s=>(J[s]=J[s]||[]).push(e))});
 const K=Object.keys(J).sort(),z=$('.li');z.textContent='';let v=0,pv=0;K.slice(0,n).forEach(s=>{const o=h('section','jr'),d=h('div');o.append(h('h2','',s==IS?T.auj+', '+f(s,{day:'numeric',month:'long'}):Maj(f(s,{weekday:'long',day:'numeric',month:'long'}))),d);J[s].sort((x,y)=>(x.h_debut||'99')<(y.h_debut||'99')?-1:1).forEach(e=>{const ph=e.photo&&v-pv>3|!pv&&e.photo;if(ph)pv=v+.1;v++;d.append(carte(e,ph&&!vu.has(e.photo)&&vu.add(e.photo)))});z.append(o)});vu.clear();
 const N=new Set(F).size;$('.nb_').textContent=N?T.n(N):'';const M=$('.plus_j');M.hidden=K.length<=n;M.onclick=()=>{n+=21;va()};$('.zero').hidden=N>0;
-$('.enc').hidden=!lo.length;const l=$('.lon');l.textContent='';lo.forEach(e=>{const b=h('button');b.append(h('small','',T.jusqu+' '+f(e.fin,{day:'numeric',month:'long'})+', '+e.commune),h('h3','',e.titre),h('p','',[e.une_phrase,prix(e)].filter(Boolean).join(' ')));b.onclick=()=>ouvre(e);l.append(b)})}
+$('.enc').hidden=!lo.length;(q=='tout'?$('.gm_').parentNode:$('.q2')).after($('.enc'));const l=$('.lon');l.textContent='';lo.forEach(e=>{const b=h('button');b.append(h('small','',T.jusqu+' '+f(e.fin,{day:'numeric',month:'long'})+', '+e.commune),h('h3','',e.titre),h('p','',[e.une_phrase,prix(e)].filter(Boolean).join(' ')));b.onclick=()=>ouvre(e);l.append(b)})}
 const vu=new Set();
 function jours(e){const o=[];const nuit=e.h_fin&&e.h_debut&&e.h_fin<e.h_debut;for(let d=D_(e.debut);iso(d)<=e.fin&&!(nuit&&o.length)&&o.length<8;d=plus(d,1))o.push(iso(d));return o}
 // ---- la fiche : tout est ici, le lien officiel reste en petit
